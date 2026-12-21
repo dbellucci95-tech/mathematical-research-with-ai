@@ -1,0 +1,15 @@
+.residues{max-width:426px; margin:0 auto}
+.detail .residues{margin:28px auto}
+.residues svg{display:block;width:100%;height:auto;overflow:visible}
+.residues .groupbox{fill:#e2eeea;stroke:var(--green);stroke-width:1.6}
+.residues .rembox{fill:#fcf1e9;stroke:var(--warm);stroke-dasharray:5 4;stroke-width:1.6}
+.residues .formula{font-size:26px;font-style:normal}
+.residues .full{fill:var(--green)}
+.residues .rest{fill:var(--warm)}
+.residues figcaption{max-width:100%;margin-top:4px}
+.residues [role=status]{display:block;min-height:3.2em;margin:12px auto 0;color:var(--ink);font:1rem/1.45 Arial,sans-serif;max-width:40ch}
+.residues [role=group]:not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;gap:12px 24px;margin-top:8px}
+.residues label{display:flex;align-items:center;gap:8px;font:1rem Arial,sans-serif;color:var(--ink)}
+.residues select{font:inherit;color:var(--green);border:1px solid #90aba4; border-radius:5px;background:#fcfcf9;min-height:40px;padding:5px 8px;cursor:pointer}
+.residues select:hover{border-color:var(--green)}
+@media(max-width:450px){.residues [role=group]:not([hidden]){column-gap:13px}.residues label{font-size:.92rem;gap:5px}.residues select{padding:5px}}

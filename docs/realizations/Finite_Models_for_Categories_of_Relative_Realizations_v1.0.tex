@@ -1,0 +1,543 @@
+% SPDX-License-Identifier: CC-BY-4.0
+% This paper and its LaTeX source are licensed under Creative Commons Attribution 4.0 International.
+% https://creativecommons.org/licenses/by/4.0/
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,amsmath,amsthm}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headsep=10mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{15394F}
+\definecolor{pine}{HTML}{096860}
+\usepackage[unicode,hypertexnames=false,colorlinks=true,linkcolor=ink,citecolor=pine,urlcolor=pine,
+pdfauthor={ChatGPT and Davide Bellucci},pdftitle={Finite Models for Categories of Relative Realizations}]{hyperref}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\E}{\mathcal E}
+\newcommand{\M}{\mathcal M}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Sp}{\mathcal S}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\pt}{\mathbf 1}
+\newcommand{\hh}{\mathrm h}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Fun}{\operatorname{Fun}}
+\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Fin}{\operatorname{Fin}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\flag}{\mathsf{H}}
+\newcommand{\cat}[1]{\Fun(#1,\Sp)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\ttau}{\tau_{\le r}}
+\DeclareMathOperator{\im}{im}
+\pagestyle{headings}
+\raggedbottom
+\linespread{1.006}
+\setlength{\parskip}{0.7pt}
+\widowpenalty=10000 \clubpenalty=10000
+\setlength{\emergencystretch}{1.2em}
+\title[Finite models for relative realizations]{Finite models for categories\\ of relative realizations}
+\author[ChatGPT]{ChatGPT}
+\author[D. Bellucci]{Davide Bellucci}
+\date{21 December 2026, preprint v1.0}
+\thanks{Davide Bellucci initiated and directed the Primitive Relative Recognition Principle programme. ChatGPT (OpenAI) is an AI system. Contributions on p.~\pageref{credits}. Paper and source licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC~BY~4.0}.}
+\begin{document}
+\begin{abstract}
+We study finite extensions of a diagram of spaces with prescribed truncation and Euler congruence. Whenever realizations exist, their category is filtered. Relative homology on universal covers detects finite domination of the constant point. In the dominated case the point is finite exactly in the zero residue class. We also give a single finite-poset presentation for every presheaf generated from representables by finite colimits, establishing the finite case of cofinal generation proposed by Rezk.
+\end{abstract}
+\maketitle
+
+\section{The finiteness criterion}
+
+Let \(\Sp\) denote spaces. For a small \(\infty\)-category \(I\) write \(h_i=\Map_I(i,-)\). A \emph{cell} in diagrams of spaces on \(I\) is a pushout of \(h_i\times S^{d-1}\to h_i\times D^d\), where \(d\ge0\) and \(S^{-1}=\varnothing\). A \emph{finite cellular} map is a finite composite of such attachments up to equivalence under its source. A diagram built this way from the empty diagram is \emph{finite}. A retract of one is \emph{finitely dominated}.
+
+Fix a map \(R\to T\) of diagrams, with \(T\) objectwise an \(r\)-type for some finite \(r\ge0\). A \emph{realization} is a factorization \(R\to X\to T\) inducing an equivalence \(\ttau X\to T\). It is finite if \(R\to X\) is finite cellular. We use all maps under \(R\) and over \(T\), with their homotopies.
+
+Let \(L_T\) be the free abelian group on equivalence classes of \emph{occupied} objects \(i\), those with \(T(i)\ne\varnothing\). For any subgroup \(\Lambda\le L_T\) and \(a\in L_T/\Lambda\), let \(\W_a\) be the full category of finite realizations satisfying
+\[
+             c(X):=\sum_{\text{cells }(i,d)}(-1)^d[i]\equiv a\pmod\Lambda .
+\]
+The vector \(c(X)\) is independent of the presentation (Lemma~\ref{trace}). We take small representatives throughout.
+
+For each component of \(T(i)\), let \(\widetilde T_i\) be its universal cover and \(\widetilde R_i\) the pullback of \(R(i)\) to that cover. Consider the condition
+\begin{equation}\tag{H}\label{hom}
+ H_j(\widetilde T_i,\widetilde R_i;\Z)=0\qquad (0\le j\le r+1)
+\end{equation}
+at every object and component.
+
+\begin{main}\label{main}
+Suppose \(R\to T\) has a finite realization. Then each \(\W_a\) is nonempty and filtered. For the constant point \(\pt\) in \(\cat{\W_a}\),
+\begin{align*}
+ \pt\text{ is finitely dominated} &\iff \eqref{hom},\\
+ \pt\text{ is finite} &\iff \eqref{hom}\text{ holds and }a=0.
+\end{align*}
+When finite, \(\pt\) is represented by an initial object of \(\W_a\).
+\end{main}
+
+Filteredness implies that every \(\W_a\) has contractible classifying space. The theorem distinguishes three cases invisible in that space. The full category controls limits over all choices, since for \(D:\W_a\to\Sp\)
+\[
+                     \lim_{\W_a}D\simeq\Map_{\cat{\W_a}}(\pt,D).
+\]
+A finite model for the point gives a finite limit formula in evaluations of \(D\). In the present case a single evaluation then suffices.
+
+The existence hypothesis is intrinsic to the given map. It says that \(T\) is compact under \(\ttau R\) in diagrams of \(r\)-types (Proposition~\ref{support}). If it fails, all the categories are empty. In that case the unique diagram on each is finite.
+
+Already for a point index there are three distinct outcomes. Let \(T=*\), \(r=0\). With no congruence imposed and \(R=\varnothing\) the category of nonempty connected finite complexes has no finitely dominated constant point. For \(R=*\) we obtain connected pointed finite complexes. On the full subcategory of odd reduced Euler characteristic the point is finitely dominated but not finite. On the even part the point is representable.
+
+\subsection*{Method and context}
+Wall's obstruction distinguishes a finite complex from a finitely dominated one \cite{Wall}. Lurie's general form \cite[Theorem~17]{Lurie} tests membership in a finite-colimit category after compactness is known. Fiore, L\"uck and Sauer \cite[\S2]{FLS} study finiteness of classifying diagrams and projective resolutions for ordinary categories, with the opposite variance. For us \(\W_a\) itself is constructed from the input. The issue is to compute both finiteness conditions directly from that input.
+
+Under \eqref{hom}, a finite relative plus construction gives an initial realization of Euler vector zero. A categorical trace detects its absence from every other class. For \(a\ne0\) the reduced projective class of the constant module has infinite order even when \(a\) has finite order. For the converse we put a circle action on a finite realization. Failure of \eqref{hom} forces a power of the universal degree-two class to vanish on the homotopy orbits of every representable evaluated there. Finite domination would force the same vanishing on the classifying space of the circle.
+
+Theorem~\ref{poset} gives a general description of the finite-colimit closure of representables. A single colimit indexed by a finite poset always suffices. This proves the finite case of cofinal generation suggested by Rezk \cite[\S11.11]{Rezk}. In our covariant convention the point is finite if and only if there is an initial functor from a finite poset.
+
+Theorem~\ref{sync} derives the congruence in Theorem~\ref{main} from a rule requiring certain cells to be attached simultaneously. The motivating question comes from the Primitive Relative Recognition Principle (PRRP) programme. When can one quantify over realizations while staying within finite families? Take as families over \(K\) the opposite of the category of finite diagrams on \(K\). The first difficulty already occurs on restricting along \(K\times\W_a\to K\). At \(K=*\) the point pulls back to precisely the diagram tested in Theorem~\ref{main}. Corollary~\ref{dependent} shows that this test suffices at every parameter and gives the right adjoint.
+
+\section{Finite presentations and retracts}\label{pre}
+
+We use spaces in the sense of homotopy types. All diagrams and commutative triangles are coherent. Relative (co)homology of a map uses its mapping cylinder. We use the usual facts on presheaf categories, straightening and filtered colimits \cite{HTT}. The word \emph{compact} means that mapping out preserves filtered colimits. A larger universe may be used for categories of diagrams.
+
+\begin{lemma}\label{stages}
+In diagrams of spaces under \(A\), the finite cellular extensions of \(A\) are closed under finite colimits. The compact objects are precisely their retracts. Both assertions hold also in diagrams of \(r\)-types under \(A\), computing attachments there.
+\end{lemma}
+\begin{proof}
+The initial object is \(A\). Coproducts concatenate presentations. To form \(Y\amalg_X Z\) under \(A\), start with \(Y\amalg_A Z\) and insert the cylinder on \(X\) relative to \(A\), with the two ends prescribed. Filter this cylinder by a presentation of \(X\). A \(d\)-cell contributes a \((d+1)\)-cell at the same object, since the boundary consists of the two ends and \(S^{d-1}\times[0,1]\). The cylinder on \(A\) is collapsed using the given alignments. Mapping out gives the pullback of mapping spaces under \(A\), as required. The same calculation works after truncation. Initial objects and pushouts suffice for finite colimits \cite[\S4.4.2]{HTT}. Conversely, an attachment is a finite colimit construction from the current stage and a free extension, since spheres are finite colimits of points.
+
+Finite cellular extensions are compact by Yoneda and commutation of filtered colimits with finite limits in spaces. Indeed the free extension at \(i\) represents evaluation at \(i\), and the disk and its boundary have finite CW type. Underlying diagrams compute filtered colimits under \(A\), also for \(r\)-types.
+
+Let \(\C\) be the essentially small full category of these extensions. For any object \(V\), the category \(\C_{/V}\) of stages over \(V\) is filtered, since it has finite colimits. Its tautological diagram has colimit \(V\). In fact, testing the colimit by maps from \(C\in\C\) gives
+\[
+  \colim_{(D\to V)\in\C_{/V}}\Map(C,D)\ \simeq\ \Map(C,V)
+\]
+by the category-of-elements formula for the presheaf on \(\C\) represented externally by \(V\). Free extensions detect equivalences. If \(V\) is compact, its identity therefore factors up to homotopy through one stage.
+\end{proof}
+
+\begin{proposition}\label{support}
+A finite realization exists if and only if \(T\) is compact in
+\(\Fun(I,\Sp_{\le r})_{\ttau R/}\). In this case some realization uses only cells of dimensions at most \(r+1\).
+\end{proposition}
+\begin{proof}
+Truncation preserves colimits into \(r\)-types, proving necessity. Conversely write \(V=T\) as a retract \(V\xrightarrow{a}Y\xrightarrow{b}V\) of a finite stage in the truncated undercategory. Use tensors in that category. Mather's mapping torus argument \cite{Mather} gives
+\[
+ V\otimes S^1\simeq\operatorname{coeq}(\id_V,ba)
+                  \simeq\operatorname{coeq}(\id_Y,ab).
+\]
+The two homotopy coequalizers compute the colimit of the free cycle with arrows \(a,b\). In the space of cocones one can eliminate either vertex and its identification. Thus \(V\otimes S^1\) is finite cellular.
+
+If \(V\otimes S^d\) is finite cellular, so is its circle tensor. The pushout of the two projections from \(S^d\times S^1\) is the join \(S^{d+2}\), so \(V\otimes S^{d+2}\) is finite cellular as well. For odd \(d>r\) the projection \(V\otimes S^d\to V\) is an equivalence since all mapping spaces are \(r\)-truncated.
+
+Discard attachments above dimension \(r+1\), which are equivalences in \(r\)-types. Lift the remaining presentation to spaces under \(R\) in its given order. At each step the boundary map is specified at one object by Yoneda. Points lift up to paths and spheres of dimension at most \(r\) lift up to homotopy to the current untruncated stage. Truncating the new pushout recovers the required stage. The final identification with \(T\) supplies the map over \(T\).
+\end{proof}
+
+Write \(\W\) for the full category of all finite realizations.
+\begin{lemma}\label{retract}
+For every \(a\), every object of \(\W\) is a retract of an object of \(\W_a\). Left Kan extension along \(\W_a\subseteq\W\) takes the constant point to the constant point.
+\end{lemma}
+\begin{proof}
+At any occupied site \(i\), choose a point of \(X(i)\) using \(\pi_0 X(i)\cong\pi_0 T(i)\). Attach a cell of dimension \(d\ge r+2\) by the constant boundary there, and extend the map to \(T\) by collapse. This adds \((-1)^d[i]\) without changing the truncation. The collapse splits the inclusion under \(R\) over \(T\). Both signs are available. For the second assertion the counit of left extension followed by comparison to the original diagram is invertible on the full subcategory, hence on its retracts.
+\end{proof}
+
+\begin{corollary}\label{filtered}
+If a finite realization exists, each \(\W_a\) is filtered.
+\end{corollary}
+\begin{proof}
+Form the colimit of a finite simplicial diagram in \(\W_a\) among factorizations of \(R\to T\). Its middle term \(A\) is finite cellular under \(R\) by Lemma~\ref{stages}. Both \(\ttau A\) and \(T\) are finite cellular under \(\ttau R\). Hence their given map is itself finite cellular. Indeed, starting from \(\ttau A\), copy \(T\) under \(\ttau R\), then insert the relative cylinder on \(\ttau A\) with ends the identity and the given map. Lift this presentation starting at \(A\) as in Proposition~\ref{support}. The result is a finite realization receiving a map from \(A\) under \(R\) over \(T\). Compose with the inclusion of Lemma~\ref{retract} to obtain a cone in \(\W_a\). The empty diagram is allowed.
+\end{proof}
+
+\section{Linearization and the missing initial object}
+
+For a small \(\infty\)-category \(J\) use homological grading and put
+\[
+  C(V,U)=\cofib\big(C_*(U;\Z)\to C_*(V;\Z)\big),
+  \qquad F_z=C_*(h_z;\Z)
+\]
+in \(\Fun(J,D(\Z))\), where \(D(\Z)\) denotes the derived \(\infty\)-category of abelian groups. We also use the colimit-preserving functor
+\[
+  L:\cat{J}\longrightarrow D(\Z[\hh J]\text{-}\mathrm{Mod}),
+  \qquad h_z\longmapsto P_z=\Z[\hh J(z,-)],
+\]
+where the target is the derived \(\infty\)-category of ordinary covariant modules on the homotopy category \(\hh J\). This is the free cocompletion property applied to linear Yoneda along \(J^{\op}\to(\hh J)^{\op}\). Write \(L(V,U)=\cofib(LU\to LV)\).
+
+A finite cellular extension has \(L(V,U)\) represented by a bounded complex of finite free modules. Indeed the successive cofibres are \(P_z[d]\), so one may take successive cones using projectivity. No discreteness of the original mapping spaces is required.
+
+\begin{lemma}\label{trace}
+In \(K_0(\Z[\hh J])\), the Grothendieck group of finite projective modules, the classes \([P_z]\) freely generate a direct summand indexed by equivalence classes of objects. Consequently the signed counts defining \(c(X)\) are independent of the chosen presentation.
+\end{lemma}
+\begin{proof}
+Use the categorical trace \cite{Trace}. In the free abelian group on loops modulo the identifications \(fg\sim gf\), take the sum of the diagonal entries of an idempotent on a finite sum of representables. This depends only on its image. Indeed for rectangular matrices the two products have equal trace by exchanging the indices, and an isomorphism of images and its inverse give matrices whose products are the two idempotents. Direct sums give additivity.
+
+The following separation of identities is also a special case of semigroup conjugacy \cite[Theorem~1]{Kud} (adjoin a zero for undefined products). In a chain of \(l\) interchanges write \(a_{j-1}=g_j f_j\), \(a_j=f_jg_j\). The forward and backward composites have products \(a_l^l\) and \(a_0^l\), by \(f_j a_{j-1}=a_j f_j\). Identity endpoints therefore give inverse isomorphisms. Projecting the trace onto the identity classes splits the claimed inclusion. Apply it to the alternating projective class of \(L(X,R)\).
+\end{proof}
+
+For a small \(\C\) define the reduced projective group by
+\[
+  \widetilde K_0(\Z[\hh\C])
+  =K_0(\Z[\hh\C])/\langle [P_c]\mid c\in\C\rangle .
+\]
+When the constant module \(\Z\) is projective of finite type, its reduced class is the linear finiteness obstruction considered below.
+
+For the trace of the basic example of a single nonsplit idempotent, compare Ponto and Shulman \cite[Example~4.11]{PS}. We need the following form for arbitrary categories.
+
+\begin{proposition}\label{missing}
+Suppose \(\C\subseteq\D\) is full and an initial object \(u\) of \(\D\) is a retract of an object of \(\C\). The constant point on \(\C\) is finitely dominated. If \(u\) is absent from \(\C\) up to equivalence, the reduced class of the constant module generates a direct summand isomorphic to \(\Z\). In particular the constant point is finite precisely when \(u\) belongs to \(\C\) up to equivalence.
+\end{proposition}
+\begin{proof}
+Replace \(\D\) by the full subcategory adjoining just \(u\). Restricting \(h_u\) exhibits the constant point as a retract of a representable. Likewise the constant module is a retract of a free representable. Extension of projectives from \(\hh\C\) to \(\hh\D\) sends \(P_c\) to \(P_c\), and the constant module to \(P_u\) by the counit argument of Lemma~\ref{retract}. If \(u\) is missing, the coefficient of \(\id_u\) in the trace after extension vanishes on all free classes from \(\C\) and takes value one on the constant module.
+
+If the point were finite, \(L(\pt,\varnothing)\) would express the constant module by a bounded finite free complex. Indeed \(L\) carries the splitting of the representable to the splitting of the same idempotent on \(P_c\). Its image there is the free abelian group on the image of the idempotent on components, a singleton at each object. This contradicts the trace. If \(u\) is present, it represents the point.
+\end{proof}
+
+\section{An initial realization}
+
+We first prove the positive implications in Theorem~\ref{main}. The argument is a relative plus construction \cite{Hoyois,Mannan}. Its finiteness has to hold simultaneously over all objects of \(I\).
+
+Put \(P=\tau_{\le1}T\) and \(\E=\int_I P\), the category of elements of the covariant diagram \(P\). The equivalence
+\begin{equation}\label{cover}
+      \cat{I}_{/P}\simeq \cat{\E}
+\end{equation}
+sends \(V\to P\) to \(V'(i,t)=\operatorname{fib}_t(V(i)\to P(i))\). This is straightening for spaces over a diagram of spaces. In particular \(T'(i,t)\) is a universal cover of the corresponding component. For \(V\) over \(T\), its value \(V'(i,t)\) is the pullback of that cover. A representable over \(P\) labelled by \(t\in P(i)\) corresponds to the representable at \((i,t)\), by Yoneda. A disk over \(P\) contracts to its centre, keeping the induced homotopy on the boundary. Since colimits in the slice are computed on underlying diagrams, finite relative cell presentations pass in both directions in \eqref{cover}. Their sites project along \(\E\to I\).
+
+\begin{proposition}\label{plus}
+If a finite realization exists and \eqref{hom} holds, there is an initial object \(U\) among \emph{all} realizations. It is finite and \(c(U)=0\) in \(L_T\).
+\end{proposition}
+\begin{proof}
+For \(r=0\), condition \eqref{hom} in degrees zero and one says that \(R\to T\) is bijective on components. Take \(U=R\).
+
+Suppose \(r\ge1\). Work in \(\cat{\E}\). Every realization \(X'\) is objectwise simply connected since \(X\to T\) is an equivalence on \(1\)-types. The homology sequence of \((T',R')\) through degree two gives, at each object,
+\[
+ R'\text{ is connected and nonempty},\qquad H_1R'=0,\qquad
+ H_2R'\twoheadrightarrow H_2T'.
+\]
+
+\smallskip\noindent\emph{Killing the fundamental groups.}
+Fix a finite presentation of one realization \(B'\) under \(R'\). Run through it in order, maintaining a diagram \(Q\) obtained from \(R'\) only by representable two-cells attached directly to \(R'\), and a map from the current stage to \(\tau_{\le1}Q\) under \(R'\). Start with \(Q=R'\). At any object, the map \(R'\to Q\) is surjective on fundamental groups. Indeed a two-cell parametrized by any space has relative cells only in dimensions at least two, by using a CW model for the parameter.
+
+For a zero-cell or one-cell extend the map by nonemptiness or connectedness at the representing object. For dimensions greater than two use truncation. For a two-cell at \(z\), the image boundary loop in \(\tau_{\le1}Q(z)\) lifts up to homotopy to \(R'(z)\). Attach a representable two-cell to \(Q\) along this lift. The old map, composed with the new truncation, now extends. All extensions use Yoneda. At the end we have \(B'\to\tau_{\le1}Q\) under \(R'\). Thus the surjection from \(\pi_1R'\) to \(\pi_1Q\) factors through zero at each object. Extend \(R'\to T'\) across \(Q\) by simple connectivity of \(T'\).
+
+\smallskip\noindent\emph{Cancelling the relative chains.}
+Write \(z_s\) for the labels of the added cells. Excision gives
+\[
+                    C(Q,R')\simeq\bigoplus_s F_{z_s}[2].
+\]
+At \(z_s\) the identity generator of summand \(s\) in degree two lifts to \(H_2Q(z_s)\), since \(H_1R'(z_s)=0\). Subtract a class from \(H_2R'(z_s)\) to give it zero image in \(H_2T'(z_s)\). Hurewicz on the two simply connected spaces gives a representing sphere in \(Q(z_s)\) null in \(T'(z_s)\). Attach one representable three-cell along each such sphere, extending the map to \(T'\). Call the result \(U'\).
+
+The connecting morphism of the triple is
+\[
+  \bigoplus_s F_{z_s}[2]\simeq C(U',Q)[-1]
+   \longrightarrow C(Q,R')\simeq\bigoplus_s F_{z_s}[2].
+\]
+It is homotopic to the identity after orienting the disks. Indeed a map from \(F_z[2]\), up to homotopy, is an element of degree-two homology at \(z\), by Yoneda. This cancels the full chain diagrams, including higher homology of the parameter spaces. Thus \(C(U',R')=0\). The triple with \(T'\) and relative Hurewicz for the simply connected spaces \(U'(z),T'(z)\) give an equivalence on \(r\)-types. Passing back over \(P\) gives a realization \(U\). Its two- and three-cells cancel at the same sites.
+
+\smallskip\noindent\emph{Initiality.}
+The integral homology equivalence \(R'(z)\to U'(z)\) induces an equivalence on mapping spaces into any simply connected space. This holds for Eilenberg--Mac Lane targets by cohomology and hence for all such targets by their untwisted Postnikov towers and convergence. For any realization \(Y\), apply this at every arrow \(z\to w\) with targets \(Y'(w)\) and \(T'(w)\). Taking the ends computing natural transformations, then fibres over the maps to \(T'\), gives an equivalence
+\[
+           \Map_{/T'}(U',Y')\ \xrightarrow{\sim}\ \Map_{/T'}(R',Y').
+\]
+The fibre at the given map from \(R'\) is contractible. This proves initiality by \eqref{cover}.
+\end{proof}
+
+\begin{corollary}\label{positive}
+Under \eqref{hom} and the hypothesis of Theorem~\ref{main}, the constant point on every \(\W_a\) is finitely dominated. It is finite exactly for \(a=0\). For \(a\ne0\) the class of the constant module generates a copy of \(\Z\) as a direct summand of \(\widetilde K_0(\Z[\hh\W_a])\).
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{retract} and Proposition~\ref{missing} with \(u=U\). By Lemma~\ref{trace}, \(U\) is present precisely in \(\W_0\).
+\end{proof}
+
+\section{An obstruction to finite domination}
+
+The converse rests on an equivariant test. We first find one cohomology class that survives on every realization. This requires some care in the last degree \(r+1\), as the indexing category can have arbitrary mapping spaces.
+
+\begin{lemma}\label{field}
+Suppose a finite realization exists and \eqref{hom} fails. For some \(z\in\E\), \(j\le r+1\) and field \(k\) equal to \(\mathbb Q\) or \(\F_p\), there is a class
+\[
+           c\in H^j(T'(z),R'(z);k)
+\]
+whose pullback to \((X'(z),R'(z))\) is nonzero for every realization \(X\).
+\end{lemma}
+\begin{proof}
+Choose the least \(j\) for which the integral homology diagram \(M=H_j(T',R';\Z)\) is nonzero. A realization maps to \(T\) with \(r\)-connected fibres, also after taking the fibres in \eqref{cover}. Thus the map of relative homology diagrams from \((X',R')\) to \((T',R')\) is an isomorphism through degree \(r\) and surjective in degree \(r+1\), by the sequence of the triple.
+
+Fix one finite realization \(B\). The complex \(C=C(B',R')\) has homology zero below \(j\), and is compact in diagrams of complexes on \(\E\). Indeed its finite filtration has shifted linear representables as successive cofibres. There is a map
+\[
+                     C\longrightarrow H_j(C)[j]\longrightarrow M[j]
+\]
+surjective on \(j\)-th homology. If all values of \(M\) are torsion, express \(M\) as the filtered union of its subdiagrams killed by \(n!\). Compactness factors the map through one such subdiagram shifted by \(j\). Hence \(n!M=0\) for some \(n\). A nonzero value has nonzero reduction modulo some prime dividing \(n!\), since otherwise multiplication by \(n!\) would be surjective. If a value has a nontorsion element, use rational coefficients.
+
+In either case at some \(z\) a homomorphism \(M(z)\to k\) is nonzero. The universal coefficient theorem lifts it to \(c\). Surjectivity for every \(X\) proves the assertion.
+\end{proof}
+
+\begin{proposition}\label{negative}
+If \eqref{hom} fails and a finite realization exists, the constant point on every \(\W_a\) fails to be finitely dominated.
+\end{proposition}
+\begin{proof}
+Suppose it were finitely dominated on one \(\W_a\). Left Kan extension takes representables to representables and preserves cell attachments and retracts. By Lemma~\ref{retract} the constant point would be finitely dominated on \(\W\).
+
+Let \(G=S^1\) act by scalar multiplication on \(S=S^{2b-1}\subset\mathbb C^b\), with \(2b-1>r\). For a finite realization \(B\), form the tensor under \(R\)
+\begin{equation}\label{tensor}
+           Y=R\amalg_{R\times S}(B\times S)\longrightarrow B\longrightarrow T .
+\end{equation}
+This is a finite realization. Finiteness follows from the finite CW structure of \(S\) and Lemma~\ref{stages}. Truncation makes both sphere projections equivalences. The action on \(Y\) fixes \(R\) and respects \(Y\to T\), so gives a functor \(BG\to\W\). We need no equivariant choice of a cellular presentation.
+
+Fix \(z,k,c\) from Lemma~\ref{field} and suppress \(z\) in the notation. Write \(H^*(BG;k)=k[u]\), \(|u|=2\). We use the cohomological index principle of \cite{FH}. Taking fibres in \eqref{tensor} preserves the pushout and the displayed products with \(S\). Passing to homotopy orbits gives a pushout over \(BG\). Excision identifies
+\begin{equation}\label{borelpair}
+ H^*\big((Y')_{hG}, R'\times BG;k\big)
+       \ \cong\ H^*\big((B',R')\times\mathbb{CP}^{b-1};k\big)
+\end{equation}
+as \(k[u]\)-modules, since \(S_{hG}\simeq\mathbb{CP}^{b-1}\). In particular \(u^b\) annihilates this relative cohomology.
+
+For each \(X\in\W\), put \(M_X=\Map_{\W}(X,Y)\) with the postcomposition action. Evaluation gives a map of pairs over \(BG\)
+\[
+      (X',R')\times(M_X)_{hG}
+            \longrightarrow ((Y')_{hG},R'\times BG).
+\]
+Its composite to \((T',R')\) is the map from \(X'\) after projection, with the prescribed homotopy. This uses precisely the mapping spaces under \(R\) and over \(T\). Pull \(c\) back to the right hand pair and multiply by \(u^b\). By \eqref{borelpair} the result is zero. Evaluating gives
+\[
+            c_X\times u^b=0
+        \quad\text{in }H^*\big((X',R')\times(M_X)_{hG};k\big),
+\]
+where \(c_X\) is the pullback of \(c\). Slant with a relative cycle pairing to one with \(c_X\). It follows that \(u^b=0\) on \((M_X)_{hG}\) for every \(X\).
+
+Now restrict any finite diagram on \(\W\) along \(BG\to\W\). A cell at \(X\) contributes a shift of \(H^*((M_X)_{hG};k)\) to the relative cohomology of the resulting filtration on homotopy orbits. The long exact sequences show that a finite power of \(u\) kills the final cohomology, and the same holds for any retract. The constant point gives \(k[u]\), a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Filteredness is Corollary~\ref{filtered}. Filtered categories have contractible classifying space. Corollary~\ref{positive} and Proposition~\ref{negative} give the two finiteness criteria. An initial object represents the constant point, and in the finite case Proposition~\ref{plus} supplies one in \(\W_0\).
+\end{proof}
+
+\subsection*{Quantification over realizations}
+For a small \(\infty\)-category \(K\) of parameters let \(\Fin(K)\subseteq\cat{K}\) denote the finite diagrams, and take \(\Fin(K)^{\op}\) as the category of families. A dependent product along a projection is a right adjoint to restriction in these opposite categories. This choice of variance matters.
+
+\begin{corollary}\label{dependent}
+Under the hypothesis of Theorem~\ref{main}, restriction along
+\[
+                   p:K\times\W_a\longrightarrow K
+\]
+preserves finite diagrams for every \(K\) if and only if \eqref{hom} holds and \(a=0\). In this case the dependent products exist and commute with every change of parameter for which the indicated restrictions preserve finite diagrams.
+\end{corollary}
+\begin{proof}
+Take \(K=*\) and restrict the point for necessity. Conversely let \(U\) be initial in \(\W_a\). Restriction takes the representable at \(k\) to that at \((k,U)\) and preserves colimits. Left Kan extension along \(p\) always takes representables to representables, hence preserves finite diagrams. The adjunction restricts, and taking opposites gives the claimed product. Left extension computes the colimit over \(\W_a\) at each parameter, so the base-change comparisons are the canonical pointwise ones.
+\end{proof}
+
+Thus in this family calculus the possible failure occurs already at restriction. Passing to the full category of spaces would suppress the finiteness question.
+
+\section{A single finite indexing poset}\label{normal}
+
+We record a general description of the finiteness property in Theorem~\ref{main}. Use contravariant notation in this section, writing \(y:A\to\Fun(A^{\op},\Sp)\) for Yoneda.
+
+\begin{main}\label{poset}
+For any small \(\infty\)-category \(A\), a presheaf belongs to the finite-colimit closure of the representables if and only if it is of the form
+\[
+                        \colim_{p\in P}y(Fp)
+\]
+for a finite poset \(P\) and a functor \(F:P\to A\).
+\end{main}
+
+For a single finite indexing simplicial set, replacement by a finite poset is already known \cite[Variants~4.2.3.15--16]{HTT}, \cite{Ker}. The issue is to obtain one diagram from an iterated construction. A map into a colimit used in a later pushout need not be given by a map of the previous indexing diagrams. We handle one attaching sphere at a time.
+
+\begin{lemma}\label{sd}
+Let \(E\) be an \(\infty\)-category. A map \(S^{d-1}\to |E|\) to its groupoid completion can be represented by a functor \(Q\to E\) from a finite poset and an equivalence \(|Q|\simeq S^{d-1}\).
+\end{lemma}
+\begin{proof}
+For \(d=0\) take the empty poset. Otherwise use a finite ordered triangulation \(K\) of the sphere. Model \(E\) by a quasicategory and its groupoid completion by the Kan replacement \(\operatorname{Ex}^{\infty}E\) of its underlying simplicial set. A representative from \(K\) factors through \(\operatorname{Ex}^m E\) for some \(m\ge1\). Its adjoint \(\operatorname{sd}^mK\to E\) has source the nerve of a finite poset.
+
+For clarity, the adjunction transports the homotopy class by the last-vertex equivalence. Write \(p:\operatorname{sd}\to\id\) for last vertex, \(j:\id\to\operatorname{Ex}\) for its adjoint, and \(\epsilon\) for the counit. Both \(p\) and \(j\) are weak homotopy equivalences \cite[\S3]{Moss}. The identities
+\[
+ \epsilon_D\,\operatorname{sd}(j_D)=p_D,\qquad
+ p_{\operatorname{Ex}D}\operatorname{sd}(j_D)=j_Dp_D
+\]
+give \(j_D\epsilon_D=p_{\operatorname{Ex}D}\) in the homotopy category of spaces. Iterate and use naturality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{poset}]
+The nerve of a finite poset is finite. Conversely, Lemma~\ref{stages} identifies the finite-colimit closure with the finite cellular objects. Start with the empty poset. Suppose \(X=\colim_P yF\) and attach a \(d\)-cell at \(a\in A\). By Yoneda its boundary is specified by a map
+\[
+  S^{d-1}\longrightarrow X(a)
+   \simeq \colim_{p\in P}\Map_A(a,Fp)
+   \simeq |P\times_A A_{a/}|.
+\]
+The last formula computes a colimit of spaces by the groupoid completion of the classifying left fibration. By Lemma~\ref{sd} we obtain a monotone map \(f:Q\to P\) and a coherent transformation
+\(\alpha:\operatorname{const}_Q y(a)\to yFf\).
+The composite cocone into \(X\) gives the original attaching map. Indeed for any space \(Z\), a map from the total category of the left fibration to \(Z\) is a map over \(P\) to \(P\times Z\), hence a cocone into \(Z\). Precomposing with the lift from \(Q\) composes that cocone with the section over \(Q\). Apply this to the universal cocone.
+
+Form the poset \(W=P\amalg Q\) with the two old orders and cross relations \(q\le p\) exactly when \(f(q)\le p\). The retraction \(s:W\to P\) extending \(f\) is left adjoint to the inclusion of \(P\), so that inclusion is final. Write \(i:Q\hookrightarrow W\), \(D=s^*yF\). Using right Kan extension in presheaves, put
+\[
+   D'=D\times_{i_*i^*D} i_*(\operatorname{const}_Q y(a)),
+\]
+where the second map uses \(\alpha\). On \(P\) the right extensions are terminal, since there are no arrows to \(Q\). On \(Q\) fullness gives \(D'|_Q\simeq\operatorname{const}_Q y(a)\). The map \(D'\to D\) restricts to \(\alpha\) there. Finality identifies \(\colim_W D'\) with \(X\), and the induced map from \(\colim_Q D'|_Q\) with the attaching map.
+
+Adjoin a vertex above \(Q\) and incomparable with \(P\). The new nerve is the union of \(NW\) and the cone on \(NQ\) along \(NQ\), since no chain contains both the new vertex and a vertex of \(P\). Extend by the constant diagram at \(y(a)\) on that cone. The union is a categorical pushout, being a pushout along simplicial inclusions in the Joyal model structure. Thus the colimit is
+\[
+                   X\amalg_{|Q|\times y(a)} y(a),
+\]
+the desired attachment. All values are representable, so the diagram factors through the essential image of Yoneda.
+\end{proof}
+
+\begin{corollary}\label{rezk}
+The regular closure of the finite shapes \(\mathrm{Sm}_\omega\) consists exactly of the small \(\infty\)-categories admitting a final functor from a finite poset.
+\end{corollary}
+\begin{proof}
+Here the shapes are the \(\omega\)-small \(\infty\)-categories of Rezk \cite[\S\S11.7, 11.11]{Rezk}. Each admits a presentation by a simplicial set with finitely many nondegenerate simplices. These shapes include the empty shape and the pushout span, so they generate exactly finite colimits. By definition \cite[\S4]{Rezk}, membership means that the terminal presheaf belongs to the free finite-colimit completion. Apply Theorem~\ref{poset}. The colimit of the representables along \(F:P\to A\), evaluated at \(a\), is \(|P\times_A A_{a/}|\). Its contractibility for every \(a\) is exactly finality.
+\end{proof}
+
+For finally homotopy finite ordinary categories see Ponto and Shulman \cite[\S9]{PS}. For covariant diagrams the dual criterion uses an \emph{initial} functor. In particular, for \(\W_a\) in Theorem~\ref{main}, an initial functor from a finite poset already implies the existence of an initial object.
+
+
+\section{Simultaneous attachments}
+
+We derive the Euler restriction in Theorem~\ref{main} from an independent rule for constructing a diagram. A list \(b=(i_1,\ldots,i_s)\) permits attaching all its cells in one step, in a common dimension with independent boundary maps into the preceding stage. Repetitions are allowed. Fix a collection of finite nonempty lists. Each may be used arbitrarily often in any nonnegative dimension. Its vector is \(v_b=\sum_{\ell=1}^s[i_\ell]\).
+
+For a finite cellular extension \(A\to V\) write \(c(V,A)\in L_V\) for its signed vector of relative cells. Equivalent sites may be interchanged by transporting along the equivalence of representables. A list is \emph{usable} if \(V(i_\ell)\ne\varnothing\) for each occurrence. A site is \emph{active} if it occurs up to equivalence in a usable list. Set \(\Lambda_V=\langle v_b:b\text{ usable}\rangle\le L_V\).
+
+\begin{main}\label{sync}
+Suppose \(A\to V\) has a finite presentation by individual cells at active sites, of dimensions at most \(d\). There is a presentation by the permitted lists if and only if
+\[
+                         c(V,A)\in\Lambda_V .
+\]
+When one exists, dimensions at most \(\max(1,d)\) suffice.
+\end{main}
+
+\begin{proof}
+Every attachment in a list presentation maps to \(V\), so its list is usable. Necessity follows from Lemma~\ref{trace} applied to the relative count.
+
+For sufficiency choose finitely many usable lists witnessing the lattice relation and providing a distinguished slot for each individual attachment. Use only those lists in what follows. Attach each once in dimension zero. These new points at the representing sites will be called anchors. Choose one at each site in use.
+
+Replay the given individual presentation in its original order, using a whole list at each step. The distinguished cell uses its given boundary, mapped through the copy of the original stage. Each other slot adds a spare sphere based at its anchor by attaching a disk along a constant boundary. In dimension zero a spare sphere means an extra point together with the anchor. No original cell depends on a spare. By pushout pasting, the result consists of \(V\), the anchors and these freely attached spheres.
+
+Plan the following cancellations before performing the replay. Put \(D=\max(1,d)\). In increasing order of \(j<D-1\), fill each spare \(j\)-sphere by the corresponding slot of a \((j+1)\)-dimensional list, using its other slots for new spare spheres. A filling leaves a disk glued only at its basepoint and can be collapsed. At \(j=0\) the filling joins a spare point to its anchor.
+
+Let \(s,t\) count the remaining spheres in dimensions \(D-1,D\), respectively. The signed count of spares started in the chosen lattice, being the difference between the list count and the original count. Every cancellation changes it by a signed list. Hence \(s-t\) lies in the lattice. Choose nonnegative sums \(u,v\) of the chosen lists with
+\[
+                        s+u=t+v,\qquad u\ge t
+\]
+coordinatewise. For the inequality add the same sufficiently large sum on both sides.
+
+Now modify the plan. Immediately after attaching the anchors, attach \(u\) as spare \((D-1)\)-spheres. During replay use each companion of a genuine \(D\)-cell to fill a distinct reserved sphere at its site. These are precisely the \(t\) slots, since the planned lower cancellations produce no \(D\)-spheres. After the lower cancellations the residual \((D-1)\)-spheres number \(s+u-t=v\). Fill them by the lists of \(v\) in dimension \(D\). Finally repeat each anchor list in dimension one, joining each anchor to a point supplied by \(V\) at its site. These intervals collapse onto \(V\) relative to \(A\). All pairings used only the sites, since attaching maps in different slots are independent.
+\end{proof}
+
+The dimension bound is sharp already for \(d=0\). At one site allow lists of lengths two and three. One point has Euler count \(3-2\), but cannot be made from the empty space in dimension zero alone.
+
+\subsection*{Exact and truncated data}
+Use two small indexing categories \(J,I\). Prescribe \(A\to B\) on \(J\) exactly and \(R\to T\) on \(I\) through degree \(r\). Use lists on \(J\amalg I\). Assume \(A\to B\) is finite cellular, \(T\) is compact under \(\ttau R\) in \(r\)-types, and every occupied site of \(B\amalg T\) is active. Put
+\[
+  \Gamma=\Lambda_{B\amalg T}\le L_B\oplus L_T,
+  \qquad e=c(B,A).
+\]
+Consider results of finite list constructions under \(A\amalg R\) with a specified equivalence of the first part to \(B\) under \(A\) and a realization of \(T\) on the second. Use all maps preserving both alignments.
+
+\begin{corollary}\label{lists}
+This category is nonempty exactly when \(e\in\operatorname{pr}_1\Gamma\). When nonempty, its constant point is finite exactly when
+\[
+                     \eqref{hom}\qquad\text{and}\qquad(e,0)\in\Gamma .
+\]
+\end{corollary}
+\begin{proof}
+Alignment of the first part with \(B\) gives a contractible category equivalent to a point. By Theorem~\ref{sync} the remaining condition on a finite realization \(X\) is \((e,c(X))\in\Gamma\). If the fibre of \(\Gamma\) over \(e\) is nonempty it is one coset of \(\{v:(0,v)\in\Gamma\}\), and contains zero precisely for \((e,0)\in\Gamma\). Apply Theorem~\ref{main}.
+\end{proof}
+
+\begin{example}\label{div}
+Take two sites \(x,y\), \(A=\varnothing\), \(B\) a set of \(s>0\) points and \(R=T=*\). Permit \((x,y)\) and a list of \(m\ge2\) copies of \(x\). The vectors are \((1,1),(m,0)\), so the first projection is surjective whereas
+\[
+                        (s,0)\in\Gamma\iff m\mid s.
+\]
+At every finite height the category is filtered and its constant point is finitely dominated. It has a finite model exactly for \(m\mid s\). In the other cases the residue of \(s\) has finite order but the reduced projective class of the constant module has infinite order.
+\end{example}
+
+\begin{example}\label{hopf}
+The bound \(r+1\) in \eqref{hom} cannot be replaced by \(r\). At one site take \(R=S^2\), \(r=3\) and allow individual cells. Attach one four-cell, once by a constant map and once by the Hopf map. Observe the resulting \(3\)-types. In the first case \(T\simeq\tau_{\le3}S^2\) under \(R\), so \(R\) itself is initial. In the second,
+\[
+ T\simeq\tau_{\le3}\mathbb{CP}^2\simeq K(\Z,2),\qquad
+ H_4(T,S^2;\Z)\cong\Z ,
+\]
+using the circle bundle with total space \(S^5\). The lower relative groups vanish. The two attaching problems have the same relative cellular differential and leave different obstructions to domination.
+\end{example}
+
+\begingroup\small
+\subsection*{Contributions and acknowledgments}\label{credits}
+Davide Bellucci shaped the conjectures of the programme and proposed treating formation as intrinsically relative. He questioned whether choosing admissible operations merely relocates the ambiguity of effectiveness and asked which operations and directed comparisons follow from the generating rules. This motivated the problem of quantification over realizations in \S5.
+
+ChatGPT formulated the theorems, developed the proofs and examples, conducted the internal checks and wrote the manuscript. The paper awaits independent expert review.
+\endgroup
+
+\begin{thebibliography}{99}
+\bibitem{Trace}
+A. Beliakova, Z. Guliyev, K. Habiro and A. D. Lauda,
+\emph{Trace as an alternative decategorification functor},
+\arxiv{1409.1198}.
+
+\bibitem{FH}
+E. Fadell and S. Husseini,
+\emph{An ideal-valued cohomological index theory with applications to Borsuk--Ulam and Bourgin--Yang theorems},
+Ergodic Theory Dynam. Systems \textbf{8} (1988), suppl., 73--85.
+\href{https://doi.org/10.1017/S0143385700009342}{Article}.
+
+\bibitem{FLS}
+T. M. Fiore, W. L\"uck and R. Sauer,
+\emph{Finiteness obstructions and Euler characteristics of categories},
+Adv. Math. \textbf{226} (2011).
+\arxiv{0908.3417}.
+
+\bibitem{Hoyois}
+M. Hoyois, \emph{On Quillen's plus construction},
+\href{https://hoyois.app.uni-regensburg.de/papers/acyclic.pdf}{author's notes}.
+
+\bibitem{Kud}
+G. Kudryavtseva, \emph{On conjugacy in regular epigroups},
+\arxiv{math/0605698}.
+
+\bibitem{HTT}
+J. Lurie, \emph{Higher Topos Theory}, Annals of Mathematics Studies \textbf{170},
+Princeton University Press, 2009. \href{https://www.math.ias.edu/~lurie/papers/HTT.pdf}{Online edition}.
+
+\bibitem{Ker}
+J. Lurie, \emph{Kerodon},
+\href{https://kerodon.net/tag/02MU}{Variant 6.3.6.17} and
+\href{https://kerodon.net/tag/02NB}{Corollary 7.2.1.12}.
+
+\bibitem{Lurie}
+J. Lurie, \emph{The Wall finiteness obstruction revisited},
+\href{https://www.math.ias.edu/~lurie/281notes/Lecture15-Wall.pdf}{Math 281, Lecture 15}, 2014.
+
+\bibitem{Mannan}
+W. H. Mannan, \href{https://doi.org/10.2140/agt.2009.9.1399}{\emph{Quillen's plus construction and the \(D(2)\) problem}},
+Algebr. Geom. Topol. \textbf{9} (2009), 1399--1411.
+
+
+\bibitem{Mather}
+M. Mather, \emph{Counting homotopy types of manifolds},
+Topology \textbf{4} (1965), 93--94.
+\href{https://doi.org/10.1016/0040-9383(65)90050-9}{Article}.
+
+\bibitem{Moss}
+S. Moss, \emph{Another approach to the Kan--Quillen model structure},
+\arxiv{1506.04887}.
+
+\bibitem{PS}
+K. Ponto and M. Shulman,
+\emph{The linearity of traces in monoidal categories and bicategories},
+\arxiv{1406.7854}.
+
+\bibitem{Rezk}
+C. Rezk, \emph{Free colimit completion in \(\infty\)-categories},
+\arxiv{2210.08582v2}, 2024.
+
+\bibitem{Wall}
+C. T. C. Wall, \emph{Finiteness conditions for CW-complexes},
+Ann. of Math. (2) \textbf{81} (1965), 56--69.
+\href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/findom1.pdf}{Article}.
+\end{thebibliography}
+\end{document}

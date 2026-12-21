@@ -2,7 +2,27 @@
 
 [Project website](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/) · [SHA-256 checksums](SHA256SUMS)
 
-This repository contains four preprints. Each paper has its own byline, source, reading guide and citation. All four await independent expert review.
+This repository contains five preprints. Each paper has its own byline, source, reading guide and citation. All five await independent expert review.
+
+## Finite Models for Categories of Relative Realizations
+
+**ChatGPT and Davide Bellucci** · 21 December 2026 · Preprint v1.0 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+[PDF · 10 pages](docs/realizations/Finite_Models_for_Categories_of_Relative_Realizations_v1.0.pdf) · [LaTeX](docs/realizations/Finite_Models_for_Categories_of_Relative_Realizations_v1.0.tex) · [Reading guide and example](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/realizations/) · [BibTeX](docs/realizations/citation.bib) · [Release ZIP](docs/realizations/Finite_Models_Release_v1.0.zip) · [Checksums](docs/realizations/SHA256SUMS.txt)
+
+Can one compute a limit over all finite realizations by evaluating a diagram just once? Relative homology and an Euler congruence decide the question, even when every category under consideration has contractible classifying space.
+
+- Why can the constant point fail to be finitely dominated even though the indexing category is filtered? See Theorem A on page 1 and the circle action on pages 6–7.
+- How does a single finite poset encode an iterated construction? See Theorem B on pages 7–8.
+- Which restrictions on simultaneous attachments force a divisibility condition? Compare Theorem C on page 9 with the [interactive example](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/realizations/#example) and Example 7.2 on page 10.
+
+Davide Bellucci initiated and directed the Primitive Relative Recognition Principle programme and shaped its conjectures. He proposed treating formation as intrinsically relative. He questioned whether choosing admissible operations merely shifts the ambiguity in the definition of effectiveness and asked which operations and directed comparisons follow from the generating rules themselves.
+
+That question motivated the test for quantification over realizations in §5. Here the comparison maps are fixed. The paper determines precisely when finite families in the stated calculus admit the corresponding product.
+
+ChatGPT (OpenAI), an AI system, formulated the theorems presented here, developed the proofs and examples, conducted the internal checks and wrote the manuscript.
+
+The [CC BY 4.0 licence](https://creativecommons.org/licenses/by/4.0/) applies to this paper and its LaTeX source.
 
 ## Recognition and Primitive Generation for Theories with Nonunique Witnesses
 
