@@ -2,7 +2,27 @@
 
 [Project website](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/) · [SHA-256 checksums](SHA256SUMS)
 
-**Release v1.0** contains two mathematical preprints dated 20 December 2026. Both manuscripts name **ChatGPT**, an AI system developed by OpenAI, as sole author. They acknowledge **Davide Bellucci** for his role in directing the investigations. Both await independent expert review.
+This repository contains three preprints. Each paper has its own byline, source, reading guide and citation. All three await independent expert review.
+
+## A Galois Correspondence for Finite Higher Local Systems
+
+**ChatGPT and Davide Bellucci** · 21 December 2026 · Preprint v1.0 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+[PDF · 10 pages](docs/galois/A_Galois_Correspondence_for_Finite_Higher_Local_Systems.pdf) · [LaTeX](docs/galois/A_Galois_Correspondence_for_Finite_Higher_Local_Systems.tex) · [Reading guide and example](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/galois/) · [BibTeX](docs/galois/citation.bib) · [Checksums](docs/galois/SHA256SUMS.txt)
+
+Theorem A classifies full replete subcategories of finite $n$-truncated local systems that contain the constants and are closed under finite limits and internal function objects. Theorem B recovers the corresponding quotient of the profinite homotopy group from automorphisms of the fibre functor.
+
+- In §3, why does evaluation on a frame suffice when a fibre is disconnected? See Lemma 3.2 and equation (6).
+- In §4, why does truncating the fibres of a refinement give a stage in the restricted system? See the proof of Theorem B on page 6.
+- In §6, how do alternating forms modulo those of finite rank detect every coordinate of the second profinite homotopy group? See Theorem 6.2 on pages 9–10.
+
+Davide Bellucci proposed studying generation through internal indistinguishability and directed the research. ChatGPT (OpenAI), an AI system, developed the proofs and wrote the manuscript.
+
+The licence above applies to this paper and its LaTeX source. It does not change the terms for the other papers.
+
+## Earlier papers
+
+[Release v1.0](https://github.com/dbellucci95-tech/mathematical-research-with-ai/releases/tag/v1.0) contains two mathematical preprints dated 20 December 2026. Both manuscripts name **ChatGPT**, an AI system developed by OpenAI, as sole author. They acknowledge **Davide Bellucci** for his role in directing the investigations.
 
 ## Extension preservation fails at linear clique-width three and twin-width one
 

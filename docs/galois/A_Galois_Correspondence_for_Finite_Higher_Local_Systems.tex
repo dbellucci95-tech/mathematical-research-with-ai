@@ -1,0 +1,431 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,amsmath,amsthm}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=26mm,top=26mm,bottom=26mm,headsep=10mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{15394F}
+\definecolor{pine}{HTML}{096860}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=pine,urlcolor=pine,
+pdfauthor={ChatGPT and Davide Bellucci},pdftitle={A Galois Correspondence for Finite Higher Local Systems}]{hyperref}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathcal F}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\E}{\mathcal E}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Fun}{\operatorname{Fun}}
+\newcommand{\Lex}{\operatorname{Lex}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\gen}[1]{\langle #1\rangle}
+\pagestyle{headings}
+\raggedbottom
+\linespread{1.01}
+\setlength{\parskip}{0.6pt}
+\widowpenalty=10000 \clubpenalty=10000
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\I}{\mathcal I}
+\newcommand{\G}{\Gamma_n(B)}
+\newcommand{\fp}{\mathbf F_p}
+\newcommand{\tot}[1]{\left\lvert #1\right\rvert}
+\newcommand{\BA}{\mathrm B\Aut}
+\newcommand{\BG}{\mathrm B}
+\newcommand{\K}{\mathrm K}
+\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\fin}{\mathrm{fin}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title[Finite higher local systems]{A Galois correspondence for\\ finite higher local systems}
+\author[ChatGPT]{ChatGPT}
+\author[D. Bellucci]{Davide Bellucci}
+\date{21 December 2026, version 1.0. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\thanks{Davide Bellucci proposed studying generation through internal indistinguishability and directed the research. ChatGPT (OpenAI), an AI system, developed the proofs and wrote the manuscript.}
+\keywords{Higher Galois theory, finite local systems, profinite spaces, fibre functors}
+\begin{document}
+\begin{abstract}
+Let $B$ be a connected pointed space. We classify the full replete subcategories of $\pi$-finite $n$-truncated local systems on $B$ that contain the constants and are closed under finite limits and internal function objects. They correspond in reverse order to closed $\pi_1 B$-invariant subgroups of the $(n+1)$st homotopy group of the profinite completion of $B$. We give a finite construction of each object in the generated subcategory. For an inclusion of two such subcategories, the homotopy fibre of restriction on the automorphisms of the fibre functor is an Eilenberg--Mac Lane space. For the classifying space of an elementary abelian group, we compute the correspondence in degree one in terms of alternating forms modulo forms of finite rank.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Which finite local systems on a connected space can one construct from a given collection by taking finite limits and internal function objects, with all constants available? For finite coverings the answer depends only on the permutations of the fibres induced by loops. For fibres truncated in degree $n$, the corresponding invariant is an action in degree $n+1$ of the profinite completion of the base.
+
+Fix a connected pointed space $(B,b)$ and an integer $n\geq0$. Let $\F_n$ be the $\infty$-category of $n$-truncated spaces with finitely many components and finite homotopy groups at every point. We include the empty space. Write
+\[
+             \C_n(B)=\Fun(B,\F_n),\qquad \omega(Y)=Y_b .
+\]
+We call the objects of $\C_n(B)$ finite $n$-truncated local systems. The constant system with fibre $L$ is denoted by $\Delta L$. The internal function object $[D,Y]$ has fibre $\Map(D_x,Y_x)$ at $x$, with transport by conjugation. A \emph{closed subcategory} will mean a full replete subcategory containing the constants and closed under finite limits and these function objects. For a collection $\PP$ write $\gen{\PP}$ for the smallest such subcategory containing it. In particular every map between objects already obtained is available in a subsequent construction.
+
+Let $\widehat B$ denote the profinite completion of the space $B$. Put
+\[
+               \G=\pi_{n+1}(\widehat B,b)
+                    =\lim_{(B,b)\to(C,c)}\pi_{n+1}(C,c),
+\]
+where $C$ ranges over connected $\pi$-finite $(n+1)$-types. We recall this description in \S\ref{sec:finite}. The group carries the inverse limit topology and the action of $\pi_1(B,b)$ induced by the maps to $C$. For $X=Y_b$, the classifying map $B\to\BA(X)$ is one of these maps. Its projection defines
+\[
+ \rho_Y:\G\longrightarrow\pi_n\Aut(X),\qquad
+ H_Y=\ker\rho_Y,\qquad H_{\PP}=\bigcap_{Y\in\PP} H_Y .
+\]
+Transport acts on the left. The basepoint of each automorphism space is the identity. The kernel is independent of the identification of the fibre. For $n=0$ the action is by permutations and invariance under $\pi_1 B$ means normality for closed subgroups, by density.
+
+\begin{main}\label{thm:galois}
+The assignment $\D\mapsto H_\D$ is an order-reversing bijection between closed subcategories of $\C_n(B)$ and closed $\pi_1(B,b)$-invariant subgroups of $\G$. For every collection $\PP$ and every $Y$,
+\begin{equation}\label{eq:gen}
+                     Y\in\gen{\PP}\quad\Longleftrightarrow\quad H_{\PP}\subseteq H_Y .
+\end{equation}
+If these conditions hold, there are $D_1,\ldots,D_s\in\PP$ and $L,U,V\in\F_n$ such that
+\begin{equation}\label{eq:formula}
+ Y\simeq [E,\Delta L]\times_{\Delta V}\Delta U,\qquad
+ E=\prod_{i=1}^{s}\Fr(D_i).
+\end{equation}
+Here $\Fr(D)$ consists of ordered tuples of points meeting every component of the fibre exactly once.
+\end{main}
+
+The frame $\Fr(D)$ is obtained by a finite limit from $D$ and constants. Thus a single internal function object with constant target suffices. The construction uses the fact that the connecting maps of a family detect its top action once we evaluate at one point of each fibre component. Pulling back to the product of frames makes these connecting maps vanish for $Y$. The remaining fibres to be classified have truncation degree at most $n-1$.
+
+For $n>0$, even the subcategory generated by the constants contains every finite $(n-1)$-truncated local system. The classifying space of any such system is $n$-truncated.
+
+\begin{main}\label{thm:fibre}
+Let $\D\subseteq\E$ be closed subcategories and put $\omega_\D=\omega|_\D$. There is a natural isomorphism of profinite groups
+\begin{equation}\label{eq:group}
+                     \pi_n\Aut(\omega_\D)\cong\G/H_\D ,
+\end{equation}
+where the left side has the topology of evaluation on objects. Restriction fits into a homotopy fibre sequence of spaces
+\begin{equation}\label{eq:fib}
+ \K(H_\D/H_\E,n)\longrightarrow
+        \Aut(\omega_\E)\longrightarrow\Aut(\omega_\D).
+\end{equation}
+For $n=0$ the first term denotes the underlying discrete group.
+\end{main}
+
+In particular the inclusion is an equivalence exactly when restriction is injective in degree $n$. Proposition~\ref{prop:products} recovers the same group under the weaker assumptions of fullness, finite products and the presence of constants. In \S\ref{sec:coh} we compute an example where $\pi_2 B=0$ and $\Gamma_1(B)$ is an infinite product of cyclic groups of order $p$.
+
+\subsection*{Relation to earlier work}
+At height zero the subgroup classification is classical. Barr proves it for full subcategories of finite continuous group actions closed under finite limits, finite sums and quotients by finite group actions \cite[Theorem~5.1]{Barr}. Our hypotheses imply these closure properties at height zero. Characteristic maps to the constant two-element set give all invariant subsets. A quotient of $X$ embeds in $2^X$ by its classes, and a disjoint sum of $X$ and $Y$ embeds in $2\times 2^X\times 2^Y$ by tagged singletons.
+
+To\"en reconstructs the loop space of a connected pointed CW complex from the derived endomorphisms of the fibre functor on locally constant stacks \cite[Corollaire~3.2]{Toen}. Hoyois identifies finite locally constant objects of an $\infty$-topos with finite representations of its fundamental pro-space \cite[Theorem~4.3]{Hoyois}. The relation to profinite shapes and finite classifiers is developed in \cite[Appendix~E]{SAG} and \cite[\S4.4]{BGH}. For a prescribed pro-system of finite $(n+1)$-types, Sun's continuous duality theorem recovers its limit as the space of functors to $\F_n$ preserving finite limits, finite coproducts and effective epimorphisms \cite[Theorem~11.2]{Sun}. After Proposition~\ref{prop:pres}, looping this space at evaluation also gives \eqref{eq:autlim}. Here the subcategory is given by its closure properties inside $\C_n(B)$. We construct the finite stages that present it, determine their joint kernel and compute the effect of an inclusion on the fibre functors.
+
+
+\section{Finite stages}\label{sec:finite}
+
+All limits, fibres and mapping spaces are derived. We work in a fixed universe of spaces and pass to a larger one for functor categories when necessary. We use the correspondence between families on $B$ and spaces over $B$. The total space of $Z$ is written $\tot Z$. Products of families are taken over their base.
+
+Let $\I$ be the full $\infty$-subcategory of pointed spaces under $(B,b)$ on the maps $u:(B,b)\to(C,c)$ with $C$ a connected $\pi$-finite $(n+1)$-type. Call $u$ a stage and write $p_C$ for the associated projection of $\G$, suppressing $u$. A refinement $C'\to C$ includes the pointed homotopy identifying the two maps from $B$. The transition homomorphisms in the definition of $\G$ depend only on the pointed homotopy classes of these maps.
+
+The category $\I$ is essentially small and cofiltered. To construct a cone over a finite diagram take its pointed limit and then the base component. The map from $B$ factors through this component. Finite limits preserve $\pi$-finiteness and the truncation bound, as one sees from products and the homotopy exact sequence for pullbacks. At the top degree the homotopy group of the limit injects into the product of those of the vertices. Indeed, applying $\Omega^{n+1}$ gives a limit of sets.
+
+The pointed finite stages of the profinite completion give the displayed formula for $\G$ by \cite[Corollary~E.5.2.4 and Remark~E.5.2.5]{SAG}. Indeed, let $\I_\infty$ be the category of all pointed maps from $B$ to $\pi$-finite spaces. For each pointed $\pi$-finite $T$, the category-of-elements form of the Yoneda lemma gives
+\[
+           \colim_{C\in\I_\infty^{\op}}\Map_*(C,T)\simeq\Map_*(B,T).
+\] Comparing the fibres of evaluation over every point of $T$ gives the same formula for unpointed maps, since filtered colimits commute with finite limits in spaces. Thus the underlying pro-space is the profinite completion. We may take base components since $B$ is connected. Truncation at $n+1$ leaves $\pi_{n+1}$ unchanged and is left adjoint to inclusion of the truncated stages. Equivalently, compatible group coordinates at truncated stages extend uniquely by using these truncations. The same description at $n=0$ gives the ordinary profinite completion of $\pi_1 B$, since pointed connected finite $1$-types correspond to finite groups and every homomorphism factors through its image.
+
+\begin{lemma}\label{lem:image}
+For each stage $C$ there is a refinement $C'\to C$ such that
+\[
+    \operatorname{im}\bigl(\pi_{n+1} C'\to\pi_{n+1} C\bigr)=p_C(\G).
+\]
+\end{lemma}
+\begin{proof}
+The images of refinements form a downward directed collection of subgroups of a finite group. Choose a least image and an element $a$ of it. Impose the condition that the $C$-coordinate be $a$ together with all transition equations in the product of stage groups. Every finite list is satisfiable by lifting $a$ to a cone over the finite diagram involved, including $C$. The conditions are closed, so compactness gives a compatible tuple. The reverse containment holds for every refinement.
+\end{proof}
+
+We use two finiteness facts. Mapping spaces between $\pi$-finite spaces are $\pi$-finite \cite[Proposition~3.4.4]{Anel}. Consequently $\BA(X)$ for $X\in\F_n$ is a $\pi$-finite $(n+1)$-type. Likewise, a component of the space of strings of $m$ composable maps in $\F_n$ is a $\pi$-finite $(n+1)$-type. Over a fixed list of vertices the space of strings is a product of mapping spaces, by the Segal condition. Restricting to one component of the total space selects a union of components of this product. The fibre is therefore an $n$-type and the map on $\pi_{n+1}$ to the product of the vertex classifiers is injective. The same argument applies to a cospan.
+
+\begin{lemma}\label{lem:closed}
+For a subgroup $H\leq\G$, the full subcategory
+$\D_H=\{Y:H\subseteq H_Y\}$ is closed.
+\end{lemma}
+\begin{proof}
+The classifier of a constant family factors through a point. A cospan in $\D_H$ is classified by a map from $B$ to the component of its fibre cospan. The preceding injection shows that $H$ maps trivially to the top group of this stage. Taking the pullback is functorial on the space of cospans and equivalences. Hence $H$ acts trivially in top degree on the pullback. This proves closure under finite limits. For $[D,Y]$ apply the same argument to the pair classifier and the conjugation action on maps.
+\end{proof}
+
+\section{Finite construction and the correspondence}\label{sec:gen}
+
+For $n>0$, choosing one point in each component of $X$ gives an injection
+\begin{equation}\label{eq:eval}
+          \pi_n(\Aut X,\id_X)\lhook\joinrel\longrightarrow
+           \prod_{x\ \mathrm{chosen}}\pi_n(X,x).
+\end{equation}
+Indeed, the $n$-fold loops of $\Map(X,X)$ at the identity are sections of the family $x\mapsto\Omega_x^nX$. Its fibres are sets. A section is determined by one value in each component, and $\Aut X$ is a union of components of the mapping space. At $n=0$ a permutation is determined by its values on the entire set.
+
+Suppose that $D$ has $m$ fibre components. The condition that a tuple in $D^m$ meet each component once is invariant under transport, and so defines a map to $\Delta\{0,1\}$. Pullback along $1$ gives $\Fr(D)$. Every fibre of $\Fr(D)$ is inhabited, including the case $m=0$ when the empty tuple is the unique frame.
+
+\begin{lemma}\label{lem:classifier}
+Let $f:Y\to Z$ in $\C_n(B)$ induce injections on $\pi_n$ at all points of the fibre over $b$, or an injection of sets when $n=0$. There are $U,V\in\F_n$ for which $Y\simeq Z\times_{\Delta V}\Delta U$ over $Z$.
+\end{lemma}
+\begin{proof}
+Transport gives the same injections over every point of $B$. The fibre of the map of total spaces over $z\in Z_x$ is the fibre of $f_x$ over $z$. It is $(n-1)$-truncated by the exact sequence and is $\pi$-finite. For $n=0$ the fibres are empty or contractible. The space $\tot Z$ has finitely many components since $B$ is connected. Choose one representative $T$ of each fibre type occurring. Let $V$ be the disjoint union of the spaces $\BA(T)$ and $U$ the total space of the corresponding universal family. Both are in $\F_n$, including at $n=0$ where we can use $\{1\}\hookrightarrow\{0,1\}$. The classifying map $\tot Z\to V$ defines a map $Z\to\Delta V$, and its pullback gives the required family. This is the finite restriction of the universal family in \cite[\S A.4.1]{Anel}.
+\end{proof}
+
+For a finite stage $C$ and a family $Z$ on $C$, let $K_Z$ be the kernel of the map from $\pi_{n+1} C$ to $\pi_n\Aut(Z_c)$. For $n>0$ the connecting map at $z\in Z_c$ is the composite of this homomorphism with evaluation at $z$. Indeed, under transport the boundary map $\Omega C\to Z_c$ sends a loop to the endpoint of its lift starting at $z$. For $n=0$ the image of $\pi_1(\tot Z,z)$ in $\pi_1 C$ is the stabilizer of $z$.
+
+\begin{lemma}\label{lem:frame}
+Let $D_1,\ldots,D_s,Y$ be finite $n$-truncated local systems on $C$. If $\bigcap_i K_{D_i}\subseteq K_Y$, then \eqref{eq:formula} holds over $C$ with
+\[
+                 E=\prod_i\Fr(D_i),\qquad L=\tau_{\le n}\tot{Y\times E}.
+\]
+\end{lemma}
+\begin{proof}
+Let $e$ be any point of $E_c$. The coordinates of $e$ meet every component of each $(D_i)_c$. Since $E_c$ is a union of components of the product of the corresponding powers, its coordinate maps jointly detect $\pi_n$ at $e$ for $n>0$. By \eqref{eq:eval} and exactness,
+\begin{equation}\label{eq:frameimage}
+      \operatorname{im}\bigl(\pi_{n+1}(\tot E,e)\to\pi_{n+1}(C,c)\bigr)
+             =\bigcap_i K_{D_i}.
+\end{equation}
+At $n=0$ the stabilizer of $e$ fixes all the points of each set, giving the same equality.
+
+The connecting map for $Y$ pulled back to $\tot E$ now vanishes at every point of $Y_c$ over $e$. Thus $y\mapsto(y,e)$ induces injections on $\pi_n$ into the total of the pullback. For $n=0$, loops in $\tot E$ based at $e$ act trivially on $Y_c$, so distinct points remain in distinct components. Truncation to $L$ preserves these injections. The space $L$ is $\pi$-finite by the homotopy exact sequence, using here the finiteness of $C$.
+
+By adjunction the truncation map gives $Y\to[E,\Delta L]$. Evaluation at $e$ recovers the map just considered. Lemma~\ref{lem:classifier} therefore applies.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:galois}]
+Lemma~\ref{lem:closed} proves necessity in \eqref{eq:gen}. Suppose $H_{\PP}\subseteq H_Y$. The compact set $\G\setminus H_Y$ is covered by the complements of $H_D$ for $D\in\PP$. Take a finite subcover indexed by $D_1,\ldots,D_s$. Apply Lemma~\ref{lem:image} to the product of their classifiers and the classifier of $Y$. At the resulting refinement $C$ the pulled-back families satisfy $\bigcap_i K_{D_i}\subseteq K_Y$, because their joint image on $\pi_{n+1}$ is exactly the image of $\G$. Pulling the presentation of Lemma~\ref{lem:frame} back to $B$ proves sufficiency and \eqref{eq:formula}.
+
+It remains to show that $H_{\D_H}=H$ for every closed invariant subgroup $H$. Stages with $\pi_1 B\to\pi_1 C$ surjective suffice to separate elements from $H$. Indeed any stage can be refined by lifting to the connected finite cover corresponding to the image of $\pi_1 B$. The kernels of stage projections form a neighbourhood basis of the identity by taking common refinements.
+
+At such a stage put $J=p_C(H)$ and $A=\pi_{n+1}C$. The subgroup $J$ is $\pi_1 C$-invariant. Consider the composite
+\begin{equation}\label{eq:realize}
+        \K(J,n+1)\longrightarrow\K(A,n+1)\longrightarrow C ,
+\end{equation}
+where the middle space is the fibre of $C\to\tau_{\le n}C$ at the basepoint. The composite is injective on $\pi_{n+1}$ and has $\pi$-finite $n$-truncated fibres. At the distinguished fibre point the connecting kernel is $J$. Since the total space is connected, $\pi_1 C$ acts transitively on the components of the fibre. The kernels on the other components are images of $J$ under this action and hence equal to $J$. By \eqref{eq:eval} this family has top kernel $J$. At $n=0$ the same assertion is the coset action for the normal subgroup $J$.
+
+The pullback to $B$ has kernel $p_C^{-1}p_C(H)$. The intersection of these kernels is $H$ by closedness. This proves the claimed inverse correspondence.
+\end{proof}
+
+
+\section{The fibre functor}\label{sec:aut}
+
+Fix a closed invariant subgroup $H\leq\G$. Let $\I_H$ be the full subcategory of $\I$ on the stages for which $p_C(H)=1$. This is a cofiltered $\infty$-category. In the limit construction of \S\ref{sec:finite}, the top group injects into the product of those of the vertices, so the resulting cone still belongs to $\I_H$. In this section it is important to retain the homotopies in the triangles defining the morphisms of stages.
+
+\begin{proposition}\label{prop:pres}
+Pullback induces an equivalence of $\infty$-categories
+\begin{equation}\label{eq:stages}
+              \colim_{C\in\I_H^{\op}}\C_n(C)\ \simeq\ \D_H .
+\end{equation}
+\end{proposition}
+\begin{proof}
+For a pointed connected $\pi$-finite $(n+1)$-type $T$, let $M_H(T)$ be the union of components of $\Map_*(B,T)$ consisting of stages that kill $H$. This is a covariant functor of $T$, and its category of elements is $\I_H$. The expression of a functor as a colimit of representables gives
+\[
+           \colim_{C\in\I_H^{\op}}\Map_*(C,T)\simeq M_H(T).
+\]
+Indeed each element $B\to C$ gives the natural transformation by precomposition, and the Yoneda lemma identifies compatible maps out of this diagram with transformations out of $M_H$. The unpointed formula follows by taking fibres at all $t\in T$ of evaluation at the basepoint. Filtered colimits of spaces commute with these fibres. Changing $t$ along a path preserves the condition on $H$. The same formula holds for a disjoint union of such targets by connectedness of the sources.
+
+Compute the complete Segal nerve in degree $m$. For a space $C$ it has the form
+\[
+   \Fun([m],\C_n(C))^\simeq\ \simeq\
+             \Map\bigl(C,\Fun([m],\F_n)^\simeq\bigr),
+\]
+where the superscript denotes the maximal subgroupoid. Every component of the target is an allowed finite stage space by \S\ref{sec:finite}. Its top group injects into the product of the vertex groups. Thus a string over $B$ kills $H$ precisely when each of its vertices lies in $\D_H$. By fullness these are all strings in $\D_H$. The unpointed formula therefore gives a levelwise colimit of simplicial spaces. Its value is already the complete Segal nerve of $\D_H$, so it computes the colimit in $\infty$-categories.
+\end{proof}
+
+\begin{proposition}\label{prop:end}
+For the fibre functor on $\D_H$, every natural endomorphism is invertible. Transport gives a natural equivalence of group objects in spaces
+\begin{equation}\label{eq:autlim}
+              \lim_{C\in\I_H}\Omega_c C
+                   \ \simeq\ \Aut(\omega_{\D_H}) .
+\end{equation}
+\end{proposition}
+\begin{proof}
+At a stage $C$, evaluation at $c$ is represented by $P_c=\Map_C(c,-)$, whose values belong to $\F_n$. The Yoneda lemma identifies its endomorphism space with $P_c(c)$. Under this identification the endomorphism given by transport around a loop corresponds to that loop, by evaluation at $\id_c$. Thus transport is an equivalence of spaces, and composition of transports gives the group law. These maps are compatible with pointed maps of stages, including the paths identifying the basepoints.
+
+By \eqref{eq:stages}, functors out of $\D_H$ into spaces form the limit of the functor categories out of the stages. Mapping spaces in this limit are the limits of the corresponding mapping spaces. Apply this to the fibre functor with itself. We obtain the asserted equivalence, since invertibility is detected at the stages.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fibre}]
+Write $G=H_\D$, so $\D=\D_G$ by Theorem~\ref{thm:galois}. By \eqref{eq:autlim} and the homotopy group formula for profinite spaces \cite[Corollary~E.5.2.4]{SAG},
+\begin{equation}\label{eq:homgroups}
+            \pi_j\Aut(\omega_\D)\cong
+                     \lim_{C\in\I_G}\pi_{j+1}C\qquad (0\le j\le n).
+\end{equation}
+For $j<n$, the truncation $C\to\tau_{\le n} C$ is an isomorphism on this group. All stages of height at most $n$ belong to every $\I_G$. Their compatible coordinates thus determine and extend uniquely to the limit in \eqref{eq:homgroups}. In particular all restrictions are isomorphisms below $n$.
+
+In degree $n$ the map $\G\to\lim_{\I_G}\pi_{n+1}C$ has kernel $G$. Indeed each classifier of an object in $\D$ belongs to $\I_G$, and their kernels intersect in $G$. For surjectivity take a tuple $(a_C)$ in this limit. Fix $C\in\I_G$, and take a refinement $V\to C$ as in Lemma~\ref{lem:image} in the unrestricted category. Truncating its fibres at height $n$ gives a factorization
+\[
+                       V\longrightarrow R\longrightarrow C.
+\]
+The fibres of the first map are $n$-connected, and those of the second are $n$-truncated. Thus $\pi_{n+1}V\to\pi_{n+1}R$ is surjective and $\pi_{n+1}R\to\pi_{n+1}C$ is injective. The space $R$ is a connected $\pi$-finite $(n+1)$-type by the fibre sequences. Its projection kills $G$ by the injection, so $R\in\I_G$. Hence $a_C$ is the image of $a_R$, which lifts to $\pi_{n+1}V$. By the choice of $V$, the coordinate $a_C$ lies in $p_C(\G)$. Taking products of the targets of stages in $\I_G$ shows that any finite set of prescribed coordinates can be lifted simultaneously. Compactness of $\G$ supplies a common lift.
+
+The action on $Y\in\D$ in degree $n$ is $\rho_Y$, as seen at its classifier. The induced map from $\G/G$ to the group in \eqref{eq:group} is therefore continuous for pointwise evaluation, and these evaluations separate points by the definition of $G$. Compactness makes the isomorphism topological.
+
+Finally restriction for $\D\subseteq\E$ is the quotient map in degree $n$. The automorphism spaces are $n$-truncated by \eqref{eq:autlim}. The homotopy exact sequence at the identity now gives \eqref{eq:fib}, since for $n>0$ the fibre is connected with $\pi_n=H_\D/H_\E$ and all other positive homotopy groups zero. At $n=0$ the assertion follows directly from the quotient homomorphism.
+\end{proof}
+
+
+\begin{proposition}\label{prop:products}
+Let $\mathcal A\subseteq\C_n(B)$ be full, contain the constants and be closed under finite products. Restriction induces an isomorphism of topological groups
+\[
+           \pi_n\Aut(\omega_{\gen{\mathcal A}})
+                \ \xrightarrow{\ \sim\ }\ \pi_n\Aut(\omega_{\mathcal A}).
+\]
+\end{proposition}
+\begin{proof}
+Evaluation on objects detects the group on the right. By the end formula \cite[Definition~2.6 and Proposition~5.1]{GHN}, the endomorphism space is a limit over $\operatorname{Tw}(\mathcal A)^{\op}$ in the convention of that paper, with value $\Map(X_b,Y_b)$ at $f:X\to Y$. For $n>0$, looping $n$ times at the identity gives a limit of sets. The morphism $\id_X\to f$ in $\operatorname{Tw}(\mathcal A)^{\op}$ determines the value at $f$ from the value at $\id_X$. At $n=0$ the terms themselves are sets. Injectivity now follows from Theorem~\ref{thm:fibre} and $H_{\gen{\mathcal A}}=H_{\mathcal A}$.
+
+Let $\alpha\in\pi_n\Aut(\omega_{\mathcal A})$. It acts trivially on constants by naturality with respect to their points and \eqref{eq:eval}. Given $D_1,\ldots,D_s\in\mathcal A$, choose the refinement $C$ of their joint classifier supplied by Lemma~\ref{lem:image}. Write $D_{i,C}$ for the corresponding families and $m_i$ for the number of components of $(D_i)_b$. Put $T_C=\prod_i D_{i,C}^{m_i}$. Its pullback $T$ belongs to $\mathcal A$. Choose $e\in T_b$ whose coordinates meet every component of each $(D_i)_b$.
+
+The map $T\to\Delta\tau_{\le n}\tot{T_C}$ induced by the projection of total spaces belongs to $\mathcal A$ by fullness. By naturality the value of $\alpha_T$ at $e$ maps to zero on $\pi_n$ of the total space for $n>0$. At $n=0$ the point $\alpha_T(e)$ lies in the component of $e$ in the total space. Exactness in either case gives an element of $\pi_{n+1}C$ inducing this value. Projecting to each coordinate and using \eqref{eq:eval} shows that it realizes every $\alpha_{D_i}$. The choice of $C$ gives the same values from an element of $\G$. Compactness then gives one element realizing all values of $\alpha$. This proves surjectivity. The continuous bijection is a homeomorphism by compactness and separation by evaluations.
+\end{proof}
+
+
+\section{Tests for generation}
+
+\subsection{Finite limits alone}
+Let $\operatorname{Lim}(\PP)$ denote the full replete closure of $\PP$ and the constants under finite limits. For $y\in Y_b$ put
+\[
+        S(Y,y)=\{\gamma\in\G:\rho_Y(\gamma)
+                          \text{ evaluates trivially at }y\}.
+\]
+At $n=0$ this is the stabilizer of $y$. For $n>0$ the evaluation takes values in $\pi_n(Y_b,y)$ and its kernel depends only on the component of $y$. Any map $f:Y\to Z$ sends an evaluation at $y$ to the corresponding evaluation at $f_b(y)$, by naturality of the connecting maps at the finite stage classifying $f$, or by equivariance for $n=0$.
+
+\begin{proposition}\label{prop:lex}
+A family $Y$ belongs to $\operatorname{Lim}(\PP)$ if and only if there are finitely many $D_i\in\PP$ and a map $f:Y\to\prod_i D_i$ such that
+\begin{equation}\label{eq:stabilizers}
+             S(Y,y)=S\bigl(\textstyle\prod_i D_i,f_b(y)\bigr)
+                         \quad\text{for all }y\in Y_b .
+\end{equation}
+\end{proposition}
+\begin{proof}
+The condition holds for generators and constants, using an empty product for the latter. For a pullback $X\times_Z Y$, the map to $X\times Y$ has $(n-1)$-truncated fibres, since it is a pullback of the diagonal of $Z$. It therefore induces injections on top groups, or on points at height zero. The subgroup at a point of the pullback is the intersection of those at its two projections. Concatenating the two lists proves closure under pullbacks.
+
+Conversely, classify the arrow $f$ at a finite stage and apply Lemma~\ref{lem:image} to that stage. Over the refinement $C$, equality \eqref{eq:stabilizers} holds for $\pi_{n+1}C$ itself, since both evaluated actions factor through the original arrow classifier. Write $Y_C$ for the resulting family on $C$. On its fibre consider the map into
+\[
+                  \bigl(\textstyle\prod_i D_i\bigr)_b
+                                     \times \tau_{\le n}\tot{Y_C}
+\]
+given by $f_b$ and inclusion of the fibre followed by truncation. For $n>0$ a class killed by the second coordinate is a boundary from $\pi_{n+1}C$. If it is killed also by the first, \eqref{eq:stabilizers} makes that boundary zero. At $n=0$ two points agreeing on the second coordinate differ by a loop in $C$. If their first coordinates agree, this loop fixes the original point. Applying Lemma~\ref{lem:classifier} to the resulting map over $B$ proves the assertion.
+\end{proof}
+
+\begin{example}
+Let $B=\K(\mathbf Z/4,n+1)$. Write $q:B\to\K(\mathbf Z/2,n+1)$ for reduction modulo two. Over $x\in B$ take $D_x$ to be the paths from the basepoint to $x$ and $Y_x$ the paths from the basepoint to $q(x)$ in the target. The identity of $B$ is an initial stage. Thus $H_D=0$ and $H_Y=2\mathbf Z/4$. Theorem~\ref{thm:galois} gives $Y\in\gen D$. At each point of any nonempty power of $D$ the subgroup is zero, while for the empty product it is all of $\mathbf Z/4$. Neither is the subgroup of a point of $Y$. Thus $Y\notin\operatorname{Lim}(\{D\})$, at every height $n$.
+\end{example}
+
+\subsection{Restriction along maps of spaces}
+Let $\mathcal T$ consist of the families $[E,\Delta L]$ of \eqref{eq:formula} for all finite lists from $\PP$ and all $L\in\F_n$. Empty lists give the constants.
+
+\begin{corollary}\label{cor:cell}
+A family $Y$ belongs to $\gen{\PP}$ if and only if every map $A\to A'$ of spaces over $B$ inducing equivalences
+\[
+     \Map_{/B}(A',T)\longrightarrow\Map_{/B}(A,T)
+                    \qquad(T\in\mathcal T)
+\]
+also induces an equivalence for $Y$. If $Y\notin\gen{\PP}$, attaching a single $(n+1)$-cell to $\tot Y$ over $b$ gives such a map for which the test fails at $Y$.
+\end{corollary}
+\begin{proof}
+The implication for a generated object follows from \eqref{eq:formula} by taking pullbacks of mapping spaces. Otherwise choose $\gamma\in H_\PP\setminus H_Y$. By \eqref{eq:eval} some evaluation gives a nonzero class represented by $\alpha:S^n\to Y_b$. At $n=0$ use the pair $y,\gamma y$ of distinct points. Attach a disk over $b$ along $\alpha$. Every map from $Y$ to $T\in\mathcal T$ takes $\alpha$ to a nullhomotopic map by naturality and Lemma~\ref{lem:closed}. A nullhomotopy identifies the space of extensions with $\Omega^{n+1}(T_b,t)$ at the value $t$ of the constant map. This space is contractible since $T_b$ is $n$-truncated. The identity of $Y$ has no extension.
+\end{proof}
+
+\subsection{Relative generation}
+For $\PP\subseteq\QQ$ and a further collection $\RR$, put $\D=\gen{\PP\cup\RR}$ and $\E=\gen{\QQ\cup\RR}$. Write $\Lex$ for the category of finite-limit-preserving functors and all natural transformations.
+
+\begin{corollary}\label{cor:rel}
+Restriction $\Lex(\E,\mathcal V)\to\Lex(\D,\mathcal V)$ is an equivalence for every finitely complete $\infty$-category $\mathcal V$ precisely when
+\begin{equation}\label{eq:rel}
+                             H_\PP\cap H_\RR\subseteq H_\QQ .
+\end{equation}
+There is a finite $\RR$ with this property if and only if $H_\QQ$ is open in $H_\PP$. In that case a single additional family suffices.
+\end{corollary}
+\begin{proof}
+Take $\mathcal V=\F_n$. Evaluation preserves finite limits, so full faithfulness of restriction gives an isomorphism on the groups in \eqref{eq:group}. By Theorems~\ref{thm:galois} and~\ref{thm:fibre} this forces equality of the subcategories, which is equivalent to \eqref{eq:rel} and suffices for all targets. A finite $\RR$ gives an open $H_\RR$. Conversely, if $H_\QQ$ is open in $H_\PP$, compactness of $H_\PP\setminus H_\QQ$ gives finitely many members of $\QQ$ whose kernel complements cover it. The product of their frames has exactly the intersection of their kernels by \eqref{eq:frameimage} and evaluation.
+\end{proof}
+
+More generally, the subgroup associated with an intersection $\bigcap_i\D_i$ of closed subcategories is the closed subgroup generated by $\bigcup_i H_{\D_i}$. Indeed a closed kernel contains this union exactly when it contains the closed subgroup it generates.
+
+The minimum number of additions can be arbitrarily large if the available families are prescribed. Take $B=\K(\fp^r,n+1)$ and allow only the path families of the coordinate projections. Starting with constants, generating the path family of the sum requires every coordinate. Indeed, the intersection of any proper sublist of coordinate hyperplanes contains a basis vector on which the sum is nonzero.
+
+
+\section{Path families and alternating forms}\label{sec:coh}
+
+Fix a prime $p$ and let $n\ge1$. For $a\in H^{n+1}(B;\fp)$, choose a pointed representative $a:B\to\K(\fp,n+1)$. Write $P_a$ for the family of paths from the basepoint to $a(x)$. Its kernel is the kernel of the stage coordinate
+\[
+                       \chi_a:\G\longrightarrow\fp ,
+\]
+since the path fibration of the target has contractible total space. The assignment $a\mapsto\chi_a$ is linear by using product stages and addition. Each $\chi_a$ is $\pi_1 B$-invariant.
+
+Let $V_n(B)$ be the quotient of $H^{n+1}(B;\fp)$ by the classes pulled back from $\pi$-finite $n$-types. These classes form a subspace by passage to products. We give algebraic duals the topology of pointwise convergence, with $\fp$ discrete.
+
+\begin{theorem}\label{thm:paths}
+Write $\mathcal L_p=\gen{P_a:a\in H^{n+1}(B;\fp)}$. Then
+\[
+                    \G/H_{\mathcal L_p}\ \cong\ V_n(B)^* .
+\]
+The closed subcategories contained in $\mathcal L_p$ correspond in order to the linear subspaces of $V_n(B)$. A subspace $W$ corresponds to the category generated by the $P_a$ with $\bar a\in W$.
+\end{theorem}
+\begin{proof}
+A class pulled back from a $\pi$-finite $n$-type has zero coordinate. Conversely, if $\chi_a=0$, Lemma~\ref{lem:image} gives a factorization through a stage $C$ for which $g:C\to\K(\fp,n+1)$ is zero on $\pi_{n+1}$. We claim that $g$ descends to $\tau_{\le n} C$.
+
+Put $Z=\K(\fp,n+1)$. Each fibre $F$ of $C\to\tau_{\le n} C$ has type $\K(A,n+1)$ for an abelian group $A$. The restriction of $g$ to $F$ is nullhomotopic since its map on $\pi_{n+1}$ vanishes. The map $Z\to\Map(F,Z)$ given by constants is an equivalence onto the component of null maps. Indeed evaluation at a point has discrete homotopy fibres $\Map_*(F,Z)\simeq\Hom(A,\fp)$. The constant maps give this equivalence fibrewise over $\tau_{\le n} C$. The section defined by $g$ lies in these components, and therefore comes from a map $\tau_{\le n} C\to Z$. This proves the claim without choosing nullhomotopies on individual fibres.
+
+We have thus embedded $V_n(B)$ in the continuous characters of $\G$. Evaluation into $V_n(B)^*$ is surjective on the dual of every finite-dimensional subspace, since a proper image there would give a nonzero character vanishing identically. Compactness gives surjectivity on the entire dual. The kernel is $H_{\mathcal L_p}$ and the action on the quotient is trivial. Every closed subgroup of the dual is an annihilator. Indeed a point outside the subgroup is separated on finitely many coordinates and can then be separated by a linear functional there. Apply Theorem~\ref{thm:galois}.
+\end{proof}
+
+Profinite completion can destroy asphericity \cite[Warning~E.4.3.4]{SAG}. Zalesskii observed that infinite elementary abelian groups fail Serre's cohomological goodness condition already in degree two \cite{Zalesskii}. We compute the full second homotopy group of the completed classifying space. For an $\fp$-vector space $W$, let $\Alt(W)$ be the vector space of alternating bilinear forms on $W$ with values in $\fp$. A form has finite rank if its radical has finite codimension. Write $\Alt_{\fin}(W)$ for the subspace of these forms.
+
+\begin{theorem}\label{thm:alt}
+Let $W$ be a discrete elementary abelian $p$-group. There is a natural isomorphism of profinite groups
+\begin{equation}\label{eq:alt}
+          \Gamma_1(\BG W)\ \cong\
+                \bigl(\Alt(W)/\Alt_{\fin}(W)\bigr)^* .
+\end{equation}
+The action of $W$ is trivial. Every closed subcategory of $\C_1(\BG W)$ is generated by path families of degree-two classes with coefficients in $\fp$.
+\end{theorem}
+\begin{proof}
+We first compute $V_1(\BG W)$. For an abelian group $A$ with trivial $W$-action, $H^2(W;A)$ classifies central extensions of $W$ by $A$. A section sending zero to the identity gives a normalized cocycle by comparing the product of two lifts with the lift of their sum. Changing the section adds a coboundary. For a normalized cocycle $c$ the commutator of lifts is the alternating form
+\[
+                       \beta(x,y)=c(x,y)-c(y,x)\in A[p].
+\]
+This follows from the multiplication $(a,x)(b,y)=(a+b+c(x,y),x+y)$. Centrality makes the commutator additive in each variable. Conversely, given such a form, order a basis of $W$ and retain the strictly upper triangular part of its matrix. Extending this matrix bilinearly gives a cocycle with the prescribed commutator, also in characteristic two.
+
+Suppose $A$ is finite and the commutator is zero, so the extension group $M$ is abelian. Define $\lambda:W\to A/pA$ by $\lambda(w)=p\widetilde w\bmod pA$ for any lift $\widetilde w$. This is a well-defined linear map. Over $U=\ker\lambda$ every element has a lift killed by $p$. Hence $M[p]\to U$ admits a linear section $s$. Quotienting $M$ by $s(U)$ gives an extension of the finite group $W/U$ by $A$, whose pullback is the original extension. Indeed the natural map to the pullback is the identity on the kernel and quotient.
+
+For $A=\fp$, a class inflated from a finite quotient has a finite-rank commutator. Conversely a finite-rank form factors through the quotient by its radical. Subtract the inflation of a triangular cocycle there. The remaining extension is abelian and hence also inflated from a finite quotient. The two quotients admit a common finite refinement. Maps from $\BG W$ to connected finite $1$-types factor through finite quotients of $W$, so
+\[
+                     V_1(\BG W)\cong\Alt(W)/\Alt_{\fin}(W).
+\]
+
+It remains to show that the characters $\chi_a$ separate $\Gamma_1(\BG W)$. Let $\gamma$ be killed by all of them. For every finite abelian group $A$, the coordinate of $\gamma$ at any map $\BG W\to\K(A,2)$ vanishes. Indeed, expand its commutator in a basis of $A[p]$. Subtract the resulting sum of $\fp$-valued triangular cocycles mapped into $A$. The remaining class comes from a finite quotient by the preceding abelian extension argument. All these terms kill $\gamma$.
+
+Now let $u:\BG W\to C$ be an arbitrary connected finite $2$-stage. Write $W=U\oplus F$ with $U=\ker(\pi_1 u)$ and $F$ finite. The restriction to $\BG U$ lifts to the universal cover $\K(\pi_2 C,2)$. Thus the composite $u_0$ of projection to $\BG U$ with this restriction kills $\gamma$. To compare $u_0$ with $u$, let $D$ be the component of $\Map(\BG F,C)$ containing the restriction of $u$ to $\BG F$. Point $D$ at this restriction. Since $F$ is finite, $D$ is a $\pi$-finite $2$-type. Adjunction gives $v:\BG U\to D$. Both $u$ and $u_0$ factor through the same stage
+\[
+                    \BG U\times\BG F
+                  \xrightarrow{\,v\times\id\,} D\times\BG F.
+\]
+The two maps out of this stage evaluate at the variable point of $\BG F$ and at its basepoint, respectively. They agree on $D\times\{*\}$, which induces an isomorphism on $\pi_2$. Thus the two coordinates of $\gamma$ agree. This proves $\gamma=0$, and Theorem~\ref{thm:paths} gives all assertions. Naturality follows from the functoriality of evaluation and of the commutator pairing.
+\end{proof}
+
+In particular $P_a$ belongs to the subcategory generated by $P_{a_1},\ldots,P_{a_r}$ precisely when some linear combination of the commutators of the $a_i$ differs from that of $a$ by a form of finite rank. More generally, for any $Y\in\C_1(\BG W)$ the least number of such path families needed to generate $Y$ is
+\[
+                        \log_p [\Gamma_1(\BG W):H_Y].
+\]
+Indeed $H_Y$ is open, so its annihilator in $\Alt(W)/\Alt_{\fin}(W)$ is finite-dimensional. By Theorem~\ref{thm:paths} a list suffices exactly when its images span a subspace containing this annihilator. A basis attains the minimum.
+
+For example, let $W$ have basis $e_i,f_i$ for $i\in\N$. For each subset $S\subseteq\N$ pair $e_i$ with $f_i$ with coefficient $1$ for $i\in S$, and set all other independent entries to zero. Two such forms differ by a finite-rank form precisely when their sets differ in finitely many places. Thus even though $\pi_2(\BG W)=0$, there are continuum many distinct subcategories generated by a single path family. Each equivalence class of subsets modulo finite differences is countable, and each line in the quotient of alternating forms has only finitely many elements.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Anel} M. Anel, \emph{The category of $\pi$-finite spaces}, J. Pure Appl. Algebra \textbf{229} (2025), no.~6, Paper No.~107925. \doi{10.1016/j.jpaa.2025.107925}. We use the numbering of \arxiv{2107.02082v4}.
+\bibitem{Barr} M. Barr, \emph{Abstract Galois theory II}, J. Pure Appl. Algebra \textbf{25} (1982), no.~3, 227--247. \doi{10.1016/0022-4049(82)90080-9}.
+\bibitem{BGH} C. Barwick, S. Glasman and P. J. Haine, \emph{Exodromy}, 2020. \arxiv{1807.03281v7}.
+\bibitem{GHN} D. Gepner, R. Haugseng and T. Nikolaus, \emph{Lax colimits and free fibrations in $\infty$-categories}, Doc. Math. \textbf{22} (2017), 1225--1266. \doi{10.4171/DM/593}.
+\bibitem{Hoyois} M. Hoyois, \emph{Higher Galois theory}, J. Pure Appl. Algebra \textbf{222} (2018), no.~7, 1859--1877. \doi{10.1016/j.jpaa.2017.08.010}.
+\bibitem{SAG} J. Lurie, \emph{Spectral Algebraic Geometry}, 3 February 2018, Appendix~E. \href{https://www.math.ias.edu/~lurie/papers/SAG-rootfile.pdf}{Author's manuscript}.
+\bibitem{Sun} Z. Sun, \emph{Higher Galois recognition and parameter descent}, preprint, 2026. \href{https://hexagonmath.org/2611.00287v1}{Hexagon 2611.00287v1}.
+\bibitem{Toen} B. To\"en, \emph{Vers une interpr\'etation galoisienne de la th\'eorie de l'homotopie}, Cah. Topol. G\'eom. Diff\'er. Cat\'eg. \textbf{43} (2002), no.~4, \href{https://www.numdam.org/item/CTGDC_2002__43_4_257_0/}{257--312}.
+\bibitem{Zalesskii} P. Zalesskii, Report in the Senior Research Fellows Programme, \emph{Scientific Report for 2009}, Erwin Schr\"odinger International Institute for Mathematical Physics, Vienna, \href{https://www.esi.ac.at/static/assets/extras/reports/ESI_Report_2009.c382ea53b8d2.pdf}{51--52}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,10 @@
+.lattice .chosen{fill:var(--warm);stroke:var(--warm)}
+.lattice svg text{font-size:19px}
+.lattice .picks:not([hidden]){display:flex;justify-content:center;gap:8px;margin:12px auto}
+.lattice button{font:italic 18px var(--serif);width:auto;min-width:52px;padding:3px 15px;border-radius:20px;min-height:36px}
+.lattice button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+.lattice button:hover{border-color:var(--ink)}
+.lattice button[aria-pressed=false]:hover{background:#e2eeea;color:var(--green)}
+.entry h2 a{display:block}
+.lattice [role=status]{min-height:4.7em;display:block}
+.detail .lattice{margin:20px auto 10px}
