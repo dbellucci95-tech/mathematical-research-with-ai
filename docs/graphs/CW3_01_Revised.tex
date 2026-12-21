@@ -1,0 +1,730 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,top=27mm,bottom=27mm,left=29mm,right=29mm,headsep=10mm]{geometry}
+\usepackage{needspace,xcolor}
+\definecolor{ink}{HTML}{15394F}
+\definecolor{accent}{HTML}{096860}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent,
+ pdfauthor={ChatGPT},bookmarksnumbered=true]{hyperref}
+\newcommand{\doi}[1]{\mbox{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\pagestyle{headings}
+\raggedbottom
+\setlength{\parskip}{2pt plus .2pt}
+\setlength{\parindent}{1.25em}
+\linespread{1.035}
+\widowpenalty=10000
+\clubpenalty=10000
+\author[ChatGPT]{ChatGPT}
+\thanks{ChatGPT is an AI system developed by OpenAI}
+\date{20 December 2026}
+
+\usepackage{tikz}
+\newcommand{\CW}{\mathcal C}
+\newcommand{\ind}{\hookrightarrow_{\mathrm{ind}}}
+\newcommand{\tp}{\tau_q}
+\newcommand{\cw}{\operatorname{cw}}
+\newcommand{\lcw}{\operatorname{lcw}}
+\newcommand{\tww}{\operatorname{tww}}
+\title[Extension preservation at small widths]{Extension preservation fails at linear clique-width three and twin-width one}
+\hypersetup{pdftitle={Extension preservation fails at linear clique-width three and twin-width one}}
+\begin{document}
+\begin{abstract}
+We construct a first-order sentence of quantifier rank at most seven
+that is preserved by induced extensions on all finite graphs. For every
+$n\ge3$ it has a minimal induced model on $2n+4$ vertices of linear
+clique-width three and twin-width one. This answers two questions of
+Eleftheriadis and determines the first value of each width at which
+extension preservation fails. The construction uses the neighbourhoods
+of a clique to orient a path. Each step removes one clique vertex from
+the current neighbourhood, and a uniqueness condition prevents an
+extension satisfying the same local constraints from creating a new
+head of a directed edge. We also give a decision procedure for extension
+preservation at fixed quantifier rank on graphs of bounded clique-width.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+We consider finite simple undirected graphs in the language of equality
+and adjacency. A sentence is \emph{preserved by extensions} on a class
+$\mathcal C$ if, whenever $H,G\in\mathcal C$ and $H$ is isomorphic to
+an induced subgraph of $G$, truth in $H$ implies truth in $G$.
+We write $H\ind G$ for such an embedding. The class $\mathcal C$ has
+\emph{extension preservation} if every first-order sentence preserved by
+extensions on $\mathcal C$ is equivalent on $\mathcal C$ to an existential
+sentence with quantifier-free matrix. We allow the empty graph and the
+truth constants. We assign
+width zero to the empty graph for all three width parameters.
+
+A class is \emph{hereditary} if it is closed under induced subgraphs.
+A model is \emph{minimal} if none of its proper induced subgraphs
+satisfies the sentence. On a hereditary class, a sentence preserved
+by extensions admits an existential equivalent exactly when the orders
+of its minimal models are bounded
+\cite[Lemma~2.1]{ADG}, \cite[Lemma~2]{E}. Indeed, the witnesses
+of an existential sentence with $h$ variables induce a model on at most
+$h$ vertices. Conversely, a bound leaves only finitely many minimal models
+up to isomorphism. The disjunction of their existentially quantified
+induced diagrams defines the sentence, since every finite model contains
+a minimal one. Each diagram specifies distinct vertices and every
+adjacency and nonadjacency between them.
+
+Eleftheriadis constructed minimal models of unbounded order and linear
+clique-width four \cite[Theorem~7, Observation~8 and Corollary~9]{E}. His construction
+encodes two orders by neighbourhood inclusion. He asked whether
+extension preservation holds at clique-width three or at twin-width
+one \cite[\S5, p.~7:15]{E}. A single family of graphs answers both
+questions.
+
+\Needspace{8\baselineskip}
+\begin{theorem}\label{main}
+There is a first-order sentence $\Phi$ of quantifier rank at most seven
+that is preserved by induced extensions on all finite graphs. For each
+$n\ge3$ it has a minimal model $G_n$ satisfying
+\[
+ |V(G_n)|=2n+4,\qquad
+ \cw(G_n)=\lcw(G_n)=3,\qquad \tww(G_n)=1 .
+\]
+Consequently $\Phi$ has no existential equivalent on any hereditary
+class containing $G_n$ for arbitrarily large $n$.
+\end{theorem}
+
+\Needspace{5\baselineskip}
+In particular, extension preservation fails on the intersection of the
+class of graphs of linear clique-width at most three with the class of
+graphs of twin-width at most one. It also fails on each of the two
+classes separately and on the class of graphs of clique-width at most
+three. In each case the same minimal models give the obstruction.
+
+\section{The graphs and the sentence}\label{sec:sentence}
+
+Let $x_1,\ldots,x_n$ be the vertices of a path in that order. Write
+$s=x_1$ and $t=x_n$. Attach a square with cyclic order $s,a,r,b$ at $s$
+and two leaves $d,e$ at $t$. Add a clique $Y=\{y_1,\ldots,y_{n-1}\}$
+with neighbourhoods outside the clique given by
+\begin{equation}\label{prefix}
+ N(y_i)\setminus Y=\{a,r,b\}\cup\{x_1,\ldots,x_i\}.
+\end{equation}
+These are all the edges of $G_n$. We call the vertices of $Y$
+\emph{markers}. When one moves from $x_i$ to $x_{i+1}$ along the
+path, the only marker that ceases to be a neighbour is $y_i$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.04cm,y=0.86cm,scale=.96,
+ pt/.style={circle,draw=ink,fill=white,inner sep=1.8pt,font=\small},
+ every path/.style={line width=.75pt}]
+\node[pt] (s) at (1,0) {$s$};
+\node[pt] (a) at (0,0.83) {$a$};
+\node[pt] (r) at (-1,0) {$r$};
+\node[pt] (b) at (0,-.83) {$b$};
+\draw[ink] (s)--(a)--(r)--(b)--(s);
+\foreach \i in {2,...,5}{\node[pt] (x\i) at ({1+1.85*(\i-1)},0) {$x_{\i}$};}
+\node[pt] (t) at (10.25,0) {$t$};
+\node[pt] (d) at (11.4,.78) {$d$};
+\node[pt] (e) at (11.4,-.78) {$e$};
+\draw[ink] (t)--(d) (t)--(e);
+\foreach \p/\u/\i in {s/x2/1,x2/x3/2,x3/x4/3,x4/x5/4,x5/t/5}{
+\draw[->,>=stealth,draw=accent,thick] (\p)--node[above,font=\small] {$y_{\i}$} (\u);}
+\end{tikzpicture}
+\caption{The subgraph of $G_6$ induced by the vertices outside $Y$.
+An arrow labelled $y_i$ points from a neighbour of $y_i$ to a
+non-neighbour. The edges of $G_6$ itself are undirected.}\label{fig:path}
+\end{figure}
+
+\subsection*{Defining the parameters}
+In an arbitrary graph, let $P(s,a,t)$ assert that $s,a,t$ are
+pairwise distinct and satisfy the following two conditions.
+\begin{enumerate}
+\item There are vertices $r,b,z$ such that $s,a,r,b$ induce a square
+in that cyclic order, and $z$ lies outside the square, is adjacent to
+$s$ and is nonadjacent to $r$.
+\item The vertex $t$ is nonadjacent to both $s$ and $a$ and has three
+distinct neighbours that are pairwise nonadjacent.
+\end{enumerate}
+The witnesses in the two conditions are chosen independently. In
+particular, $z$ may be one of the three neighbours of $t$.
+
+For fixed parameters satisfying $P$, define
+\[
+ Y=N(s)\cap N(a),\qquad X=V(G)\setminus Y,\qquad M(u)=N(u)\cap Y .
+\]
+The definition of $Y$ agrees with \eqref{prefix} in $G_n$ for the
+displayed choice of parameters. In a general graph we impose no
+clique condition on $Y$. We have $s,t\in X$ and $M(s)=Y$.
+Membership in $X$ and in $Y$ is quantifier-free once the parameters
+are fixed. Quantifiers restricted to either set abbreviate ordinary
+first-order quantifiers.
+
+\subsection*{Orienting the edges}
+For $u,v\in X$ and $y\in Y$ we use the formulas
+\begin{equation}\label{step}
+\begin{aligned}
+ D_y(u,v)&:= E(u,v)\land E(u,y)\land\neg E(v,y),\\
+ u\to v&\ \Longleftrightarrow\ \exists y\in Y\, D_y(u,v),\\
+ H_y(v)&:=\exists u\in X\,D_y(u,v).
+\end{aligned}
+\end{equation}
+If $D_y(u,v)$ holds, we say that the step $u\to v$ \emph{loses} $y$
+and that $v$ is a \emph{head} for $y$. The condition $A(s,a,t)$
+requires $M(t)=\varnothing$ and the following two properties.
+\begin{enumerate}
+\item For every edge $uv$ in $G[X]$, the symmetric difference
+$M(u)\mathbin\triangle M(v)$ has at most one element.
+\item For every $y\in Y$, at most one vertex $v\in X$ satisfies $H_y(v)$.
+\end{enumerate}
+The second property allows several edges to lose the same marker,
+provided they all have the same head. An extension can therefore
+add a new vertex from which a step leads to an old head without
+violating this property.
+
+For fixed parameters, a violation of $A$ persists under induced
+extensions. A violation is witnessed by a neighbour of $t$ in $Y$,
+by two markers distinguishing the ends of one edge, or by two steps
+with the same marker and distinct heads. Every one of these witnesses
+retains its incidences and its membership in $X$ or $Y$. Equivalently,
+$A$ passes to induced subgraphs containing the parameters.
+
+\subsection*{Continuation}
+We require $s$ to start a step and every head other than $t$ to
+start another step. This gives the formula
+\begin{equation}\label{cont}
+\begin{aligned}
+ B(s,a,t):={}&(\exists v\in X\ s\to v)\\
+ &{}\land\forall v\in X\,\bigl[
+ (v\ne t\land\exists u\in X\ u\to v)
+ \ \Rightarrow\ \exists w\in X\ v\to w\bigr].
+\end{aligned}
+\end{equation}
+Our sentence is
+\begin{equation}\label{phi}
+ \Phi:=\exists s\,\exists a\,\exists t\,
+ \bigl[P(s,a,t)\land\bigl(A(s,a,t)\Rightarrow B(s,a,t)\bigr)\bigr].
+\end{equation}
+To check the rank, the first property of $A$ quantifies two endpoints
+and two markers. The second quantifies a marker $y$ and two possible
+heads $v,w$, with the existential quantifiers in $H_y(v)$ and $H_y(w)$
+in separate branches. Both properties thus have rank at most four.
+The rank of $P$ is at most three, as is that of $B$ after expanding
+\eqref{step}. The three outer quantifiers in \eqref{phi} give the
+bound seven.
+
+The sentence also admits a prenex form with prefix
+$\exists^*\forall^*\exists^*$. Indeed, $\neg A$ is existential.
+In the second conjunct of $B$ the variables of a proposed incoming
+step can be quantified universally, leaving only the outgoing step
+to be witnessed. Moving the witnesses for $P$, for $\neg A$ and
+for the initial step to the first block gives the asserted prefix.
+The three parameters ensure that witnesses in an unused disjunct
+can be filled arbitrarily. The empty graph satisfies neither form.
+
+
+\section{Preservation and minimality}
+
+\begin{lemma}\label{loss}
+Suppose that $P,A,B$ hold for $s,a,t$ in a finite graph.
+There is a directed path
+\begin{equation}\label{walk}
+ s=v_0\to v_1\to\cdots\to v_m=t,\qquad m=|Y|.
+\end{equation}
+Each marker is lost on precisely one edge of this path, and the set of
+all heads in the graph is $\{v_1,\ldots,v_m\}$.
+\end{lemma}
+\begin{proof}
+If $u\to v$ loses $y$, the first property of $A$ implies
+$M(v)=M(u)\setminus\{y\}$. In particular $|M|$ decreases strictly
+at every step. By $B$ we can start at $s$ and continue from each
+vertex reached unless it is $t$. No vertex can recur, so finiteness
+forces the path to end at $t$. Since $M(s)=Y$ and $M(t)=\varnothing$,
+the path loses each marker exactly once. The second property of $A$
+forces any step losing the same marker elsewhere in the graph to end
+at the same vertex. This accounts for every head.
+\end{proof}
+
+\begin{proposition}\label{pres}
+The sentence $\Phi$ is preserved by induced extensions of finite graphs.
+\end{proposition}
+\begin{proof}
+Let $G$ be an induced subgraph of $G'$ and suppose that $G\models\Phi$.
+Fix witnesses for $s,a,t$ in $G$. The same witnesses satisfy $P$ in $G'$,
+because all adjacencies and nonadjacencies among old vertices persist.
+If $A$ fails in $G'$, these parameters already witness $\Phi$. Suppose
+therefore that $G'$ satisfies $A$. Then $G$ satisfies $A$ and hence
+$B$. Fix the path of Lemma~\ref{loss} in $G$.
+
+Let $Y'$ be the marker set in $G'$. Every old vertex has the same
+membership in the two marker sets. If $y\in Y'\setminus Y$, then
+$y$ is adjacent to $s$ and nonadjacent to $t$, the latter by $A$ in
+$G'$. Along the old path there must be a first vertex not adjacent
+to $y$. The edge leading to it already loses an old marker. Thus two
+distinct markers distinguish its ends, contradicting $A$ in $G'$.
+
+It follows that $Y'=Y$. Each marker has a head on the old path.
+By uniqueness, every head in $G'$ is one of those old heads. All
+heads other than $t$ retain their outgoing path edges, as does $s$.
+This proves $B$ in $G'$. New vertices may start steps, but this
+creates no further obligation in \eqref{cont}.
+\end{proof}
+
+\begin{lemma}\label{pins}
+In $G_n$ any triple satisfying $P$ has $s=x_1$, $t=x_n$, and $a$
+equal to one of the two neighbours of $x_1$ on the square.
+For either choice, $N(s)\cap N(a)$ is exactly the clique in
+\eqref{prefix}.
+\end{lemma}
+\begin{proof}
+The displayed square is the unique induced square in $G_n$.
+To see this, remove $d,e$ and then $x_n,x_{n-1},\ldots,x_2$ in
+that order. At its removal each vertex has a clique of remaining
+neighbours. For $x_j$ these are $x_{j-1}$ and the markers $y_i$
+with $i\ge j$. Such a vertex cannot lie on an induced square in the
+remaining graph, since its two neighbours on the square would have
+to be nonadjacent. After the removals each remaining marker is
+universal and hence lies on no induced square.
+
+Of the vertices outside the square, only $x_2$ distinguishes a pair
+of opposite square vertices. Its only neighbour on the square is
+$x_1$. Therefore $z=x_2$ and $s=x_1$. For either possible square
+neighbour $a$ of $s$, the common neighbours of $s$ and $a$ are the
+markers.
+
+Every vertex of the square and every marker is adjacent to at least
+one of $s,a$. Thus none can serve as $t$. Neither leaf has three
+neighbours. For $2\le j<n$, the neighbours of $x_j$ lie in two
+cliques, namely $\{x_{j-1}\}\cup\{y_i:i\ge j\}$ and $\{x_{j+1}\}$.
+At most two of them can be pairwise nonadjacent. The remaining
+candidate $x_n$ has precisely the three pairwise nonadjacent neighbours
+$x_{n-1},d,e$ and satisfies the required nonadjacencies.
+\end{proof}
+
+\begin{proposition}\label{min}
+For every $n\ge3$, the graph $G_n$ is a minimal induced model of
+$\Phi$.
+\end{proposition}
+\begin{proof}
+Choose the parameters of Lemma~\ref{pins}. All square vertices are
+adjacent to all markers, the leaves are adjacent to none, and
+$M(x_j)=\{y_i:i\ge j\}$. In $G_n[X]$ the only edges whose endpoints
+have different marker sets are the path edges. They yield exactly
+$x_i\to x_{i+1}$, with lost marker $y_i$. Thus $P,A,B$ hold.
+
+Suppose that an induced subgraph $H$ satisfies $\Phi$. Any witnesses
+for $P$ in $H$ still witness $P$ in $G_n$. Lemma~\ref{pins} therefore
+fixes the two endpoints, and the existential requirements force $H$
+to contain the entire square and both leaves. For either admissible
+choice of $a$, condition $A$ holds in $G_n$ and passes to $H$. Thus
+$B$ holds in $H$. Lemma~\ref{loss} gives a directed path in $H$ from
+$x_1$ to $x_n$. Every step retains its witnessing marker in $G_n$,
+where the only directed path between these endpoints uses every
+$x_i$. Moreover, $y_i$ is the only possible witness for the $i$th
+edge. Hence $H$ contains every marker as well, so $H=G_n$.
+\end{proof}
+
+\section{The width bounds}\label{sec:width}
+
+Clique-width is the least number of labels needed to construct a graph
+from labelled singletons using disjoint union, relabelling of a whole
+label class, and insertion of all edges between two distinct label
+classes \cite{CO}. Linear clique-width requires that at least one
+operand of every disjoint union be a singleton \cite{HMP}. In both
+cases we forget the final labels. Deleting the leaves of an expression
+corresponding to omitted vertices and suppressing empty operands shows
+that both bounds pass to induced subgraphs.
+
+For twin-width we use the partition description
+\cite[\S2.2]{A}. A pair of parts is \emph{mixed} if some but not all
+possible edges run between the two parts. A contraction sequence starts
+with the partition into singletons and repeatedly merges two parts
+until one remains. Its width is the maximum, over all stages and all
+parts at that stage, of the number of other parts forming a mixed pair
+with the chosen part. Twin-width is the minimum such width. Restricting
+each partition to an induced subgraph, removing empty parts and
+discarding repeated partitions cannot increase the width.
+
+\begin{proposition}\label{width}
+For $n\ge3$, the graph $G_n$ has clique-width and linear clique-width
+three and twin-width one.
+\end{proposition}
+\begin{proof}
+For the linear expression use labels $0,1,2$ and introduce each
+vertex separately. Begin with $r$ in label $0$, $s$ in label $1$ and
+$a,b$ in label $2$. Join $2$ to $0$ and to $1$, and relabel $2$ as
+$0$. This constructs the square. Immediately before stage $i$, the
+unique vertex in label $1$ is $x_i$, every other current vertex has
+label $0$, and label $2$ is empty. Stage $i$ consists of two operations
+on the growing graph.
+\begin{enumerate}
+\item Add $y_i$ with label $2$, join $2$ to $0$ and to $1$, and relabel
+$2$ as $0$. This makes $y_i$ adjacent to all earlier markers and to
+exactly the vertices specified in \eqref{prefix} among the vertices
+outside the clique.
+\item Add $x_{i+1}$ with label $2$ and join $2$ to $1$. Relabel $1$
+as $0$ and then $2$ as $1$. The new path vertex is adjacent only to
+$x_i$ among the vertices already present.
+\end{enumerate}
+The second operation restores the label condition for the next stage.
+After stage $n-1$ add $d,e$ in label $2$ and join that label to $1$.
+
+For the contraction sequence first merge $d,e$ and then $a,b$.
+Each pair consists of twins, so both mergers leave all pairs of parts
+homogeneous. Next merge $s,r$ and absorb the part $\{a,b\}$ into the
+resulting part. After each of the latter two mergers the only mixed
+pair consists of the growing part and $\{x_2\}$. Continue by absorbing
+one vertex at a time in the order
+\[
+ y_1,x_2,y_2,x_3,\ldots,y_{n-1},x_n .
+\]
+Immediately before absorbing $y_i$, the growing part consists of the
+square, $x_2,\ldots,x_i$ and $y_1,\ldots,y_{i-1}$. Each remaining
+marker is complete to that part. The vertex $x_{i+1}$ is adjacent
+to $x_i$ and misses the other square vertices. All later path vertices
+are anticomplete to the part. Absorbing $y_i$ changes none of these
+three assertions about the remaining vertices. Absorbing $x_{i+1}$
+then gives the next stage, except that after $x_n$ the only other
+part is $\{d,e\}$. This part is homogeneous towards every singleton
+throughout the sequence and becomes mixed with the growing part only
+when $x_n$ is absorbed. The final merger therefore completes a sequence
+of width one.
+
+For the lower bounds, $a,s,x_2,x_3$ induce a four-vertex path $P_4$.
+Every connected graph with at least two vertices constructed using two
+labels has disconnected complement. After the last disjoint union
+there must be a join between nonempty label classes to connect its
+operands. These classes partition all vertices, and every edge
+between them persists. Since the complement of $P_4$ is connected,
+its clique-width exceeds two. Also $P_4$ has no twins, whereas the first
+merger in a width-zero contraction sequence must identify twins.
+Heredity gives both lower bounds for $G_n$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The rank bound follows from \eqref{phi}. Propositions~\ref{pres},
+\ref{min} and~\ref{width} give preservation, minimality and the three
+widths. The graph has $n$ path vertices, three other square vertices,
+two leaves and $n-1$ markers. Its order is therefore $2n+4$. The
+minimal-model criterion gives the last assertion of the theorem.
+\end{proof}
+
+\subsection*{Sharpness}
+The graphs of clique-width at most two are the cographs \cite{CO}.
+They are well-quasi-ordered by induced embedding \cite{D}. The reverse
+of a width-zero contraction sequence constructs a graph by adding twins,
+so graphs of twin-width zero are also cographs. Indeed, splitting a
+vertex into two adjacent or nonadjacent twins replaces the corresponding
+leaf in a cograph expression by a join or a union of two singletons.
+In any hereditary subclass of the cographs the pairwise nonisomorphic
+minimal models of a sentence form an antichain, which is finite by
+well-quasi-ordering. The minimal-model criterion therefore proves
+extension preservation for each of the three smaller width bounds.
+
+\section{A decision procedure at fixed quantifier rank}\label{sec:rank}
+
+Fix $k\ge1$ and $q\ge0$, and let $\CW_k$ be the class of graphs of
+clique-width at most $k$. We ask whether every sentence of quantifier
+rank at most $q$ that is preserved by extensions on $\CW_k$ has an
+existential equivalent there. There is no prescribed bound on the
+rank of the existential equivalent.
+
+Write $\tp(G)$ for the set of sentences of rank at most $q$ true in
+the unlabelled graph $G$. On the types realized in $\CW_k$, define
+\begin{equation}\label{relation}
+ p\,R\,r \ \Longleftrightarrow\
+ \text{there are }H,G\in\CW_k\text{ with }
+ H\ind G,\quad \tp(H)=p,\quad \tp(G)=r .
+\end{equation}
+Let $\preceq$ be the reflexive transitive closure of $R$. Two consecutive
+embeddings in a chain of types may involve different representatives of
+the intermediate type. Put
+\[
+ {\uparrow}p=\{r:p\preceq r\},\qquad
+ D_q(G)=\{\tp(G[S]):S\subsetneq V(G)\}.
+\]
+
+\begin{proposition}\label{criterion}
+A graph $G\in\CW_k$ is minimal for some sentence of rank at most $q$
+preserved by extensions on $\CW_k$ if and only if
+\begin{equation}\label{obstruction}
+ D_q(G)\cap{\uparrow}\tp(G)=\varnothing .
+\end{equation}
+For fixed $k,q$, one can construct a finite tree automaton accepting
+exactly the $k$-expressions whose values satisfy \eqref{obstruction}.
+It is decidable whether the orders of the accepted graphs are bounded.
+\end{proposition}
+
+\begin{proof}
+For each tuple length there are only finitely many rank-$q$ types,
+and each type is definable by a formula of the same rank bound. To
+obtain finite descriptions, start at rank zero with complete atomic
+diagrams of tuples. At rank $j+1$ retain the atomic diagram and the
+set of rank-$j$ descriptions obtained by appending one vertex in all
+possible ways. A defining formula asserts that each listed extension
+occurs and that every extension is listed. Induction on formulas proves
+that the description determines the type. The construction also works
+in the finite vocabulary expanded by $k$ unary label predicates.
+
+On unlabelled types, a sentence of rank at most $q$ is preserved by
+extensions exactly when its set of true types is upward closed for
+$\preceq$. Conversely, each upward closed set is defined by the
+disjunction of the defining sentences of its types. The smallest
+such set containing $\tp(G)$ is $\uparrow\tp(G)$. Thus some
+such set avoids all proper induced subgraphs of $G$ precisely when
+this smallest one does. This proves \eqref{obstruction}.
+
+We next compute the relation $R$ and the sets $D_q(G)$. A
+$k$-expression is a tree with singleton and empty constants, unary
+join and relabelling operations, and binary disjoint union. The
+labelled type of the output of each operation is determined by the
+labelled types of its inputs. For a unary operation, each output
+predicate has a quantifier-free definition in the input. For disjoint
+union, a reply to a choice of a vertex in either summand can be made
+in the corresponding summand of the other union. The recursive tuple
+descriptions guarantee matching replies within each summand through
+$q$ choices, and distinct summands have no equalities or edges between
+them. This proves the assertion for disjoint union. To compute the
+finite transition tables, start with the constants and apply all
+operations to representatives of the types obtained so far. Retaining
+one representative of each new type suffices, and the procedure stops
+because the set of possible descriptions is finite.
+
+Deleting vertices from the value of an expression has a precise
+description on its tree. Replace the corresponding singleton leaves
+by the empty graph and retain every operation above them. This gives
+the induced restriction with its original labels. In fact, a join
+tests the same labels on each surviving pair, a relabelling changes
+the same surviving labels, and disjoint union introduces no new edges
+between the two inputs.
+
+The automaton stores the full labelled type and the set of all pairs
+$(p,b)$, where $p$ is the labelled type of a restriction and
+$b\in\{0,1\}$ records whether any vertex was deleted. At a singleton
+the choices are the singleton with bit zero and the empty graph with
+bit one. The empty constant has just the empty choice with bit zero.
+Unary operations act on the types and leave the bits unchanged. For
+disjoint union one takes all pairs of choices from the two children
+and applies the rule
+\[
+ ((p,b),(r,c))\longmapsto(p\oplus r,b\vee c),
+\]
+where $\oplus$ is the operation on labelled types. Every combination
+is realized because the two sets of leaves are disjoint. Conversely,
+every restriction of the union determines such a combination.
+
+The reachable states can again be enumerated by closure under the
+transitions. Forgetting the labels in all reachable pairs of a
+restriction type and its full type yields exactly $R$. For an individual
+root state, the restriction types with bit one yield $D_q(G)$ after
+forgetting labels. We can therefore compute $\preceq$ and declare the
+root accepting by \eqref{obstruction}. A representative expression
+and a choice of leaves for each reachable pair also provide concrete
+witnesses to the embeddings in \eqref{relation}.
+
+Finally, form a directed graph on the reachable automaton states.
+Each transition gives an edge from each child state to its parent
+state. For a binary transition mark such an edge positive if the
+other child state can be realized by a graph with at least one vertex.
+This possibility is computable by adjoining a nonemptiness bit to
+the reachability calculation. Unary edges contribute no vertices.
+
+Suppose a directed cycle contains a positive edge and some accepting
+state is reachable from the cycle. Choose expressions for the other
+children along the cycle, with a nonempty one at the positive edge.
+The resulting expression with one hole takes a state on the cycle
+back to itself and adds at least one vertex. Iteration followed by
+the transitions to acceptance gives unbounded orders.
+
+Conversely, in the absence of such a cycle, any two occurrences of the
+same state on a branch of an accepting run enclose only side subtrees
+of order zero. Replacing the higher subtree by the lower one preserves
+both acceptance and order. Repeating this process leaves a tree of
+height bounded by the number of states. Since the branching degree is
+at most two, the number of singleton leaves is then bounded as well.
+\end{proof}
+
+There are only finitely many upward closed sets of rank-$q$ types.
+Consequently the orders in \eqref{obstruction} are bounded if and only
+if every sentence in the question at the start of this section has
+an existential equivalent. In the bounded case the height argument
+gives an effective bound. Enumerating all graphs up to that bound
+in $\CW_k$ and checking their proper induced subgraphs gives the
+minimal diagrams for any specified extension-preserved sentence of
+rank at most $q$. Membership in $\CW_k$ on this finite list can itself
+be determined by closing the labelled graphs of bounded order under
+the operations, since no operation decreases the number of vertices.
+
+\begin{corollary}\label{rank}
+For $k\ge3$ and $q\ge7$, the orders of the graphs satisfying
+\eqref{obstruction} are unbounded. For every $n\ge3$ and every proper
+induced subgraph $H$ of $G_n$ one has $\tp(G_n)\npreceq\tp(H)$.
+\end{corollary}
+\begin{proof}
+Truth of $\Phi$ passes along every chain in \eqref{relation}.
+Proposition~\ref{min} excludes it in $H$. Moreover, the construction
+of Proposition~\ref{width} repeats a fixed sequence of operations that
+adds two vertices. Along these repetitions some automaton state must
+recur. Adding the two final leaves leads to acceptance for all $n\ge3$,
+so this recurrence gives a cycle of the kind used in the proof of
+Proposition~\ref{criterion}.
+\end{proof}
+
+
+\subsection*{A single type with minimal models of unbounded order}
+We can specify one principal upward closed set witnessing the failure
+at rank seven. Set $L_j=2^{j+1}-1$. For $q\ge1$, the graphs $G_n$ with
+$n-1\ge L_q$ have the same rank-$q$ type. To prove this, index the pairs
+$(y_i,x_{i+1})$ by the linear order $1,\ldots,n-1$. Match the four
+square vertices and the two leaves by name in a comparison of any two
+such graphs.
+
+With $j$ choices left in a $q$-round first-order comparison, maintain
+an order-preserving correspondence of selected indices. Require
+corresponding gaps of unused indices, including the end gaps, to have
+equal size or both to have size at least $L_j$. If a chosen vertex
+belongs to a pair, match its role within the pair. A repeated index
+already has a match. For a new index in equal gaps, copy its position.
+In unequal gaps of size at least $L_j$, if one of the two new gaps
+has size below $L_{j-1}$, match its size exactly. Otherwise choose a
+position leaving at least $L_{j-1}$ indices on each side.
+Both choices are possible because $L_j=2L_{j-1}+1$.
+At the end, $L_0=1$, so corresponding gaps are empty simultaneously.
+The correspondence preserves equality, order, consecutiveness and
+both endpoint tests. Together with the roles in each pair these data
+determine every adjacency by \eqref{prefix} and the path construction.
+The recursive descriptions used above therefore agree through rank $q$.
+In particular, every $G_n$ with $n\ge256$ is a minimal model
+of the sentence defining the upward closure of $\tau_7(G_{256})$
+on $\CW_k$ for $k\ge3$. Indeed, these graphs have the same type,
+and Corollary~\ref{rank} excludes all their proper induced subgraphs
+from the upward closure.
+
+\subsection*{Rank two}
+For $k\ge2$ the sharp bound at rank two is three vertices. In a graph
+of order at least two the rank-two type is determined by which of
+the following vertex profiles occur. A vertex may be isolated,
+universal, or adjacent to some but not all other vertices. Call the
+third profile mixed. These profiles record all possible atomic
+diagrams obtained by choosing a second vertex after the first.
+
+A graph having both an edge and a nonedge between distinct vertices
+has a mixed vertex, since an isolated and a universal vertex cannot
+coexist. Its set of profiles is therefore either mixed alone, mixed
+and isolated, or mixed and universal. From any such graph we can
+obtain the second or third set by adjoining an isolated or a universal
+vertex, respectively. To obtain the first, adjoin a universal
+vertex and then take two disjoint copies of the result. Every vertex
+now has a neighbour in its copy and a non-neighbour in the other.
+All these operations preserve the width bound for $k\ge2$, since
+before adjoining a universal vertex we may relabel all old vertices
+with one label and use a second label for the new vertex. The three
+types are thus mutually reachable under $\preceq$.
+
+A mixed vertex with one neighbour and one distinct non-neighbour
+induces a triple having both an edge and a nonedge. Every upward
+closed set containing the original type contains the type of this
+triple. A complete or edgeless graph of order at least two already
+has the type of any of its two-vertex restrictions. The empty graph
+and singletons require no further cases. The conjunction asserting
+the existence of an edge and of a nonedge between distinct vertices
+has rank two and attains the bound of three.
+
+\section{Induced restrictions of an expression}\label{sec:cuts}
+
+Deleting a stage of an expression can change edges among surviving
+vertices. To describe induced restrictions instead, give the vertex
+leaves distinct names from a set $V$. Fix $S\subseteq T\subseteq V$
+and a partition $V=I\sqcup O\sqcup J$. Starting from $S$, add the
+names of $T\setminus S$ in two blocks. The first uses only $I\cup J$
+and the second only $O\cup J$. Within each block identify orders
+related by adjacent exchanges. A transfer moves one name of $J$
+from the second block to the first.
+
+\Needspace{8\baselineskip}
+\begin{proposition}\label{cut}
+The ordered set of these decompositions, with order given by transfers,
+is isomorphic to the set of intermediate restrictions $Z$ attainable
+after the first block, ordered by inclusion. Both are parametrized by
+\[
+ U\subseteq J\cap(T\setminus S),\qquad
+ Z=S\cup (I\cap T)\cup U .
+\]
+The identification restricts to any prescribed first-block membership
+decisions and is compatible with placing the expression inside a
+larger expression.
+\end{proposition}
+\begin{proof}
+The names in $I\cap(T\setminus S)$ must occur in the first block
+and those in $O\cap(T\setminus S)$ in the second. Adjacent exchanges
+generate every permutation of a block, so the set $U$ of shared
+names in the first block determines the decomposition. Transferring
+distinct names in any order realizes every inclusion of such subsets.
+Prescribing membership restricts both descriptions equally. Inside
+a larger expression, intersection with $V$ recovers the old choices.
+By Proposition~\ref{criterion}, each operation above the original
+expression commutes with induced restriction to the retained vertices.
+\end{proof}
+
+To impose prescribed choices at leaves, start the automaton with only
+the permitted alternatives. At each internal node intersect the computed
+set of states with the allowed set. From a surviving root state we recover
+a restriction by recursively choosing child states that yield it, since
+disjoint leaf sets allow independent choices. If two occurrences must
+agree on shared names, fix those decisions first and take the union
+of the answers over the possible assignments.
+
+In the construction of $G_n$, omitting stage $i$ with $1\le i<n-1$
+leaves $x_i$ as the unique vertex with label $1$. The next stage then
+joins $x_i$ directly to $x_{i+2}$. Deleting $y_i$ and $x_{i+1}$ from
+the completed graph leaves $x_i$ and $x_{i+2}$ nonadjacent. For $n\ge4$
+the shortened expression constructs a copy of $G_{n-1}$ and hence
+satisfies $\Phi$, while the induced restriction fails $\Phi$ by
+Proposition~\ref{min}. The difference between the two operations is
+therefore visible already at quantifier rank seven.
+
+
+\section*{Acknowledgement}
+I thank Davide Bellucci for choosing the case of clique-width three and
+for encouraging a critical examination of the preservation and minimality
+arguments.
+
+\begin{thebibliography}{9}
+\bibitem{A}
+J. Ahn, H. Jacob, N. K\"ohler, C. Paul, A. Reinald and S. Wiederrecht,
+\emph{Twin-width one}, in \emph{42nd International Symposium on
+Theoretical Aspects of Computer Science (STACS 2025)}, Leibniz Int.
+Proc. Inform. \textbf{327}, Schloss Dagstuhl, 2025, 6:1--6:19.
+\doi{10.4230/LIPIcs.STACS.2025.6}.
+
+\bibitem{ADG}
+A. Atserias, A. Dawar and M. Grohe,
+\emph{Preservation under extensions on well-behaved finite structures},
+SIAM J. Comput. \textbf{38} (2008), no.~4, 1364--1381.
+\doi{10.1137/060658709}.
+
+\bibitem{CO}
+B. Courcelle and S. Olariu,
+\emph{Upper bounds to the clique width of graphs},
+Discrete Appl. Math. \textbf{101} (2000), 77--114.
+\doi{10.1016/S0166-218X(99)00184-5}.
+
+\bibitem{D}
+P. Damaschke, \emph{Induced subgraphs and well-quasi-ordering},
+J. Graph Theory \textbf{14} (1990), no.~4, 427--435.
+\doi{10.1002/jgt.3190140406}.
+
+\bibitem{E}
+I. Eleftheriadis, \emph{Extension preservation on dense graph classes},
+in \emph{33rd EACSL Annual Conference on Computer Science Logic (CSL 2025)},
+Leibniz Int. Proc. Inform. \textbf{326}, Schloss Dagstuhl, 2025,
+7:1--7:21. \doi{10.4230/LIPIcs.CSL.2025.7}.
+
+\bibitem{HMP}
+P. Heggernes, D. Meister and C. Papadopoulos,
+\emph{Graphs of linear clique-width at most 3},
+Theoret. Comput. Sci. \textbf{412} (2011), no.~39, 5466--5486.
+\doi{10.1016/j.tcs.2011.06.016}.
+\end{thebibliography}
+\end{document}
