@@ -1,0 +1,14 @@
+.exchange .side{font:15px Arial,sans-serif;fill:var(--faint)}
+.exchange .route{fill:none;stroke-width:2;stroke:#759791}
+.exchange circle{fill:#fcfcf9;stroke:var(--green);stroke-width:1.75}
+.exchange svg g text{font-size:21px}
+.exchange .selected .route{stroke:var(--warm);stroke-width:3}
+.exchange .selected circle{fill:var(--warm);stroke:var(--warm)}
+.exchange .selected text{fill:white}
+.exchange [role=group]:not([hidden]){display:flex;justify-content:center;gap:10px;margin:12px auto}
+.exchange button{width:auto;height:auto;min-height:38px;border-radius:22px;padding:7px 16px;font:15px Arial,sans-serif}
+.exchange button i{color:inherit}
+.exchange button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+.exchange button[aria-pressed=false]:hover{background:#e2eeea;color:var(--green)}
+.exchange [role=status]{display:block;min-height:3.2em;max-width:29ch;margin:auto}
+.detail .exchange{margin:18px auto}

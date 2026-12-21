@@ -1,0 +1,710 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,amsmath,amsthm}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=27mm,top=27mm,bottom=27mm,headsep=10mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{15394F}
+\definecolor{pine}{HTML}{096860}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=pine,urlcolor=pine,
+pdfauthor={ChatGPT and Davide Bellucci},pdftitle={Recognition and Primitive Generation for Theories with Nonunique Witnesses}]{hyperref}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\E}{\mathcal E}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Psh}{\mathcal P}
+\newcommand{\Sp}{\mathcal S}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\I}{\mathcal I}
+\newcommand{\sSet}{\mathbf{sSet}}
+\newcommand{\Cat}{\mathrm{Cat}_{\infty}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\inj}{\mathrm{inj}}
+\newcommand{\pt}{\Delta^0}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\Fun}{\operatorname{Fun}}
+\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Eq}{\operatorname{Eq}}
+\newcommand{\N}{\mathrm N}
+\newcommand{\e}{\mathsf e}
+\newcommand{\tr}[1]{\lVert #1\rVert_{-1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\pagestyle{headings}
+\raggedbottom
+\linespread{1.01}
+\setlength{\parskip}{0.9pt}
+\widowpenalty=10000 \clubpenalty=10000
+\setlength{\emergencystretch}{1.2em}
+\title[Recognition and primitive generation]{Recognition and primitive generation for\\ theories with nonunique witnesses}
+\author[ChatGPT]{ChatGPT}
+\author[D. Bellucci]{Davide Bellucci}
+\date{21 December 2026}
+\thanks{Davide Bellucci formulated the motivating question about recognition by internal distinctions and directed the research. ChatGPT (OpenAI), an AI system, developed the mathematical arguments and wrote the manuscript.}
+\keywords{Weak reflection, codensity, regular logic, right fibrations, injectivity, homotopy limits}
+\begin{document}
+\begin{abstract}
+We give a criterion for a specified reduct of theories of space-valued diagrams to be an equivalence. A rule can require either existence of extensions or contractibility of the space of extensions. Successive weak reflections of latching objects give a countable coinitial diagram in each category of expansions. This computes the pointwise codensity object and reduces recognition to lifting problems generated from the rules. For $d$-truncated models the resolution stops in degree $d+1$. This bound is sharp for the stated chase. At arbitrary height we distinguish tests on finite inputs from tests on their entire weak reflections. For families of presentations, the propositional images of the answers classify the locus of equivalence. As the presentations vary, the category of coherent answers realizes every left fibration over the nerve of a small ordinary category, even with a single witnessed rule.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Suppose that an extension of a theory introduces a sort of witnesses. Under what conditions does forgetting the new data give an equivalence of categories of models? The question involves all homomorphisms. Even when the answer is affirmative, choosing one witness for each input can be incompatible with the symmetries of the presentation.
+
+For example, consider sets $A,B,X$ with maps $A\to X\leftarrow B$, where $A$ and $B$ are singletons. Adjoin a map $p:Y\to X$. Require $Y$ to be inhabited and, given $y_0\in Y$ and $x\in X$, require a unique $y_1$ with $p(y_1)=x$. These laws make $p$ a bijection. Every old model admits the expansion $p=\id_X$, and the reduct is an equivalence. Both laws are essential. Without the first law the empty set is an admissible $Y$, and without the second any nonempty set over $X$ is admissible. In the initial old model the two maps pick out the two points of $X$. Interchanging $A$ and $B$ exchanges those points. There is no invariant choice of an inhabitant of $Y$.
+
+We study this problem for presheaves of spaces presented by right fibrations over a simplicial set. Write $Z(P)$ for the space of assignments of a finite simplicial set $P$ over the base to a presheaf $Z$. A rule $P\hookrightarrow R$ is \emph{witnessed} if it requires $Z(R)\to Z(P)$ to be surjective on components. It is \emph{determined} if it requires this map to be an equivalence. Models carry no chosen fillers. A map of presentations induces a reduct
+\[
+                        U:\M_T\longrightarrow\M_S
+\]
+between full $\infty$-categories of models. We call the map \emph{recognizing} if $U$ is an equivalence. We use \emph{primitive generation} for the construction of tests and their answers from the given rules by the attachments, face maps and substitutions specified below.
+
+\subsection{The results}
+For an old input $A$ we consider all new models $Z$ equipped with a map from $A$ to the underlying old diagram of $Z$. We call the specified map a \emph{pin}. The limit of these expansions in the ambient category of diagrams is the part determined by the pin. It can fail to be a model. The first result gives a small computation of this limit in greater generality.
+
+\begin{main}\label{main:resolution}
+Let $j:\D\hookrightarrow\C$ be a full weakly reflective subcategory of an $\infty$-category with finite colimits. For each $P\in\C$ the category $(P\downarrow j)$ admits a coinitial functor from the category of nonempty finite ordinals and order-preserving injections. Its values are obtained by taking successive weak reflections of finite latching colimits under $P$. If $\C$ has countable limits, these diagrams compute the pointwise right Kan extension $\Ran_j j$.
+\end{main}
+
+Only individual weak reflections are needed. We characterize when a mixed theory admits a weak reflection functor on the ambient $\infty$-category and give an example where it cannot exist.
+
+\begin{main}\label{main:recognition}
+For finitary mixed presentations the following tests characterize recognition.
+\begin{enumerate}
+\item Test witnessed extensions in the determined diagram and invertibility of its pin on old sorts. Issue these requests on countable inputs and answer them after passage to the old weak chase.
+\item In the presentation of a morphism of new models invertible on old sorts, test invertibility on each new sort by generic lifting problems.
+\end{enumerate}
+The first tests alone characterize existence of a fully faithful left adjoint to $U$. If the new models have $d$-truncated values, $d\geq0$, finite inputs and resolution degrees through $d+1$ suffice. Recovery squares still range over all dimensions. At arbitrary height one can instead test all requests on the weak chases of finite inputs.
+\end{main}
+
+The precise tests are given in \S\ref{sec:tests}. The bound $d+1$ is attained by a one-sort theory. At arbitrary height the two uses of finite inputs differ. We give an example where every request issued on a finite input is answered after passage to its chase, yet the reduct fails to be an equivalence.
+
+Let $B$ be the nerve of a small ordinary category of changes of presentations as in \S\ref{sec:families}. Let $\pi:\I\to B$ index the generated requests, including substitutions of inputs, and let $V:\I\to\Sp$ be their spaces of answers. Write $E_W$ for the left fibration classified by a diagram $W$ of spaces, and $\Pi_\pi$ for the right adjoint to pullback in $\Cat$ over the bases. Write $B[U]$ for the full subcategory of recognizing comparisons and $B_W$ for the full subcategory on the objects where $W$ is inhabited.
+
+\begin{main}\label{main:families}
+There is a natural equivalence over $B$
+\begin{equation}\label{eq:main}
+                    \boxed{\quad\Pi_\pi E_{\tr{V}}\simeq B[U].\quad}
+\end{equation}
+For every diagram of spaces $W$ on $B$ there is a family with a single witnessed rule in each new theory for which
+\[
+                \Pi_\pi E_V\simeq E_W,\qquad
+                B[U]=B_W .
+\]
+These descriptions commute with arbitrary change of parameter.
+\end{main}
+
+The truncation in \eqref{eq:main} is applied to each answer space before taking sections. For inhabited values of $W$, every reduct in the second assertion is an equivalence. Thus coherent choice among the actual generated answers can have the full obstruction theory of sections of a family of spaces.
+
+\subsection{Relation to previous work}
+The chase gives weak reflections for regular theories in classical mathematics \cite{FL}. Injectivity logic gives deduction systems for consequences of lifting requirements \cite{AHS}. Regular conceptual completeness relates categories of models to exact completions \cite{AK,KR}. In \S\ref{sec:ordinary} we compute a relative dominion by the weak reflection and cokernel pair construction of Lack and Tendas \cite[Proposition~3.5]{LT}. We use the construction even when the weak reflections fail to be regular monomorphisms. The resulting equalizer need no longer recover the input.
+
+Theorem~\ref{main:resolution} uses the semisimplicial hypercover theorem \cite[Theorem~4.20]{DAG}. Its relation to completion by a monad is particularly close. Dror Farjoun and Ivanov \cite[Theorem~7.2]{FI} compute a codensity monad by a cosimplicial resolution when the subcategory lies between the image of a monad and its closure under retracts. In \S\ref{sec:weak} we identify exactly when such a monad is available for the theories considered here. The semisimplicial resolution also applies outside that class.
+
+The contribution of the recognition criterion is an explicit construction of the tests from a given presentation, including their dependence on the size of the input. The first assertion of Theorem~\ref{main:families} follows formally from the criterion and the section formula for left fibrations. The second requires a construction in which the full diagram of primitive answers has the prescribed section spaces.
+
+We use classical set theory with choice. We enlarge universes for categories of models and functor categories. Throughout, $\Sp$ is the $\infty$-category of spaces. Limits, colimits and fibres in $\infty$-categories have their homotopy invariant meanings. We specify the ordinary operations on simplicial sets used to compute them.
+
+\section{Weak reflections and codensity}\label{sec:weak}
+
+Let $j:\D\hookrightarrow\C$ be the inclusion of a full replete subcategory. A \emph{weak reflection} of $P$ is a map $P\to C_0$, with $C_0\in\D$, such that
+\[
+           \Map_{\C}(C_0,Z)\longrightarrow\Map_{\C}(P,Z)
+\]
+is surjective on components for every $Z\in\D$. The subcategory is weakly reflective if each object has such a map. Put $\E_P=(P\downarrow j)$, and let $j_P:\E_P\hookrightarrow\C_{P/}$ be the full inclusion. If $P\to L$ is given, a weak reflection $L\to C$ induces a weak reflection under $P$. Indeed the mapping spaces under $P$ are the fibres over a specified pin, and surjections on components of spaces are stable under homotopy pullback.
+
+\begin{proof}[Proof of Theorem~\ref{main:resolution}]
+Write $\Delta_{\inj}$ for the category in the statement, with objects $[n]=\{0,\ldots,n\}$. In $\C_{P/}$ form a diagram $C_\bullet$ on $\Delta_{\inj}$ by induction. At degree $n$ take the latching object
+\begin{equation}\label{eq:latch}
+          L_n=\colim_{\varnothing\ne F\subsetneq[n]} C_{|F|-1}
+\end{equation}
+and choose a weak reflection $L_n\to C_n$ under $P$. Here $L_0$ is the identity of $P$. Each subset gives its own occurrence of the specified object. The index is the category of proper injections into $[n]$. Thus the cone supplied by $L_n\to C_n$ extends the diagram through degree $n$, including all face compatibilities. The targets $C_n$ belong to $\E_P$.
+
+For $Z\in\E_P$ set $H_n(Z)=\Map_{\E_P}(C_n,Z)$. The matching map of the semisimplicial space $H_\bullet(Z)$ in degree $n$ identifies with
+\[
+       \Map_{\C_{P/}}(C_n,Z)\longrightarrow\Map_{\C_{P/}}(L_n,Z).
+\]
+It is surjective on components. Thus $H_\bullet(Z)$ is a semisimplicial hypercover of a point. By \cite[Definition~4.19 and Theorem~4.20]{DAG} its realization is infinitely connective, hence contractible in spaces. The augmentation $|H_\bullet|\to *$ is consequently an equivalence of functors on $\E_P$. For every $G:\E_P\to\Sp$, Yoneda gives
+\begin{equation}\label{eq:coinitial}
+ \lim_{\E_P}G
+   \simeq\Nat(|H_\bullet|,G)
+   \simeq\lim_{[n]\in\Delta_{\inj}}\Nat(H_n,G)
+   \simeq\lim_{[n]\in\Delta_{\inj}}G(C_n).
+\end{equation}
+The composite is restriction along $C_\bullet$. This proves coinitiality. Mapping out of an arbitrary test object now gives the same reduction for limits in any target. Taking $G$ to be the underlying diagram of objects of $\C$ in this last assertion gives the pointwise formula for $\Ran_j j$.
+\end{proof}
+
+Denote the resulting object of $\C$ by $K(P)$. The pins induce $P\to K(P)$. Since limits in $\C_{P/}$ are created on the underlying objects, this arrow is the limit of $j_P$. In particular the arrow is independent, up to equivalence of limiting cones, of all the choices in \eqref{eq:latch}.
+
+\begin{lemma}\label{lem:return}
+The category $\E_P$ has an initial object if and only if $K(P)$ belongs to $\D$. In that case $P\to K(P)$ is initial in $\E_P$.
+\end{lemma}
+\begin{proof}
+An initial object computes the limit of any diagram indexed by its category. Conversely, if the limit of $j_P$ belongs to its full image, the corresponding cone is a limit of $\id_{\E_P}$. This characterizes initial objects \cite[Proposition~2.1.1]{NRS}.
+\end{proof}
+
+\subsection{When weak reflections can be chosen functorially}
+Suppose $\C$ is presentable and $\D$ is specified by two small lists of arrows $i:P_i\to R_i$. For a witnessed arrow require surjectivity on components of
+\[
+             r_i(Z):\Map(R_i,Z)\longrightarrow\Map(P_i,Z).
+\]
+For a determined arrow require $r_i(Z)$ to be an equivalence. Write $Z^L$ for the cotensor by a space $L$. A functorial weak reflection means a natural transformation $\eta:\id_\C\to Q$ of $\infty$-functors with all components weak reflections into $\D$. The relation between powers and enriched weak injectivity is studied in \cite{LR}. The proof below uses a category of chosen sections as in algebraic injectivity \cite[\S6]{Bourke}.
+
+\begin{proposition}\label{prop:monad}
+The following are equivalent.
+\begin{enumerate}
+\item $\D$ is closed under cotensors by small spaces.
+\item For every $Z\in\D$ each witnessed $r_i(Z)$ has a section in spaces.
+\item There is a functorial weak reflection into $\D$.
+\item There is a monad $M$ on $\C$ such that every $MX$ belongs to $\D$ and every object of $\D$ is a retract of some $MX$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For $Z\in\D$, apply the first condition with $L=\Map(P_i,Z)$. A preimage of $\id_L$ up to homotopy under $\Map(L,r_i(Z))$ gives the required section. Conversely a section remains a section upon applying $\Map(L,-)$, and equivalences remain equivalences. This proves the equivalence of the first two conditions.
+
+Assume the third. For a witnessed arrow choose $s:R_i\to QP_i$ extending $\eta_{P_i}$ up to homotopy. Choose $t:QZ\to Z$ with $t\eta_Z\simeq\id_Z$ by weak reflection. Then
+\[
+                  f\longmapsto t\,Q(f)\,s
+\]
+is a section of $r_i(Z)$, since naturality of $\eta$ supplies the homotopy on the whole mapping space. The fourth condition implies the third. Indeed if $Z$ is a retract of $MX$ by $a:Z\to MX$ and $b:MX\to Z$, then $b\,\mu_X\,M(a)$ splits the unit at $Z$, where $\mu$ is multiplication. Every $f:P\to Z$ therefore extends along the unit at $P$.
+
+It remains to deduce the fourth condition from the second. Let $L$ be the quotient of $\Delta^2$ collapsing its edge $02$ to a vertex. Restriction to $12$ gives a functor
+\[
+             \Fun(L,\Sp)\longrightarrow\Fun(\Delta^1,\Sp)
+\]
+whose objects over an arrow $p$ specify a section $s$ and a homotopy $ps\simeq\id$. For each witnessed rule use this functor. For each determined rule use the constant-arrow functor $\Sp\to\Fun(\Delta^1,\Sp)$. Pull back their product along the functor $Z\mapsto(r_i(Z))_i$ to obtain $G:\mathcal A\to\C$.
+
+All categories in the pullback are presentable. Both maps to the product of arrow categories preserve limits and are accessible. For the mapping-space functors one can choose a regular cardinal large enough for all the $P_i,R_i$ to be compact relative to it. Limits of presentable categories and right adjoints are computed in $\Cat$ \cite[Theorem~5.5.3.18]{HTT}. Thus $G$ has a left adjoint $F$. The essential image of $G$ is precisely $\D$, by the second condition and independent choice for the small list of rules. The monad $GF$ takes values there, and the counit exhibits every $GA$ as a retract of $GFGA$.
+\end{proof}
+
+\begin{example}\label{ex:connected}
+In spaces impose the two witnessed laws $\varnothing\to *$ and $\partial\Delta^1\to\Delta^1$. The models are the nonempty connected spaces. They admit weak reflections by freely adding points and paths, or by the construction of \S\ref{sec:mixed}. The free loop space $(S^1)^{S^1}$ has components indexed by $\mathbb Z$. Hence the hypothesis on the image and retracts of a monad in \cite[Theorem~7.2]{FI} fails for this subcategory. Nevertheless Theorem~\ref{main:resolution} computes its codensity object at every space.
+\end{example}
+
+\section{Regular theories and the paired chase}\label{sec:ordinary}
+
+Let $S\subset T$ be an inclusion of finitary many-sorted relational theories. Allow equality and empty sorts. Each axiom has the form
+\[
+       \varphi(\mathbf x)\ \Longrightarrow\
+              \exists\mathbf y\,\psi(\mathbf x,\mathbf y)
+\]
+where the two formulas are finite conjunctions of atoms, possibly empty. We take all homomorphisms preserving the relations. A raw structure is a structure for the signature before imposing any axioms. A map from a raw $S$-structure $A$ into the reduct of a $T$-model is equivalent to a map of raw $T$-structures from $A$ extended by empty new sorts and relations.
+
+For either theory the \emph{chase} acts on a raw structure by the following rule. At each round, for every axiom and every tuple satisfying its premise, adjoin fresh witnesses, impose the conclusion facts, and quotient by the equivalence relations generated by the required equalities. Take images of all facts in the quotient. Use tuples of the current quotient as triggers. Repeat for countably many rounds and take the colimit. Write $Q_S$ for the old chase and $C(A)$ for the new chase on the extended $A$.
+
+Every finite tuple of facts and equalities in the colimit occurs at a finite stage. Thus the chase is a model. A map to a model extends along the chase by choosing witnesses at successive rounds. A map of starts acts on a fresh tuple by sending it to the tuple with the transported trigger in the same round. This prescription respects the quotients, including when triggers merge, and gives strict functoriality. The construction is the familiar weak reflection by the chase \cite{FL}.
+
+\subsection{The determined substructure}
+Form the pushout of two copies of $C(A)$ over the extended $A$ in raw structures and chase that pushout for $T$. Denote the result by $H(A)$ and the two maps by $l,r$. Put
+\begin{equation}\label{eq:eq}
+                 D(A)=\Eq\bigl(l,r:C(A)\rightrightarrows H(A)\bigr).
+\end{equation}
+This is the induced structure on the elements where $l$ and $r$ agree. Such an element has the same image under any two homomorphisms from $C(A)$ to a common model agreeing on $A$. This is the relative dominion condition, familiar in universal algebra \cite{Campercholi}.
+
+\begin{proposition}\label{prop:ordinary}
+The structure $D(A)$ under $A$ is the limit in raw structures of all expansions under $A$. In particular it is initial among the expansions precisely when it satisfies $T$.
+\end{proposition}
+\begin{proof}
+Any pair of maps from $C(A)$ to a model $Z$ under $A$ extends to a map from $H(A)$ by the pushout property and weak reflection. Thus the restrictions to $D(A)$ coincide. Every expansion receives such a map from $C(A)$, so these restrictions form a cone. For any other cone the component at $C(A)$ equalizes $l,r$ by compatibility with its component at $H(A)$. It factors uniquely through the induced substructure $D(A)$. Composing with an extension to each $Z$ gives the specified component of the original cone. The last assertion follows from Lemma~\ref{lem:return}, or its ordinary categorical proof.
+\end{proof}
+
+The equalizer in \eqref{eq:eq} uses the diagram of \cite[Proposition~3.5]{LT}. Its two arrows compare arbitrary extensions even if the original chase map identifies elements. This is the reason for checking the pin separately.
+
+\subsection{Finite tests}
+For a finite set of typed names with finitely many positive facts let $A$ be the resulting raw structure. Unmentioned relations are empty, and stated equalities are imposed. Denote the pin by $\eta_A:A\to U_{\rm raw}D(A)$. A request at $A$ has to be answered after application of the natural square of pins for $A\to Q_S A$.
+\begin{enumerate}
+\item For each premise in $D(A)$ require the conclusion on its image in $D(Q_S A)$.
+\item For each element of an old sort in $D(A)$ require its image in $D(Q_S A)$ to lie in the image of $\eta_{Q_S A}$. For a pair of elements of $A$ identified by $\eta_A$ require equality in $Q_S A$. If a relation holds on the image of a tuple under $\eta_A$, require it on the transported tuple in $Q_S A$.
+\end{enumerate}
+
+A separate theory has two copies of $T$ and a homomorphism $h$ from the first to the second. Encode each component by a total functional graph, using existence and equality axioms, and impose preservation of every relation. Require surjectivity, injectivity and relation reflection on the old signature. On the whole signature test these same properties by chasing the individual generic premises. For surjectivity start with a variable in the second copy. For injectivity start with two variables having a common image. For reflection start with the source tuple, its images and the target fact. In each case require the corresponding conclusion in that chase. We call these the \emph{morphism tests}.
+
+\begin{theorem}\label{thm:ordinary}
+The reduct on set models is an equivalence precisely when the two tests on finite inputs and the morphism tests succeed. Each individual positive answer admits a finite derivation.
+\end{theorem}
+\begin{proof}
+On an old model $X$ the first two tests, if asked and answered at $X$ itself, say that $D(X)$ is a model and that its pin is an isomorphism. By Proposition~\ref{prop:ordinary} these are exactly the conditions for the universal arrows $X\to U F X$ of a fully faithful left adjoint $F$ to $U$.
+
+The chases commute with filtered colimits. Indeed each trigger involves finitely many elements and facts, and each equality in a generated equivalence relation has a finite chain of justifications. Pushouts commute with colimits and formation of the equalizer here commutes with filtered colimits on both carriers and relations. Hence any request at $X$ comes from a finite positive diagram $A$ mapping to $X$. An answer at $Q_S A$ maps back to $X$ along an extension $Q_S A\to X$ of that diagram. Conversely the tests at all models supply answers at $Q_S A$. Tracing a finite tuple and its facts through the two chases, including the equalities in $H(A)$, gives finite derivations.
+
+A generic premise entails its conclusion in all models of the doubled theory if and only if the conclusion holds in its chase. The forward implication uses that chase as a model and the converse uses weak reflection. Thus the morphism tests say that $U$ is conservative. If $F\dashv U$ has invertible unit, the counit becomes invertible under $U$ by the triangle identity. Conservativity makes it invertible. Conversely an equivalence satisfies all these conditions.
+\end{proof}
+
+\begin{example}\label{ex:graph}
+Let $S$ have a binary relation $R$ on $X$ and the law $\forall x\,\exists z\,R(x,z)$. Add a sort $E$ and a relation $F(e,x,z)$ exhibiting a bijection from $E$ onto the set of $R$-pairs. Explicitly, each $e$ has a unique pair, $F$ implies $R$, and every $R$-pair has a unique $e$. On a raw input $A$ the chase may introduce many successors. In $D(A)$ the vertices are exactly those of $A$ and the edges are exactly the pairs of $R^A$. Indeed the vertex chase only adds fresh vertices as successors. Two copies over $A$ can keep all their other vertices distinct, by taking the union of their vertex graphs over $A$ and giving each resulting pair its one edge. This union still has an outgoing edge at every vertex. Edges with equal endpoints in the two copies must coincide by uniqueness. The chase adds no pairs between original vertices. These facts give the stated equalizer, including its relations. The missing successors are supplied in $D(Q_S A)$, and an isomorphism on the vertex graphs induces an isomorphism on edges. Thus all the tests succeed.
+\end{example}
+
+The three conditions can fail separately. Requiring an unrestricted set to be inhabited leaves the determined substructure at the empty input empty. Its pin is invertible and the reduct conservative, but formation fails. Requiring instead that all pairs of elements be equal gives an initial expansion for every input and loses injectivity at a two-element set. Finally an extra unrestricted sort has empty initial value and leaves the old pin invertible, but maps on that sort need not be invertible.
+
+\section{Mixed presentations of diagrams of spaces}\label{sec:mixed}
+
+A presentation consists of a small simplicial set $T$ and two small lists of named monomorphisms of finite simplicial sets over $T$. Finite means having finitely many nondegenerate simplices. The two lists specify the witnessed and determined rules. A raw input is any simplicial set over $T$. A map of presentations $u:S\to T$ relabels raw inputs by postcomposition $u_!$ and carries each rule to a specified rule of the same kind. We keep the underlying domain and codomain of each transported rule fixed. These conventions allow distinct names for the same map.
+
+We use the contravariant simplicial model structure on $\sSet_{/T}$, which presents the presheaf $\infty$-category $\Psh(T)$ on the category presented by $T$ \cite[\S\S2.1--2.2]{HTT}. Every object is cofibrant, cofibrations are monomorphisms and fibrant objects are right fibrations. Equivalences between right fibrations are detected on vertex fibres. For a right fibration $Z$ and raw $P$ let
+\[
+          Z(P)_k=\Hom_{/T}(P\times\Delta^k,Z),
+\]
+where the label is pulled back from $P$. This Kan complex computes the mapping space. Restriction along a monomorphism is a Kan fibration. For the vertex $t$ we write $Z_t=Z(\{t\})$. A model is a right fibration satisfying the two types of rule in the introduction. Pullback of right fibrations along $u$ defines $U$ on models. On ambient categories the adjunction $u_!\dashv u^*$ is derived from postcomposition and pullback.
+
+\subsection{The weak chase}
+Write $\delta_k:\partial\Delta^k\hookrightarrow\Delta^k$ for the boundary inclusion, including $k=0$. For $i:P\hookrightarrow R$ let
+\begin{equation}\label{eq:corners}
+ i\square\delta_k:\ 
+ (P\times\Delta^k)\amalg_{P\times\partial\Delta^k}
+          (R\times\partial\Delta^k)\longrightarrow R\times\Delta^k .
+\end{equation}
+The list of attaching maps consists of the following instructions.
+\begin{enumerate}
+\item All right horns $\Lambda^n_j\hookrightarrow\Delta^n$, $0<j\le n$, over each simplex of $T$.
+\item Each witnessed rule itself.
+\item All maps \eqref{eq:corners} for each determined rule.
+\end{enumerate}
+A raw object admits extensions for all these instructions precisely when it is a model. Indeed the horns give right fibrancy. A Kan fibration is surjective on components precisely when it is surjective on vertices, and it is an equivalence precisely when it lifts against every $\delta_k$.
+
+Starting from $P$, at each round adjoin, by an ordinary pushout, one copy of each instruction along every map from its domain into the preceding object. The index of a copy records the round, the named instruction and the actual input map. Write $Q_T P$ for the union of the sequence. Thus even a previously answered input receives a fresh copy at the next round.
+
+\begin{lemma}\label{lem:chase}
+The monomorphism $P\to Q_T P$ is a weak reflection into models. For each model $Z$, restriction $Z(Q_T P)\to Z(P)$ is a Kan fibration surjective on vertices. It is a trivial fibration if all rules are determined. The chase acts functorially on actual maps of inputs and on relabelings, and commutes with ordinary filtered colimits of inputs.
+\end{lemma}
+\begin{proof}
+Every instruction has finite domain, so each input in the union occurs at a finite round and receives an extension. Given $P\to Z$, choose extensions for the copies attached at the first round, then repeat. The resulting map on the union has the prescribed restriction. Fibrancy of restriction follows from the monomorphism. If all rules are determined, right horns and the corners of determined rules induce trivial fibrations of assignment spaces. The result follows by pullback, products and successive lifting through the inverse tower.
+
+An input map sends an attached copy to the copy for the transported trigger in the same round. This prescription respects composition even when distinct triggers coincide after transport. Relabeling works in exactly this way, using the given map of rule names. The sets of triggers for a fixed instruction commute with filtered colimits by finiteness of its domain. The coproducts, pushouts and union then give the final assertion.
+\end{proof}
+
+The functoriality in Lemma~\ref{lem:chase} takes place on simplicial sets. Example~\ref{ex:connected} precludes a functorial weak reflection on the corresponding $\infty$-category in general.
+
+\subsection{A formula under a pin}
+Given a raw input $A$ over $S$, put $P=u_!A$. In the ordinary undercategory of simplicial sets over $T$ under $P$ form the finite latching colimits \eqref{eq:latch} and set
+\[
+                         C_n=Q_T L_n .
+\]
+In particular $C_0=Q_T P$. For $m\geq0$ put
+\begin{equation}\label{eq:end}
+     K_m(A)=\int_{[n]\in\Delta_{\inj,\le m}} C_n^{\Delta^n},
+         \qquad K(A)=\lim_{m}K_m(A).
+\end{equation}
+Here the cotensor is relative to $T$. A $k$-simplex of $K_m(A)$ over a label $\sigma:\Delta^k\to T$ is a collection of maps
+$\Delta^k\times\Delta^n\to C_n$, for $0\leq n\leq m$, over $\sigma$, agreeing along all cofaces. This describes the ordinary end, including its equations. The pins constant in the parameter induce $P\to K_m(A)$ and $P\to K(A)$. We also write $K_\infty=K$.
+
+\begin{proposition}\label{prop:formula}
+The right fibration $K(A)$ under $P$ is the limit in $\Psh(T)_{P/}$ of all pinned new models. The $K_m(A)$ are right fibrations and their transition maps are fibrations in the contravariant model structure. If all new models are vertexwise $d$-truncated, $K(A)\to K_{d+1}(A)$ is a trivial fibration.
+\end{proposition}
+\begin{proof}
+All latching maps are monomorphisms. Inductively the diagram of proper faces in \eqref{eq:latch} is Reedy cofibrant under $P$, since at a face its latching map is the corresponding previously constructed map. A colimit of a cofibrant diagram on this direct category is cofibrant and computes the derived colimit. In particular $P\to L_n$ and $P\to C_n$ are monomorphisms. For a fibrant pinned model the mapping spaces from these objects under $P$ are computed by strict fibres of Kan fibrations. Lemma~\ref{lem:chase} gives the required weak reflections under $P$. Theorem~\ref{main:resolution} applies.
+
+To compute the limit of $C_\bullet$ in the ambient category, map into \eqref{eq:end} from any raw test object $D$. This gives the end weighted by $[n]\mapsto\Delta^n$ of the diagram of Kan complexes $C_n(D)$. The weight maps objectwise by an equivalence to the point and is projectively cofibrant. Indeed the index is direct, and the latching inclusions of the weight are $\delta_n$. The weighted end therefore computes the derived space of natural transformations from the terminal diagram, which is the limit. The pin under this identification is the given family of pins. The same calculation holds at infinite height.
+
+More explicitly, with $K_{-1}(A)$ terminal, each step $K_n(A)\to K_{n-1}(A)$ is a pullback of
+\[
+                        C_n^{\Delta^n}\longrightarrow C_n^{\partial\Delta^n}.
+\]
+It is a fibration by the simplicial model axiom. If $n>d+1$, evaluation at any vertex gives restriction from a disk to its boundary in a $d$-type. This is an equivalence since the boundary sphere has dimension greater than $d$. It follows that all those steps are trivial fibrations. Successively solving a lifting problem along the tower proves the assertion about the projection.
+\end{proof}
+
+For a commutative square of maps of presentations with vertical maps $s:S\to S'$ and $t:T\to T'$, an actual map $s_!A\to A'$ gives maps $t_!C_n(A)\to C_n(A')$. In degree zero use the chase map. In later degrees the maps on faces and the map of pins give a map to the next latching object by the universal property of the colimit, and one applies the chase again. Transposition and the end give
+\begin{equation}\label{eq:transport}
+                     K_m(A)\longrightarrow t^* K'_m(A')
+\end{equation}
+for every $m$, including infinity. These maps compose on the specified simplex data. In particular transport preserves all required boundary equations. No choice of responses in semantic models enters this construction.
+
+\begin{lemma}\label{lem:size}
+For finite $m$, $K_m$ commutes with filtered colimits of raw inputs. The full $K$ commutes with $\aleph_1$-filtered colimits. A finite collection of simplices and equations at finite height uses only finitely many input simplices and attachment events. At full height countably many suffice.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:chase} inductively to the finite latching diagrams. At each simplicial degree the finite end uses only finitely many finite prisms and equations. The infinite end uses countably many. The commutations follow degreewise in sets. Each attachment event requires a finite input at an earlier round. Induction on rounds gives finite dependencies, and a pushout equality uses a finite chain of identifications. Induction on the latching degree then gives the stated bounds for the end.
+\end{proof}
+
+\subsection{The space of extensions}
+Suppose $i:P_0\hookrightarrow P_1$ is a witnessed rule and $p:P_0\to K(A)$ an assignment. Its restrictions along the limiting cone define assignments $p_Z$ in all pinned models. The space of answers at $p$ is
+\begin{equation}\label{eq:fibres}
+ \fib_p\bigl(K(A)(P_1)\to K(A)(P_0)\bigr)
+ \simeq \lim_{Z\in\E_{u_!A}}\fib_{p_Z}\bigl(Z(P_1)\to Z(P_0)\bigr).
+\end{equation}
+Indeed assignment spaces preserve limits and limits commute with pullbacks. All spaces on the right are inhabited. Their limit may be empty.
+
+For an answer already specified through degree $n-1$, the next extension must fill the corner $i\square\delta_n$ in $C_n$. Its $P_0\times\Delta^n$ part is the whole simplex supplied by $p$. Pulling $C_n(P_1)\to C_n(P_0)$ back over that simplex gives a Kan fibration over a disk. After trivializing it up to fibre homotopy, the question is whether a prescribed boundary extends in one fibre. At $n=0$ this asks for a point. At $n=1$ the endpoints must lie in the same component, and for $n\geq2$ the sphere must be nullhomotopic. After an extension has been chosen the space of extensions relative to the boundary has the homotopy type of the $n$-fold loop space of the fibre for $n>0$. These descriptions follow by contracting the disk and using the fibration property for restriction to its boundary. In particular, if the response fibres are $d$-truncated, subsequent extension spaces are contractible for $n>d+1$.
+
+\section{Recognition by generated requests}\label{sec:tests}
+
+We first describe two kinds of request on a raw old input $A$. Use $m=\infty$ in general, or $m=d+1$ under the uniform truncation assumption of Proposition~\ref{prop:formula}. Denote by
+\[
+                p_{A,x}: A_x\longrightarrow K_m(A)_{ux}
+\]
+the pin at an old vertex $x$, using the ordinary fibre even for a nonfibrant $A$. For any simplicial map $p:M\to N$ put
+\[
+ B(p)=M\times_{p,N,\operatorname{ev}_0}N^{\Delta^1},
+              \qquad b(p):B(p)\xrightarrow{\operatorname{ev}_1}N .
+\]
+When $M,N$ are Kan, $b(p)$ is a Kan fibration. Indeed the endpoint map to $N\times N$ is a fibration and $M$ is fibrant. Projection $B(p)\to M$ is a trivial fibration, so $p$ is an equivalence if and only if $b(p)$ lifts against every $\delta_k$.
+
+\subsection{Requests and answers}
+A \emph{seed} is a raw input $A$ of the specified size. We issue the following requests at $A$.
+\begin{enumerate}
+\item For every witnessed $i:P_0\hookrightarrow P_1$ of $T$ and every map $P_0\to K_m(A)$, ask for a map on $P_1$ extending it.
+\item For every old vertex $x$, integer $k\geq0$ and commutative square from $\delta_k$ to $b(p_{A,x})$, ask for a diagonal filler.
+\end{enumerate}
+In both cases transport the given data by the map $A\to Q_S A$ and \eqref{eq:transport}. An \emph{answer} is a solution of the transported problem. In particular a witnessed answer has target $K_m(Q_S A)$. The square in the second request makes sense without fibrancy at $A$. Its answer is taken at a model, where both ends of the pin are Kan.
+
+For the morphism tests form a presentation $T^{\to}_u$ over $T\times\Delta^1$. Put the rules of $T$ on both ends. For each vertex $z$ let
+\[
+                  v_z:\{(z,0)\}\hookrightarrow\{z\}\times\Delta^1 .
+\]
+Add $v_{ux}$ as a determined rule for each old vertex $x$. For every $z$ and $k\ge0$, let $P\hookrightarrow R$ be $v_z\square\delta_k$. The morphism request asks for a map
+\begin{equation}\label{eq:vertical}
+                  R\longrightarrow Q_{T^{\to}_u}P
+           \qquad\text{extending }P\longrightarrow Q_{T^{\to}_u}P .
+\end{equation}
+The occurrence is indexed by $z,k$ alone.
+
+\begin{lemma}\label{lem:model}
+For every old model $X$ the two kinds of seed problem, issued and solved directly at $X$, are solvable for all data if and only if $X$ has an initial expansion with invertible pin.
+\end{lemma}
+\begin{proof}
+By the adjunction on the ambient categories, the category $(X\downarrow U)$ is the category of pinned new models under $u_!X$. By Proposition~\ref{prop:formula}, $K_m(X)$ computes their limit under the pin. The determined rules hold there because their assignment maps are limits of equivalences. The first problems therefore test exactly whether the limit is a model. By Lemma~\ref{lem:return} this is equivalent to initiality of the resulting expansion. The second problems test equivalence of its pin at every old vertex, hence invertibility of the pin. If an initial expansion with invertible pin is given, it computes the same limit and satisfies both tests.
+\end{proof}
+
+\begin{lemma}\label{lem:conservative}
+The morphism requests admit answers if and only if $U$ is conservative.
+\end{lemma}
+\begin{proof}
+Straightening over $T\times\Delta^1$ identifies right fibrations there with arrows $Z_1\to Z_0$ of presheaves on $T$. For a general simplicial base one may first take a categorical fibrant replacement, since product with the interval preserves categorical equivalences. Restriction from a vertical edge to its last vertex is a trivial fibration by the right horn $\{1\}\hookrightarrow\Delta^1$. Restriction to its first vertex thus represents the indicated component $(Z_1)_z\to(Z_0)_z$. The models of $T^{\to}_u$ represent precisely the morphisms of new models inverted by $U$.
+
+For any inclusion $P\hookrightarrow R$ in the doubled language, extendability into every doubled model is equivalent to \eqref{eq:vertical} for that inclusion. Necessity follows by using the chase as target. For sufficiency, any given $P\to Z$ extends to the chase, and composition with the answer gives an extension on $R$. All the corners at $z$ together test whether restriction along $v_z$ is a trivial fibration. Thus the morphism requests test whether every morphism inverted by $U$ is already an equivalence.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main:recognition}, first criterion]
+Use all countable seeds for $m=\infty$, and all finite seeds for the stated finite cutoff. Suppose first that the tests of Lemma~\ref{lem:model} hold at all old models. Applying them to the transported data at $Q_S A$ gives the required answers. Conversely, let a problem be given at an old model $X$. It occurs already at a seed $A\subseteq X$. Indeed $X$ is the filtered union of its finite simplicial subsets and the $\aleph_1$-filtered union of its countable ones. Lemma~\ref{lem:size} applies to the assignment and to all the simplices and equations in a lifting square, since the path construction uses only finite prisms. The answer over $Q_S A$ maps to an answer over $X$ by extending $A\to X$ to $Q_S A\to X$ and using \eqref{eq:transport}. The composite on $A$ is the original inclusion, so the resulting answer has exactly the required boundary.
+
+Initial objects in all $(X\downarrow U)$ give a left adjoint to $U$ by representability of $\Map(X,U-)$, and the pins form its unit. Invertibility of the unit is equivalent to full faithfulness of that left adjoint. Lemma~\ref{lem:conservative} and the triangle identity now prove the criterion for equivalence.
+\end{proof}
+
+By Lemma~\ref{lem:size}, tracing a request and its answer through both chases uses finite data in the bounded case and at most countable data in general. For \eqref{eq:vertical} finite data always suffice. These individual bounds give no decision procedure for failure.
+
+\begin{corollary}\label{cor:local}
+Suppose $Z_{ux}$ is $b_x$-truncated in every new model $Z$. For each witnessed $i:P_0\hookrightarrow P_1$ suppose $Z(P_0)$ is $a_i$-truncated and $Z(P_1)\to Z(P_0)$ has $c_i$-truncated fibres, with all bounds nonnegative integers. Finite seeds then suffice using $K_{b_x+1}$ at $x$ and $K_{1+\max(a_i,c_i)}$ for $i$, with unchanged morphism tests.
+\end{corollary}
+\begin{proof}
+Applying assignments from a finite $P$ to \eqref{eq:end} gives the corresponding end of the spaces $C_n(P)$. If these are $b$-truncated the comparison with the end through $b+1$ is a trivial fibration by the disk calculation in Proposition~\ref{prop:formula}. The total space $Z(P_1)$ has truncation bound $\max(a_i,c_i)$ by the fibre sequence. Thus at every old model the tests with the displayed cutoffs agree with the full tests, by invariance of equivalence and surjectivity on components. The finite-input argument applies separately to each test.
+\end{proof}
+
+\subsection{All requests on the chase of a finite input}
+There is a second way to use finite inputs. For every finite $A$ take $X=Q_S A$ and issue and solve \emph{all} the problems of Lemma~\ref{lem:model} directly at $X$. At infinite height the boundaries of these problems can involve countably many data, even though $A$ is finite.
+
+\begin{proof}[Proof of Theorem~\ref{main:recognition}, second criterion]
+Necessity follows from Lemma~\ref{lem:model}. We prove sufficiency using $K=K_\infty$. For strict diagrams indexed by ordinary filtered categories, colimits of models are computed by ordinary filtered colimits of their right fibrations. To see the homotopy assertion, a fibrant replacement by right horns commutes with filtered colimits by finiteness of the horns. Equivalences between right fibrations are detected on fibres, and filtered colimits preserve weak equivalences of simplicial sets. Hence ordinary filtered colimits preserve contravariant equivalences of diagrams objectwise. Comparing a diagram with a projectively cofibrant replacement proves the assertion about derived colimits. The model conditions persist because every attaching domain is finite. Pullback on the bases commutes with these colimits degreewise.
+
+For an old model $X$ let $A$ range over its finite simplicial subsets. By assumption $K(Q_S A)$ is an initial expansion of $Q_S A$ with invertible pin. These objects and pins form an actual diagram by \eqref{eq:transport}. Let $F$ be the colimit of the new objects. For every new model $Z$ precomposition with the pins gives
+\[
+ \Map(F,Z)\simeq\lim_A\Map(K(Q_S A),Z)
+       \simeq\lim_A\Map(Q_S A,UZ)
+       \simeq\Map(Q_S X,UZ).
+\]
+Here the limits of mapping spaces are indexed by the opposite of the poset of finite subsets, and Lemma~\ref{lem:chase} gives the last identification. The colimit pin is invertible. Therefore $K(Q_S X)$ is a model with invertible pin by Lemma~\ref{lem:model} and the limiting property.
+
+The identity of $X$ extends to $Q_S X\to X$. Consequently the pin for $X$ is a retract of that for $Q_S X$ by strict functoriality of \eqref{eq:end}. Models and equivalences are closed under retracts, so the assertion holds for $X$. The morphism tests complete the proof as before.
+\end{proof}
+
+\section{Sharpness of the bounds}\label{sec:sharp}
+
+\subsection{The degree of the resolution}
+The next bound concerns the explicit chase of Lemma~\ref{lem:chase}, with a fresh copy for each input at each round.
+
+\begin{proposition}\label{prop:sharp}
+For every $d\geq0$ there is an identity comparison of one-sort theories of $d$-types for which using $K_d$ in place of $K_{d+1}$ gives a failed recovery request on a one-point seed.
+\end{proposition}
+\begin{proof}
+Over a point impose the witnessed rule $\delta_d$ and the determined rule $\delta_{d+2}$. The second rule says that the space is $d$-truncated. Indeed restriction from $\Delta^{d+2}$ to its boundary is equivalent to the inclusion of constants into the free sphere mapping space, and the fibres of evaluation on the latter are the $(d+1)$-fold loop spaces. Take both theories identical and put $A=*$.
+
+We construct a vertex of $K_d(A)$. In each degree below $d$ use the constant simplex at the pin. At degree $d$ use the fresh $d$-simplex of $C_d(A)$ attached in the first round along the constant boundary at that pin. Its faces agree with the lower degrees, so this defines a vertex $z$ of $K_d(A)$. For $d=0$ it is the fresh point attached along the empty boundary. Write $X=Q_S A$. The transported vertex in $K_d(X)$ still uses the first-round simplex at the transported trigger.
+
+Let $E=K(\mathbb Z,d)$ be a pointed Kan model of the Eilenberg--Mac Lane space, discrete for $d=0$. It satisfies both laws. Map $C_d(X)$ to $E$ by taking the latching object $L_d(X)$ to the basepoint and sending the specified simplex to a representative of $1\in\pi_d E$ relative to its boundary. All other first-round attachments can be sent to the basepoint, and the map extends through the subsequent rounds because $E$ is a model. Evaluation in top degree followed by this map factors through
+\[
+  K_d(X)\longrightarrow
+        \fib_{*}\bigl(E^{\Delta^d}\to E^{\partial\Delta^d}\bigr).
+\]
+Indeed every face in top degree factors through the latching object. The target has components indexed by $\mathbb Z$. The entire pin from $X$ maps into component zero, while the transported vertex maps into component one. The dimension-zero lifting request for $b(p_{A,*})$ over $z$ therefore has no answer after transport.
+\end{proof}
+
+For a proposed smaller uniform cutoff $m\leq d$ use the example with $m$ in place of $d$, since $m$-types are also $d$-types. This proves sharpness for the indicated tests. The argument does not bound the complexity of other recognition procedures.
+
+The dimensions of the recovery squares play a different role. For the reduct from $d$-types to all spaces the pin is the truncation map $X\to\tau_{\leq d}X$. Its fibres are $d$-connected, so all recovery squares through dimension $d+1$ lift at old models. There are no witnessed rules and the reduct is conservative, yet $S^{d+1}$ is outside its essential image. Thus restricting the dimensions of the squares to the same cutoff would invalidate the criterion.
+
+\subsection{Where requests are issued}
+At infinite height one might try to issue requests only on finite raw inputs, while still using the full limit $K$. We show that this loses information even for a single additional witnessed law.
+
+\begin{theorem}\label{thm:countable}
+There are countable presentations on the same base with only witnessed rules, differing by one rule, for which the morphism tests and all requests issued on finite seeds succeed, but the reduct fails to be an equivalence. A single recovery request on a countable seed detects the failure.
+\end{theorem}
+\begin{proof}
+Take the nerve of the category with objects $y,a_0,a_1,\ldots$ and only the nonidentity arrows $a_i\to y$. A presheaf consists of spaces $Y,A_i$ with maps $Y\to A_i$. At $a_i$ require $\delta_k$ in witnessed mode for $0\leq k\leq i$. Thus $A_i$ is $(i-1)$-connected, with $(-1)$-connected meaning inhabited.
+
+Let $P_d$ be the disjoint union of the vertices $a_0,\ldots,a_d$ and $R_d$ the union of the corresponding edges with common last vertex $y$. For $0\leq k\leq d$ take the corner
+\[
+                    (P_d\hookrightarrow R_d)\square\delta_k
+\]
+and add a disjoint copy of the vertex $y$ to both its domain and codomain, with identity map on that copy. Impose these as witnessed rules for all $d\ge0$. This completes the old theory $S$. The additional rule of $T$ is $\varnothing\to\{y\}$.
+
+We compute the effect of the disjoint vertex. If $Y$ is empty, the guarded rules have no inputs. If $Y$ is inhabited, one can fix a point in the disjoint copy, so all the indicated corners must lift. For a right fibration $Z$, restriction $Z(R_d)\to Y$ is a trivial fibration by the last-vertex horn inclusions on the edges. Thus the fibration $Z(R_d)\to Z(P_d)$ represents $Y\to\prod_{i\leq d}A_i$. Its fibres are $(d-1)$-connected by the lifts through degree $d$. The projection from $\prod_i A_i$ onto the same finite product has $d$-connected fibres, by the connectivity of the factors with $i>d$. For any fixed $k$ choose $d>k$ and compare components and homotopy groups through degree $k$. It follows that
+\begin{equation}\label{eq:product}
+                      Y\longrightarrow\prod_{i\geq0} A_i
+                \quad\text{is an equivalence whenever }Y\ne\varnothing .
+\end{equation}
+Conversely \eqref{eq:product} implies the guarded rules in this case, by the connectivity of the tails. Here the boundary lifts through degree $d$ for a Kan fibration are equivalent to $(d-1)$-connectivity of all fibres, by the relative disk calculation of \S\ref{sec:mixed}.
+
+The new models are therefore equivalent to the families of the indicated $A_i$ alone. The extension placing their product at $y$ is right Kan extension from the discrete subcategory of the $a_i$ in the opposite category. For every old model $X$ its initial new expansion keeps all leaves $X_{a_i}$ and puts their product at $y$. Indeed mapping into a product diagram is equivalent to mapping into its family of leaves, by the right Kan extension adjunction. The pin is an equivalence at every $a_i$. The reduct is conservative, being a full inclusion, but an old model with all $A_i=*$ and $Y=\varnothing$ has no isomorphic new expansion.
+
+Consider a finite raw seed $A$. If it has a vertex at $y$, then $Q_S A$ is already a new model. All requests at $A$ are consequently answered after transport. Otherwise choose $j$ such that $A$ has no vertex at $a_j$. We claim that $K(A)_{a_j}$ is empty. Let $B=S^{j+1}$ and consider the based path fibration
+\[
+                            P_*B\longrightarrow B .
+\]
+Its fibres are $(j-1)$-connected. They give a $B$-indexed family of new models with this family at $a_j$, points at the other leaves and the product at $y$. The pin from $A$ is coherent since it involves only the singleton leaves. Any point of $K(A)_{a_j}$ would restrict along this family to a section of the path fibration, by the limiting cone. This is impossible since $P_*B$ is contractible and $B$ is not. Hence $K(A)_y$ is empty as well, by its map to the $j$th leaf.
+
+There is therefore no recovery request at $y$ on this seed, since even its base simplex would have to land in $K(A)_y$. All witnessed requests and all recovery requests at the leaves have solutions after transport to $Q_S A$ by the product calculation. This proves the assertion for finite seeds.
+
+Finally take $A$ to be the discrete union of one vertex at each $a_i$. It is itself the old right fibration with all leaves singleton and $Y$ empty. The product computation gives $K(A)_y\simeq *$. A vertex there issues a dimension-zero recovery request. The identity of $A$ extends to $Q_S A\to A$, so $(Q_S A)_y$ remains empty. The transported request cannot be answered.
+\end{proof}
+
+The proof also shows that $K$ fails to preserve the filtered union of these finite subinputs. In contrast, the tests on the entire chase of the empty input already detect this example. That chase has inhabited leaves and empty value at $y$, so the product pin fails there.
+
+\section{Families of presentations}\label{sec:families}
+
+\subsection{The category of requests}
+Fix a small ordinary category with nerve $B$ and a diagram of comparisons $u_b:S_b\to T_b$ on it. Its arrows are commuting squares of maps of presentations, respecting the named instructions. For clarity we use the first criterion of Theorem~\ref{main:recognition} with countable seeds and the full limit throughout. The same construction works for a common finite cutoff under the corresponding bound. Take a small stock of representatives of underlying seed simplicial sets, with all possible labels and all maps between them. Include the empty seed. This allows relabeling without changing the domain.
+
+At $b$ the objects of the request category are the individual occurrences of the three types of problem in \S\ref{sec:tests}. A morphism between seed requests of the same type is a map of seeds carrying the specified data to the target data, with the same rule name in the first case and the same vertex and dimension in the second. In the third case the indices $z,k$ form a discrete category. Different types have no arrows between them. A change of presentations transports occurrences by relabeling, including the rule names, and applying \eqref{eq:transport}. The map on the old chase is from the relabeled $Q_S A$ into $Q_{S'}A'$. These maps respect composition by the construction on copies. The Grothendieck construction gives a cocartesian fibration
+\[
+                            \pi:\I\longrightarrow B .
+\]
+
+Give each occurrence its actual answer space. For a witnessed request this is the fibre of restriction in $K_m(Q_S A)$ at the transported assignment. For a recovery request let $b:M'\to N'$ denote $b(p_{Q_S A,x})$. Take the fibre of
+\[
+ (M')^{\Delta^k}\longrightarrow
+ (M')^{\partial\Delta^k}\times_{(N')^{\partial\Delta^k}}(N')^{\Delta^k}
+\]
+over the transported square. For a morphism request take the fibre of restriction along $P\hookrightarrow R$ in \eqref{eq:vertical} at the given inclusion of $P$. These are strict fibres of Kan fibrations and therefore compute the required spaces with prescribed boundaries. The instructions act on every simplex of an answer by applying the same maps with the parameter simplex retained. Thus we obtain a diagram $V:\I\to\Sp$.
+
+\begin{lemma}\label{lem:contract}
+Over a recognizing comparison the answer spaces of the recovery and morphism requests are contractible.
+\end{lemma}
+\begin{proof}
+At $Q_S A$ the pin is invertible by Lemma~\ref{lem:model}, so the mapping-path fibration is trivial. The map defining the recovery answer space is therefore a trivial fibration. For the morphism requests, conservativity implies that restriction along every $v_z$ is a trivial fibration in every doubled model, including each of the chases used in \eqref{eq:vertical}. The same holds for restriction along the corners.
+\end{proof}
+
+\subsection{Existence and coherent answers}
+For a space $L$ write $\e L=\tr{L}$ for its image in a point. It can be generated from witnesses by
+\[
+                    \e L\simeq \left|[n]\longmapsto L^{n+1}\right|.
+\]
+Faces delete entries and degeneracies repeat them. For inhabited $L$, insertion of one vertex contracts the augmented diagram. For empty $L$ the realization is empty. The augmentation is natural independently of the vertex used in the proof. Thus this construction compares any two answers to the same request and supplies all the higher tuple comparisons. It records existence and does not provide an operation extracting a witness.
+
+For a diagram $D:\I\to\Sp$ put $\Hh(D)=\Pi_\pi E_D$. The functor $\Pi_\pi$ exists since cocartesian fibrations are exponentiable \cite[Lemma~3.2.1]{AF}. The result is a category over $B$. For any $q:J\to B$ write $\I_J=J\times_B\I$ and suppress the restriction in the notation for $D$. The adjunction and the description of limits by sections give
+\begin{equation}\label{eq:sections}
+  \Map_{/B}(J,\Hh(D))
+     \simeq\Map_{/\I}(\I_J,E_D)
+     \simeq\lim_{\I_J} D.
+\end{equation}
+In the last equivalence every edge of a left fibration is cocartesian. The formula is natural in $J$ and shows that $\Hh$ commutes with change of base by testing against all further parameters.
+
+\begin{proof}[Proof of Theorem~\ref{main:families}, first assertion]
+For $D=\e V$ the last space of \eqref{eq:sections} is contractible exactly when every occurrence over each vertex of $J$ admits an answer. Otherwise it is empty. By Theorem~\ref{main:recognition} this is the condition that $q$ take all its vertices to $B[U]$. Isomorphisms of named comparisons preserve recognition, so $B[U]$ is replete. By fullness the same test describes $\Map_{/B}(J,B[U])$. The naturality of the augmentations to a point and Yoneda in $(\Cat)_{/B}$ give \eqref{eq:main}.
+\end{proof}
+
+For $J_0\to J$ over $B$, the space of extensions of a specified answer section $\sigma_0$ with a specified homotopy on restriction is
+\[
+              \fib_{\sigma_0}\left(\lim_{\I_J}V
+                        \longrightarrow\lim_{\I_{J_0}}V\right).
+\]
+Replacing $V$ by $\e V$ makes these fibres contractible whenever $J$ lies over $B[U]$. More generally a natural factorization $V\to D\to\e V$ describes a choice of which comparisons to retain. Formula \eqref{eq:sections} applies to that choice with the same boundary convention.
+
+\section{Realizing arbitrary diagrams of answers}\label{sec:realization}
+
+We prove the second assertion of Theorem~\ref{main:families}. The construction first presents a space as the value at one sort of the initial model of a determined theory. A new sort then makes that value the space of answers to a single witnessed law.
+
+\subsection{The old theory}
+Let $D$ be a small ordinary category. Adjoin a new initial object $x$ to form $D^{\triangleleft}$, and take as base $S=\N(D^{\triangleleft})$. At every object $a$ of $D$ impose the determined rule $\varnothing\to\{a\}$. There is no rule at $x$. Write $X$ for the value at $x$. We also allow the variant with the determined rule $\delta_{d+2}$ over $x$ imposing $d$-truncation. In this section $\tau$ means either the identity or $\tau_{\leq d}$, with the same convention throughout a family.
+
+\begin{lemma}\label{lem:realize}
+The value at $x$ of the initial model $Q_S\varnothing$ is naturally equivalent to $\tau|\N D|$ for functors of the categories $D$.
+\end{lemma}
+\begin{proof}
+Every old rule is determined. Lemma~\ref{lem:chase} consequently gives initiality. A presheaf on $S$ is a cocone on a diagram on $D^\op$ with vertex $X$. Since the diagram on $D^\op$ has contractible values, its augmentation to the constant point is an equivalence. The full category of such diagrams is itself contractible. The category of models is therefore equivalent to the category of arrows
+\[
+                      |\N D^\op|\longrightarrow X,\qquad X\simeq\tau X .
+\]
+Indeed $\colim_{D^\op} *\simeq|\N D^\op|$. The initial arrow is the truncation map, using the identity map in the unrestricted case. Opposite categories have naturally homeomorphic classifying spaces.
+
+We record the naturality for noninvertible changes of $D$. Write $Q=Q_S\varnothing$ and let $R$ be its restriction to $\N D$. There is a zigzag of maps of simplicial sets
+\begin{equation}\label{eq:zigzag}
+                    \N D\ \longleftarrow R\longrightarrow Q
+                                     \longleftarrow Q_x
+\end{equation}
+natural on the named chases. The space underlying the total simplicial set of a right fibration computes the colimit of the presheaf it presents. Indeed maps from that total space to a Kan space $L$ are maps over the base to the product with $L$, hence transformations to the constant presheaf with value $L$. This identification takes a restriction inclusion to the induced comparison of colimits. Thus after realization the first arrow of \eqref{eq:zigzag} is an equivalence by the contractible values on $D$. The last is an equivalence because $x$ is terminal in $(D^{\triangleleft})^\op$. The middle arrow is the colimit map supplied by the initial cocone, hence becomes an equivalence after $\tau$. Applying $\tau$ to the whole zigzag proves naturality.
+\end{proof}
+
+\subsection{A single witnessed rule}
+Enlarge the base by one edge $x\to y$ with new endpoint $y$. For a presheaf the added datum is a map $p:Y\to X$. Impose the witnessed rule $\varnothing\to\{y\}$ and the determined inclusion
+\begin{equation}\label{eq:guard}
+            \{y\}\amalg\{x\}
+                    \ \hookrightarrow\ \{y\}\amalg\Delta^1_{x\to y} .
+\end{equation}
+The isolated copy of $y$ on the right is distinct from the last vertex of the edge. Restriction in \eqref{eq:guard} represents
+\[
+                         \id_Y\times p:Y\times Y\longrightarrow Y\times X
+\]
+by the last-vertex equivalence. For inhabited $Y$ this is an equivalence precisely when $p$ is an equivalence, by taking a fibre over a point of the first factor. Hence forgetting $Y$ gives an equivalence onto the full subcategory of old models with inhabited $X$. The inverse puts $Y=X$ and $p=\id_X$, and $p$ itself gives the natural comparison with this inverse. Both new laws are essential whenever $D$ is nonempty. If the witnessed law is removed, $Y=\varnothing$ is allowed. If \eqref{eq:guard} is removed, a two-point $Y$ over $X=*$ is allowed.
+
+When $D\ne\varnothing$ all old models have inhabited $X$ by the cocone maps. When $D=\varnothing$ the old model $X=\varnothing$ has no expansion. Thus recognition is exactly nonemptiness of $D$.
+
+\begin{proof}[Proof of Theorem~\ref{main:families}, second assertion]
+First take a strict diagram $b\mapsto D_b$ of ordinary categories and use the presentations just constructed. Let $B_+$ be the full subcategory where $D_b$ is nonempty. On $B_+$ all recovery and morphism answers are contractible by Lemma~\ref{lem:contract}. These types form components disjoint from the witnessed occurrences, so they contribute terminal factors to the limit in \eqref{eq:sections}.
+
+There is exactly one witnessed occurrence per seed, since its premise is empty. Its component of the request category is the Grothendieck construction of the categories of seeds and all their substitutions. The empty seeds give a section of this projection which is left adjoint to it. Indeed for any arrow of parameters there is a unique map from the transported empty seed to each target seed. The unit is the identity and each component of the counit is the unique map from the empty seed. They lie over identities, so the adjunction persists after any base change $J\to B_+$. The section is coinitial. Thus the limit of all actual answers over $\I_J$ is the limit over $J$ of the answers at the empty seeds.
+
+At such a seed the answer is $K(Q_S\varnothing)_y$, where the subscript $y$ denotes the new sort. Over $B_+$ it fits in a natural zigzag of equivalences
+\begin{equation}\label{eq:witnessanswer}
+ K(Q_S\varnothing)_y\ \simeq\ K(Q_S\varnothing)_x
+     \ \longleftarrow\ (Q_S\varnothing)_x
+     \ \simeq\ \tau|\N D_b|.
+\end{equation}
+The first comparison is represented by restriction from the assignment space of the new edge to its two vertices. Both restrictions are equivalences by the new laws and right fibrancy. The second arrow is the old pin, invertible by recognition, and the last comparison is Lemma~\ref{lem:realize}. These are comparisons of diagrams, since \eqref{eq:transport} preserves the edge and the pin.
+
+It follows from \eqref{eq:sections} that $\Hh(V)$ over $B_+$ is the left fibration for $b\mapsto\tau|\N D_b|$. Both categories over $B$ factor through $B_+$. For $\Hh(V)$ use its map to $\Hh(\e V)\simeq B_+$, and for the left fibration use the empty fibres off $B_+$. Fullness now gives the equivalence over $B$.
+
+Finally represent $W$ by a strict diagram of simplicial sets $W_b$ on the given ordinary category, using rectification of diagrams of spaces \cite[Proposition~4.2.4.4]{HTT}. Let $D_b$ be the category of simplices of $W_b$, with all ordinal maps. The natural last-vertex map $\N D_b\to W_b$ is a weak homotopy equivalence \cite[Corollary~11.9.11.5]{Ker}. Taking $\tau=\id$ proves the assertion. With truncation the same construction realizes $\tau_{\leq d}W$.
+\end{proof}
+
+\subsection{Uniqueness of the existential operation}
+The realization theorem also tests which pointwise operations on answers can record recognition alone. The following criterion uses only the generated requests of individual comparisons.
+
+\begin{corollary}\label{cor:unique}
+Let $F:\Sp\to\Sp$ be a functor. The following are equivalent.
+\begin{enumerate}
+\item For every single comparison, with all seed substitutions, $\lim_{\I}F(V)$ is contractible if the comparison is recognizing and empty otherwise.
+\item $F$ is naturally equivalent to $L\mapsto\tr{L}$.
+\end{enumerate}
+It suffices in the first condition to test the comparisons of this section over a point.
+\end{corollary}
+\begin{proof}
+Suppose the first condition holds on this class. If $F(\varnothing)$ had a point, the unique arrows from $\varnothing$ would yield a natural point of $F$, and hence a section even in the nonrecognizing example $D=\varnothing$. Thus $F(\varnothing)$ is empty.
+
+Given an inhabited space $L$, take the comparison realizing $L$ over a point. The witnessed requests form a summand of $\I$ with initial object the empty seed. Its contribution to the limit of $F(V)$ is therefore $F(L)$ by \eqref{eq:witnessanswer}. The total limit is a product of this factor and the limit over the other requests. Since the product is contractible, it has a point, and $F(L)$ is a retract of a contractible space. The projections
+\[
+             F(L)\longleftarrow F(L)\times\tr{L}\longrightarrow\tr{L}
+\]
+now give natural equivalences on all spaces, including the empty one. The converse follows from \eqref{eq:main}.
+\end{proof}
+
+\subsection{Symmetry and relative extension}
+The comparison
+\begin{equation}\label{eq:choice}
+              \tr{\lim_{\I_J}V}\longrightarrow
+                          \lim_{\I_J}\tr{V}
+\end{equation}
+can have empty source and contractible target. Take $D$ discrete on two objects exchanged by the cyclic group $C_2$, with $0$-truncation as in the introduction. A section over $BC_2$ would give a fixed point of the interchange.
+
+\begin{corollary}\label{cor:sphere}
+For every $d\geq0$ there is a $C_2$-action on a recognizing comparison of finite presentations with vertexwise $d$-truncated models whose coherent answers admit a section over $\mathbb{RP}^{d}$ but none over $\mathbb{RP}^{d+1}$, with the usual maps to $BC_2$.
+\end{corollary}
+\begin{proof}
+Take $D$ to be the nonempty face poset of the boundary of the $(d+1)$-dimensional cross-polytope. Its nerve realizes the barycentric subdivision of $S^d$ with the antipodal action. The cone and added arrow have finitely many nondegenerate simplices, and the two lists of laws are finite. Impose $d$-truncation at $x$. By \eqref{eq:witnessanswer} the answer family is the local system with fibre $\tau_{\leq d}S^d$ and the induced action. Over $\mathbb{RP}^{d}$ the equivariant truncation map on its double cover gives a section.
+
+The map $S^d\to\tau_{\leq d}S^d$ has $d$-connected homotopy fibres. A section of the truncated family over $\mathbb{RP}^{d+1}$ would therefore lift to the sphere family. Indeed in a fibration replacement the lifting problem over each cell of dimension at most $d+1$ has a boundary sphere of dimension at most $d$ in such a fibre. A section of the sphere family gives an antipodal map $S^{d+1}\to S^d$, contrary to the Borsuk--Ulam theorem \cite[Corollary~2B.7]{Hatcher}.
+\end{proof}
+
+Without truncation, take the disjoint union of the face posets over all $d$. The fibre is $\coprod_{d\geq0}S^d$ with the antipodal actions. Each finite skeleton of $\mathbb{RP}^{\infty}$ admits a section using the summand of that dimension. A global section would choose one summand since the base is connected and the index invariant. Restriction to the next skeleton gives the same contradiction.
+
+\begin{thebibliography}{99}
+
+\bibitem{AHS}
+J. Ad\'amek, M. H\'ebert and L. Sousa,
+\emph{A logic of injectivity},
+J. Homotopy Relat. Struct. \textbf{2} (2007), no.~2, 13--47.
+\arxiv{0709.2461}.
+
+\bibitem{AK}
+V. Aravantinos-Sotiropoulos and P. Karazeris,
+\emph{A property of effectivization and its uses in categorical logic},
+Theory Appl. Categ. \textbf{32} (2017), no.~22, 769--779.
+
+\bibitem{AF}
+D. Ayala and J. Francis,
+\emph{Fibrations of $\infty$-categories},
+Higher Structures \textbf{4} (2020), no.~1, 168--265.
+\doi{10.21136/HS.2020.05}.
+
+\bibitem{Bourke}
+J. Bourke, \emph{Iterated algebraic injectivity and the faithfulness conjecture},
+Higher Structures \textbf{4} (2020), no.~2, 183--210.
+\doi{10.21136/HS.2020.13}.
+
+\bibitem{Campercholi}
+M. Campercholi, \emph{Dominions and primitive positive functions},
+J. Symbolic Logic \textbf{83} (2018), no.~1, 40--54.
+\doi{10.1017/jsl.2017.18}.
+
+\bibitem{FI}
+E. Dror Farjoun and S. O. Ivanov,
+\emph{Bousfield--Kan completion as a codensity $\infty$-monad},
+preprint (2025), \arxiv{2507.08414}.
+
+\bibitem{FL}
+H. Forssell and P. LeFanu Lumsdaine,
+\emph{Constructive reflectivity principles for regular theories},
+J. Symbolic Logic \textbf{84} (2019), no.~4, 1348--1367.
+\doi{10.1017/jsl.2019.70}.
+
+\bibitem{Hatcher}
+A. Hatcher, \emph{Algebraic Topology}, Cambridge University Press, Cambridge, 2002.
+
+\bibitem{KR}
+A. Kuber and J. Rosick\'y,
+\emph{Definable categories},
+J. Pure Appl. Algebra \textbf{222} (2018), no.~5, 1006--1025.
+\doi{10.1016/j.jpaa.2017.06.004}.
+
+\bibitem{LR}
+S. Lack and J. Rosick\'y, \emph{Enriched weakness},
+J. Pure Appl. Algebra \textbf{216} (2012), nos.~8--9, 1807--1822.
+\doi{10.1016/j.jpaa.2012.02.019}.
+
+\bibitem{LT}
+S. Lack and G. Tendas, \emph{Enriched regular theories},
+J. Pure Appl. Algebra \textbf{224} (2020), no.~6, article 106268.
+\doi{10.1016/j.jpaa.2019.106268}.
+
+\bibitem{HTT}
+J. Lurie, \emph{Higher Topos Theory}, Annals of Mathematics Studies, vol.~170,
+Princeton University Press, Princeton, NJ, 2009.
+\href{https://people.math.harvard.edu/~lurie/papers/HTT.pdf}{Electronic edition}.
+
+\bibitem{DAG}
+J. Lurie, \emph{Derived Algebraic Geometry VII: Spectral Schemes},
+5 November 2011.
+\href{https://people.math.harvard.edu/~lurie/papers/DAG-VII.pdf}{Preprint}.
+
+\bibitem{Ker}
+J. Lurie, \emph{Kerodon}, \href{https://kerodon.net/tag/01N8}{\S11.9.11, The category of simplices}, Corollary~11.9.11.5.
+
+\bibitem{NRS}
+H. K. Nguyen, G. Raptis and C. Schrade,
+\emph{Adjoint functor theorems for $\infty$-categories},
+J. Lond. Math. Soc. (2) \textbf{101} (2020), no.~2, 659--681.
+\doi{10.1112/jlms.12282}.
+
+\end{thebibliography}
+\end{document}

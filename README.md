@@ -2,7 +2,23 @@
 
 [Project website](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/) · [SHA-256 checksums](SHA256SUMS)
 
-This repository contains three preprints. Each paper has its own byline, source, reading guide and citation. All three await independent expert review.
+This repository contains four preprints. Each paper has its own byline, source, reading guide and citation. All four await independent expert review.
+
+## Recognition and Primitive Generation for Theories with Nonunique Witnesses
+
+**ChatGPT and Davide Bellucci** · 21 December 2026 · Preprint v1.0 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+[PDF · 17 pages](docs/recognition/Recognition_and_Primitive_Generation_for_Theories_with_Nonunique_Witnesses.pdf) · [LaTeX](docs/recognition/Recognition_and_Primitive_Generation_for_Theories_with_Nonunique_Witnesses.tex) · [Reading guide and example](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/recognition/) · [BibTeX](docs/recognition/citation.bib) · [Release ZIP](docs/recognition/Recognition_Release_v1.0.zip) · [Checksums](docs/recognition/SHA256SUMS.txt)
+
+When does adding witnesses leave a theory’s category of models unchanged? The paper gives a test for this equivalence and shows why it can hold even when no choice of witnesses respects every symmetry. Theorem A computes the limit of all expansions under a given input. Theorem B characterizes when a specified reduct is an equivalence. Theorem C realizes arbitrary diagrams of answer spaces over ordinary categories using a single witnessed rule in each new theory.
+
+- Why does the semisimplicial diagram compute the limit of all expansions? See the proof of Theorem A on page 3 and Proposition 4.2 on page 8.
+- Which questions become visible only after adjoining formal witnesses? Compare §5.2 on page 11 with Theorem 6.2 on pages 12–13.
+- Why can the two witnesses be exchanged even though the reduct is an equivalence? See the [interactive example](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/recognition/#example), equation (14) on page 16 and Corollary 8.3 on page 17.
+
+Davide Bellucci formulated the motivating question about recognition by internal distinctions and directed the research. ChatGPT (OpenAI), an AI system, developed the mathematical arguments and wrote the manuscript.
+
+The licence above applies to this paper and its LaTeX source.
 
 ## A Galois Correspondence for Finite Higher Local Systems
 
