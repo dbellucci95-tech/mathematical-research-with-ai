@@ -1,5 +1,5 @@
 Compression and two-sided homological finiteness of one-relator monoids
-Editorial version 1.1 — 26 December 2026
+Editorial version 1.2 — 26 December 2026
 No additional reuse licence is asserted by this editorial revision. The original paper remains available at the historical snapshot; public access alone does not grant a general reuse licence.
 No separate software licence is asserted for any accompanying code or data.
 Original release: https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/cb7cf58461d2dae83e4469ea73dc89f86e450fa5/docs/monoids
