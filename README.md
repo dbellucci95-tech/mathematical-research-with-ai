@@ -2,7 +2,23 @@
 
 [Project website](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/) · [SHA-256 checksums](SHA256SUMS)
 
-This repository contains five preprints. Each paper has its own byline, source, reading guide and citation. All five await independent expert review.
+This repository contains six preprints. Each paper has its own byline, source, reading guide and citation. All six await independent expert review.
+
+## Exact microscopic observability by local clock control in reversible Ising rings
+
+**Davide Bellucci** · 26 December 2026 · Preprint v1.0 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+[PDF · 16 pages](docs/ising/Clock_Control_Reversible_Ising_v1.0.pdf) · [LaTeX](docs/ising/Clock_Control_Reversible_Ising_v1.0.tex) · [Reading guide](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/ising/) · [BibTeX](docs/ising/citation.bib) · [Release ZIP](docs/ising/Clock_Control_Reversible_Ising_v1.0_Release.zip) · [Checksums](docs/ising/SHA256SUMS.txt)
+
+A local clock changes the rate of spin flips, preserving the Gibbs measure and the magnetization sensor. For finite interacting reversible Ising rings (at least six sites), Theorem 1 proves that the single-clock observation algebra is precisely the commutant of the marked-site reflection. One additional calibrated clock pulse at a non-reflection-fixed site enables complete microscopic ensemble tomography.
+
+- **Theorem 1 (p. 3):** universal exact observability for the stated positive, homogeneous, neighbor-exchange-symmetric reversible rate laws.
+- **Proposition 4 (p. 9):** certified six-spin endpoint ranks 40 and 64 at two specified parameter choices.
+- **Sections 5–6 (pp. 8–14):** simulated reconstructions, a prospective experimental protocol, calibration limitations and research provenance.
+
+Davide Bellucci contributed the research direction, motivation, programme context and decision to pursue this result. ChatGPT (OpenAI) provided substantial assistance in proof search and derivation, literature comparison, experimental design, implementation, simulation and data analysis, computational verification, and manuscript drafting and revision. Bellucci approved the human byline and disclosure and accepts scholarly accountability.
+
+This preprint reports mathematical proofs and computational checks, not laboratory confirmation, independent peer review or definitive priority certification. The [CC BY 4.0 licence](https://creativecommons.org/licenses/by/4.0/) applies to the manuscript and LaTeX source; see the [licence note](docs/ising/LICENSE-NOTE.txt) for scope. The release archive is unchanged from the frozen version.
 
 ## Finite Models for Categories of Relative Realizations
 

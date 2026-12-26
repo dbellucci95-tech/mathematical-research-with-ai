@@ -1,0 +1,485 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,graphicx,enumitem,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black,pdftitle={Exact microscopic observability by local clock control in reversible Ising rings},pdfauthor={Davide Bellucci}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Alg}{Alg}
+\DeclareMathOperator{\TV}{TV}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\setlength{\emergencystretch}{2em}
+\title{Exact microscopic observability by local clock control in reversible Ising rings}
+\author{Davide Bellucci\thanks{Research initiated and directed by Davide Bellucci, with substantial AI-assisted mathematical derivation, implementation and writing. See the disclosure at the end.}}
+\date{26 December 2026 (version 1.0)}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove an exact observability theorem for a finite interacting Ising ring with arbitrary strictly positive homogeneous, neighbor-exchange-symmetric nearest-neighbor single-spin flip rates satisfying detailed balance. Only total magnetization is sampled, and the initial control menu switches a common local rate multiplier at one site. For every ring of size at least six, nonzero finite dimensionless coupling, finite field, nontrivial positive clock multiplier and positive sampling interval, the generated real operator algebra is the full commutant of the reflection through the marked site. Thus observation histories identify precisely the initial reflection-orbit masses. One use per run of any calibrated transition which fails to descend to the reflection quotient removes the remaining ambiguity. A clock change at any non-reflection-fixed site is such a transition. Every clock setting preserves the same Gibbs measure; a general inserted kernel need not do so.
+
+The proof covers heat-bath, Metropolis, exponential Arrhenius and arbitrary neighbor-dependent positive kinetic prefactors, including degeneracies of individual rates. Its critical ingredients are weighted adjoints, finite interpolation of local rate signatures, and a separate escape-rate argument for constant forward--backward rate product. We give an exact rank certificate for a six-spin endpoint experiment, then analyze and optimize full-history protocols using Fisher information and independently generated simulated trajectories. An experimental plan separates calibration, symmetry tests and blind ensemble reconstruction. No laboratory realization is claimed.
+\end{abstract}
+\noindent\textbf{Keywords.} Kinetic Ising model; observability; stochastic control; detailed balance; microscopic tomography; reflection symmetry.
+\section{Introduction}
+
+A Gibbs distribution does not determine the kinetics of a reversible Markov system. Multiplying the rate of a transition and that of its reverse by the same positive factor preserves detailed balance, even though the path laws change. The time-symmetric kinetic component of stochastic dynamics is a familiar theme of nonequilibrium statistical mechanics \cite{maes}. We ask a different question: can a change in kinetics alter the information about an unknown microscopic ensemble that can be extracted from an otherwise unchanged macroscopic sensor?
+
+We consider a spatially homogeneous interacting ring of binary spins with reversible single-spin dynamics. The only output is total magnetization, and the experimenter can switch one local transition frequency. The reflection fixing that site immediately yields non-identifiability of reflected preparations. Our result proves that no other ambiguity survives, even if the dynamics are sampled only on a fixed time lattice. A single additional, suitably placed clock pulse removes precisely the reflection ambiguity. The algebra identity behind these claims holds for \emph{all} strictly positive rates in the specified detailed-balance class, including the usual heat-bath and Metropolis models and constant-product exponential rates. Under these clock controls the Hamiltonian, invariant probability law and measurement alphabet do not change.
+
+The general framework of observability by output laws is established \cite{vh}, including dual formulations of stochastic observability \cite{kimmehta}, as is computation of observable spans by finite linear algebra \cite{kiefer}. Graph-automorphism lumping gives exact quotients for stochastic network models \cite{buchholz,ward}. Such symmetry reduction gives the obstruction, but does not show that the linear span of accessible history likelihoods exhausts all functions on the quotient. In particular, closure of a space of functions under multiplication is a stronger assumption than closure under the operators used by a statistical observation experiment.
+
+Closely related problems in quantum control ask which spin states or coupling parameters can be identified through total magnetization and external control \cite{dalessandro,albertini}, or through limited local access \cite{burgarth}. Local quantum controllability can propagate through coupled spin networks \cite{localquantum}, and symmetry-based commutant methods characterize obstructions in quantum systems \cite{zeier}. Exact commutant computations also occur in the study of quantum Ising models \cite{bkp}. These analogies are instructive, but Hamiltonian control Lie algebras and quantum output laws differ from the associative algebra of reversible Markov kernels and diagonal observation projections considered here. Here the generator is a classical reversible Markov generator, the known control acts only on kinetic rates, and the unknown object is an arbitrary initial probability law. Learning the structure and parameters of Ising models from observed configuration changes is another adjacent problem \cite{gaitonde}; our observations need not resolve which spin changes. Inference with hidden spin sites likewise typically uses observed microscopic components \cite{dunn}, rather than only the aggregate magnetization. Our candidate contribution is the exact all-parameter commutant identity below, not the general principle of observability, symmetry lumping or rate rescaling. A targeted literature comparison has not located an equivalent result; priority claims remain subject to specialist review.
+
+\section{Model and result}
+
+Write $X=\{-1,1\}^N$, $N\geq6$, with sites indexed modulo $N$. Put $M(s)=\sum_i s_i$ and
+\[
+ H(s)=-J\sum_i s_i s_{i+1}-hM(s),\qquad
+ \kappa=\beta J,\quad b=\beta h.
+\]
+Assume $\kappa\ne0$ and $\kappa,b$ finite. The flip at $i$ is $s^i$ and $F_i f(s)=f(s^i)$. A local rate is specified by six positive numbers $c^\sigma(t)$, $\sigma\in\{-1,1\}$, $t\in\{-2,0,2\}$, satisfying
+\begin{equation}\label{eq:db}
+ \frac{c^+(t)}{c^-(t)}=e^{-2(b+\kappa t)}.
+\end{equation}
+Equivalently, $c^\sigma(t)=a(t)e^{-\sigma(b+\kappa t)}$ with arbitrary $a(t)>0$. For a positive frequency profile $w=(w_i)$ the backward Markov generator is
+\[
+ Q_w=\sum_i w_i c_i(F_i-I),\qquad
+ c_i=c^{s_i}(s_{i-1}+s_{i+1}).
+\]
+A function in an operator expression denotes its diagonal multiplication operator. The generators are reversible for the same strictly positive Gibbs measure $\pi\propto e^{-\beta H}$. Every prescribed switch of frequencies preserves $\pi$, even though a composite of reversible kernels need not itself be reversible.
+
+The baseline is $Q=Q_{\boldsymbol 1}$ and the switchable generator is $Q'=Q_{\boldsymbol 1+\epsilon e_0}$, $\epsilon>-1$, $\epsilon\ne0$. At each time step of length $\tau>0$ the experimenter chooses one of these two settings independently of the unobserved state, and records the magnetization before, between and after steps. Repeated runs use the same initial law. Denote reflection through $0$ by $R$, acting on $V=\R^X$ by pullback. Let $V_\pm=\ker(R\mp I)$, $P=(I+R)/2$. An inserted stochastic kernel $K$ descends to reflection orbits exactly when $KV_+\subseteq V_+$.
+
+\begin{theorem}[Kinetic universality of single-clock observability]\label{thm:main}
+For every rate law satisfying \eqref{eq:db} and every permitted $\epsilon,\tau$,
+\[
+ \boxed{\Alg_{\R}(M,e^{\tau Q},e^{\tau Q'})
+        =\End_{\langle R\rangle}(V)
+        =\End(V_+)\oplus\End(V_-).}
+\]
+The linear span of all joint magnetization-history likelihoods equals $V_+$. Consequently the initial probability law is determined exactly up to its reflection-orbit masses, of which there are
+\[
+ d_+=\frac{2^N+2^{\lfloor N/2\rfloor+1}}{2}.
+\]
+If one additional calibrated stochastic kernel $K$ may be inserted at a chosen position, at most once in each run, the enlarged likelihood span is
+\[
+ \begin{cases}
+ V_+, & (I-P)KP=0,\\
+ V, & (I-P)KP\ne0.
+ \end{cases}
+\]
+In particular a single interval with any positive nontrivial clock modulation at a second site $k\ne -k$ suffices for complete microscopic ensemble tomography. A modulation at a reflection-fixed site does not remove the ambiguity.
+\end{theorem}
+The conclusion is uniform in the \emph{validity} of exact identifiability, not in observation horizon, sampling complexity or conditioning. It is an ensemble result with known controls, not inference from a single trajectory or simultaneous identification of unknown kinetic parameters.
+
+\section{Proof of the theorem}
+
+\subsection{Common reductions}
+Every generator is self-adjoint in $L^2(\pi)$ and real diagonalizable. On a finite real spectrum the exponential $x\mapsto e^{\tau x}$ is injective for any $\tau>0$. Polynomial interpolation therefore identifies the asserted algebra with
+\[
+ \mathcal A=\Alg_{\R}(M,Q,D_0),\qquad D_0=(Q'-Q)/\epsilon=c_0(F_0-I).
+\]
+In particular $\mathcal A$ is closed under the $L^2(\pi)$ adjoint, denoted $*$. Spectral projections of $M$ are polynomials in $M$. A product of such projections and sampled transitions applied to $1$ is a history probability, allowing unobserved samples to be summed out. Conversely each history likelihood has that form. Their span is $\mathcal A1$. All generators commute with $R$.
+
+For operators write $[A,B]=AB-BA$. For diagonal $f$, the commutator with $gF_i$ multiplies the coefficient by $f(s)-f(s^i)$. Thus $[M,[M,D_0]]/4=c_0F_0$. Subtraction recovers $c_0$ and finite interpolation recovers $c_0^{-1}$ by positivity. Hence $F_0$ and $s_0=(M-F_0MF_0)/2$ belong to $\mathcal A$.
+
+Put $m=\lfloor(N-1)/2\rfloor$, $L_0=\{0\}$, $L_j=\{j,-j\}$ for $1\leq j\leq m$. For even $N$ there is an extra singleton $L_{m+1}=\{N/2\}$. Define
+\[
+ S_j=\sum_{i\in L_j}s_i,\quad G_j=\prod_{i\in L_j}F_i,\quad
+ T_i^\sigma=\mathbf1_{s_i=\sigma}F_i,\quad U_j^\sigma=\sum_{i\in L_j}T_i^\sigma.
+\]
+Set $l=m$ for even $N$ and $l=m-1$ for odd $N$. Layers $1,\ldots,l$ consist of nonadjacent pairs. For $i\in L_j$ let $u(i),v(i)$ be its inward and outward neighbors, respectively. In the last even pair the two outward neighbors coincide. We first recover layer sums, directed flip sums and the nearest-arm correlations
+\[
+ E_j=\sum_{i\in L_j}s_i s_{v(i)}.
+\]
+There are two exhaustive cases, distinguished by whether $p(t)=c^+(t)c^-(t)$ is constant on the three local fields.
+
+\subsection{Nonconstant rate product}
+Assume the earlier layers have been recovered, beginning with $G_0=F_0$, $S_0=s_0$. The off-diagonal part of $Q-G_{j-1}QG_{j-1}$, extracted by the double commutator with $M$ divided by $4$, is supported on layers up to $j$. Subtract the earlier-layer contributions by double commutation with their $S_k$, divided by $4$. Splitting the remainder into the two eigenvalues $2\sigma$ of $[M,\cdot]$ gives
+\[
+ D^\sigma=\sum_{i\in L_j}d_i^\sigma T_i^\sigma,\qquad
+ d_i^\sigma=c^\sigma(t_i)-c^\sigma(t_i'),\quad
+ t_i=s_{u(i)}+s_{v(i)},\quad t_i'=-s_{u(i)}+s_{v(i)}.
+\]
+The coefficients depend only on neighbors. They commute with the flips in this layer; distinct sites in this layer do not interact directly. Although one of $d_i^+,d_i^-$ may vanish, both cannot vanish at the same local neighbor pair, by \eqref{eq:db} and $\kappa\ne0$.
+
+Write $H_i=b+\kappa t_i$. By detailed balance the adjoints of the directed terms are $(T_i^+)^*=e^{2H_i}T_i^-$ and $(T_i^-)^*=e^{-2H_i}T_i^+$. In particular
+\[
+ B=[D^+,(D^+)^*]+[(D^-)^*,D^-]
+ =\sum_{i\in L_j}s_i z_i,\qquad
+ z_i=e^{2H_i}(d_i^+)^2+e^{-2H_i}(d_i^-)^2>0.
+\]
+On a positive directed flip in this layer, $[B,\cdot]/2$ multiplies the coefficient by $z_i$. Choose a polynomial $f$ agreeing with $x^{-1}$ on the finite set of possible $z_i$. Then
+\[
+ [f(\operatorname{ad}_B/2)D^+,(D^+)^*]
+ +[f(\operatorname{ad}_B/2)(D^-)^*,D^-]=S_j.
+\]
+This step is the reason no strict monotonicity of the individual rates is required.
+
+Double commutation of $Q$ with $S_j$ and splitting by sign yields
+\[
+ A^\sigma=\sum_i c^\sigma(t_i)T_i^\sigma,\qquad
+ A'^\sigma=A^\sigma-D^\sigma=\sum_i c^\sigma(t_i')T_i^\sigma,
+\]
+where sums in this subsection are over $L_j$. Commuting the two positive directed sums separately with the two negative directed sums gives four diagonal operators, each of the form $\sum_i s_i q_i$. Their four coefficients are
+\[
+ p(t_i),\quad c^+(t_i')c^-(t_i),\quad
+ c^+(t_i)c^-(t_i'),\quad p(t_i').
+\]
+Call this ordered tuple the local rate signature. The quotient of the second and third entries is $e^{4\kappa s_{u(i)}}$, determining the inward spin. For either fixed inward spin there are two possible outward spins. If the signatures for these two possibilities coincide, their first and fourth entries force
+$p(-2)=p(0)=p(2)$. This contradicts the present case. Hence the four coefficients distinguish the four neighbor configurations.
+
+The four corresponding half-commutators act on a positive flip as multiplication by the signature and on a negative flip by its negative. They commute because their defining operators are diagonal. Multivariate polynomial interpolation on the finite distinct signatures can divide the coefficient of either $A^\sigma$ by the strictly positive $c^\sigma(t_i)$. Thus $U_j^\sigma\in\mathcal A$. Similarly, interpolation acting on $A^+$ can replace its coefficient by $s_{v(i)}$. Commuting the latter with $U_j^-$ gives $E_j$. Finally,
+\[
+ G_j=\tfrac12\big((U_j^++U_j^-)^2-2I\big).
+\]
+This completes the induction. In the even case the residual singleton sum, and in the odd case the last adjacent-pair sum, is obtained by subtracting known sums from $M$. No independence assumption on flips of adjacent sites was used.
+
+\subsection{Constant rate product}
+
+Now suppose $p(t)=a^2$ for all three fields, $a>0$. In this case \eqref{eq:db} gives precisely $c^\sigma(t)=a e^{-\sigma(b+\kappa t)}$. The preceding signature separation fails, so a separate argument is needed.
+
+Conjugate the entire algebra by $W=\operatorname{diag}(\sqrt\pi)$. Write $\widetilde{\mathcal A}=W\mathcal A W^{-1}$. This preserves diagonal multiplication and the target commutant (since $W$ commutes with $R$). In this representation
+\[
+ WQW^{-1}=a\sum_i F_i-D,\qquad
+ D=a\sum_i e^{-s_i(b+\kappa(s_{i-1}+s_{i+1}))}.
+\]
+Double commutation with $M$ recovers $\sum_iF_i$ and $D$. Likewise the tagged generator recovers $F_0$ and $c_0$. The diagonal $S_1$ is obtained from
+\[
+ \log(c_0/a)=-s_0(b+\kappa S_1)
+\]
+using finite interpolation for the logarithm. Whenever a layer sum $S_j$ is known, double commutation with $S_j$ of $\sum_i F_i$ isolates its flip sum, and splitting by $[M,\cdot]$ gives $U_j^\sigma$, hence $G_j$ (for a singleton it gives its single flip).
+
+Expand the diagonal escape-rate function in spin monomials:
+\begin{equation}\label{eq:escape}
+ D=\alpha_0+\alpha_1 M+\alpha_2\sum_i s_i s_{i+1}
+  +\alpha_{22}\sum_i s_{i-1}s_{i+1}
+  +\alpha_3\sum_i s_{i-1}s_i s_{i+1},
+\end{equation}
+where, writing $C=\cosh\kappa$, $S=\sinh\kappa$,
+\[
+ \begin{aligned}
+ \alpha_0&=aN\cosh b\,C^2, &\alpha_1&=a\sinh b(-C^2+2CS),\\
+ \alpha_2&=-2a\cosh b\,CS, &\alpha_{22}&=a\cosh b\,S^2,\\
+ \alpha_3&=-a\sinh b\,S^2.&&
+ \end{aligned}
+\]
+In particular $\alpha_{22}>0$, $\alpha_2\ne0$, and $\alpha_2-\alpha_{22}\ne0$.
+
+For a known layer $L_k$, projecting a diagonal onto its even or odd part under simultaneous layer flip is the operation $(D\pm G_kDG_k)/2$. These projections commute. They select precisely the monomials containing an even or odd number of spins in the layer.
+
+Suppose layer sums through $L_j$ are known, $1\leq j<m$. From \eqref{eq:escape} select the part odd in $L_{j-1}$ and even in all other layers through $L_j$. The result is
+\[
+ \alpha_1 S_{j-1}+\alpha_{22} B_{j-1,j+1}
+      +\mathbf1_{j=1}\alpha_3s_{-1}s_0s_1,
+\]
+where $B_{0,2}=s_0 S_2$, and for $j\geq2$,
+$B_{j-1,j+1}=s_{j-1}s_{j+1}+s_{-(j-1)}s_{-(j+1)}$.
+To see the selection directly, a monomial of range at most two containing a spin in $L_{j-1}$ reaches at most $L_{j+1}$. An edge reaching that outer layer is a distance-two edge, and its three-spin counterpart also contains a spin in $L_j$ and is removed. Among terms supported on known layers, only the singleton and the triple across $0$ have the required parity: a triple with two spins in the same layer can occur across $0$ or the far end, and the latter does not have odd layer $j-1$ in the indicated range. The center triple is known from $s_{-1}s_1=(S_1^2-2I)/2$. This gives $B_{j-1,j+1}$.
+
+For $j=1$ multiply by $s_0$ to obtain $S_2$. For $j\geq2$, each spin occurring in $B_{j-1,j+1}$ occurs exactly once. Hence
+\[
+ \tfrac14[B_{j-1,j+1},[B_{j-1,j+1},\textstyle\sum_i F_i]]
+   =\sum_{i\in L_{j-1}\cup L_{j+1}} F_i.
+\]
+Subtract the known inner flip sum, split the outer sum by sign of the magnetization change and take the commutator of its positive and negative parts. This gives $S_{j+1}$. The layer induction is complete, including the last adjacent pair on an odd ring. The even singleton is recovered from $M$.
+
+It remains to recover $E_j=s_js_{j+1}+s_{-j}s_{-(j+1)}$ for $1\leq j<m$. Project \eqref{eq:escape} to the part odd in exactly $L_j,L_{j+1}$ and even in every other layer. Odd-degree terms are eliminated, since their number of odd layers is odd. The nearest-neighbor edge contribution is $\alpha_2E_j$. The distance-two contribution vanishes except when $N$ is odd and $j=m-1$: the final two spins are adjacent, giving crossed distance-two edges. In that case the projected operator is
+\[
+ \alpha_2 E_j+\alpha_{22}(S_jS_{j+1}-E_j).
+\]
+The nonzero coefficients established above allow recovery of $E_j$ in every case. This proves the required layer information in $\widetilde{\mathcal A}$.
+
+\subsection{Separation of orbits and the full commutant}
+
+In the nonconstant-product case use $\mathcal A$, and in the constant-product case use $\widetilde{\mathcal A}$ until the end of this subsection. In both, all pair sums are available, as are $U_j^\sigma$ for $j\leq l$ and $E_j$ for $j<m$. For $1\leq j<l$, the sum of the two permutations separately interchanging the corresponding spins in the neighboring layers on each arm is
+\[
+ I+\tfrac12 E_j-\tfrac14\sum_{\sigma=\pm1}
+       [U_{j+1}^{-\sigma},[U_j^\sigma,E_j]].
+\]
+Indeed the double commutator is $-4\sum_{i\in L_j}T_i^\sigma T_{v(i)}^{-\sigma}$; the diagonal part of the swap acts as identity on equal spins. The two swaps are commuting involutions, so half the square of their sum minus $I$ gives their simultaneous product. Conjugating the $E_j$ by adjacent simultaneous layer permutations gives every correlation $s_i s_k+s_{-i}s_{-k}$, $1\leq i<k\leq m$. For odd $N$, permuting the first $m-1$ layers also carries the correlation $E_{m-1}$ with the final pair to any earlier pair. The sums specify the homogeneous pairs and singletons. On mixed pairs the correlations give twice the relative orientation $s_is_k$. Thus the available diagonals separate exactly the reflection orbits. Polynomial interpolation gives every orbit indicator. In the constant-product case these indicators are unchanged by conjugating back by $W$.
+
+To finish in the original algebra, consider the hypercube on configurations. A state is asymmetric if at least one layer is mixed. The induced subgraph on asymmetric states is connected. If layer $1$ is the only mixed layer, first make layer $2$ mixed by one flip. In every case there is now a mixed layer different from $1$. Leave it unchanged while setting $(s_1,s_{-1})=(+1,-1)$ by single flips. With this first layer fixed, set all remaining spins to $+1$ without leaving the asymmetric subgraph. Every asymmetric configuration thus connects to the same configuration. Two paired layers suffice. For neighboring asymmetric states $x,y$, the block of $Q$ cut out by their orbit indicators is a positive scalar times the matching $x\leftrightarrow y$, $Rx\leftrightarrow Ry$, in the indicated direction. Indeed if $x$ were also adjacent to $Ry$, the two distinct configurations $y,Ry$ would differ at exactly one mixed pair, and their common neighbor $x$ would be symmetric. Products of such matching blocks along asymmetric paths produce both matchings between any two doubleton orbits, including a return along a path from $x$ to $Rx$. These span the equivariant blocks between doubletons. Every singleton orbit is adjacent to a doubleton by flipping a member of a homogeneous pair, and both directed rates are positive. Composition through doubletons therefore gives the equivariant blocks involving singleton orbits as well. This proves the claimed algebra equality.
+
+\subsection{Likelihood span and a single insertion}
+
+Since $1\in V_+$ and the algebra contains all endomorphisms of $V_+$, $\mathcal A1=V_+$. The reflection fixes $2^{\lfloor N/2\rfloor+1}$ states, giving $d_+$. A likelihood with at most one insertion of $K$ belongs to the space
+\[
+ V_++\operatorname{span}\{AKB1:A,B\in\mathcal A\},
+\]
+and conversely this space is spanned by the allowed likelihoods. Since $\mathcal A$ contains the two parity projections and the full odd endomorphism block, the odd component is either zero or all of $V_-$. It is nonzero exactly when $(I-P)KP\ne0$.
+
+For a second site $k$ the change in generator applied to $M$ is $-2\epsilon' s_kc_k$. This function is not reflection invariant if $k\ne-k$: set $s_k=-s_{-k}$, so positivity forces opposite signs at the two reflected configurations. Invariance of a subspace under a sampled reversible kernel and under its generator are equivalent by spectral interpolation. A reflection-fixed site instead preserves reflection. This proves Theorem~\ref{thm:main}. \hfill$\square$
+
+\section{Consequences and sharp limitations}
+
+\begin{corollary}[Exact controlled quotient]
+The coarsest common deterministic strong Markov quotient of the baseline and one-tag dynamics through which magnetization factors is the reflection orbit quotient. Adding a non-reflection-fixed clock makes the coarsest common quotient the full microscopic state set.
+\end{corollary}
+\begin{proof}
+Any such quotient makes all history likelihoods constant on its fibers. Theorem~\ref{thm:main} shows that these functions separate the respective orbits, or all states with both controls. Reflection itself intertwines the one-tag generators.
+\end{proof}
+
+\begin{corollary}[Equilibrium tests for transformation descent]\label{cor:process}
+With initial law $\pi$, observations preceding and following an unknown inserted stochastic kernel $K$ determine exactly $PKP$. If the composite with backward operator $K^*K$ is also accessible, exact descent of $K$ is decidable. This extra experiment is obtainable by repetition when $K$ is reversible. With the second calibrated non-reflection-fixed pulse permitted separately on each side, the tests determine all of $K$.
+\end{corollary}
+\begin{proof}
+The conditional likelihood of the past given the state at intervention is a future likelihood with reversed protocol by detailed balance of each sampled step. Thus the joint data give all $\langle f,Kg\rangle_\pi$ for $f,g$ in the history span. Use $P=P^*$ and Theorem~\ref{thm:main}. The descent criterion follows from
+\[
+ PK^*KP-(PKP)^*(PKP)
+ =((I-P)KP)^*((I-P)KP).
+\]
+A stochastic realization of $K^*$ generally requires stationarity of $\pi$ under $K$ and access to reversed kinetics, unless the indicated composite is supplied directly.
+\end{proof}
+For two transformations the exact compression defect is $PKLP-PKPLP=PK(I-P)LP$. For instance a reversible asymmetric pulse $K$ and the stochastic comparison kernel $PKP$ yield identical single-insertion data but different double-insertion data. The latter comparison uses randomized reflections and is only an abstract control unless such permutations can be realized.
+
+\paragraph{Kinetic scope.}
+Theorem~\ref{thm:main} applies to heat bath \cite{glauber}, $c^\sigma(t)=(1+e^{2\sigma(b+\kappa t)})^{-1}$; Metropolis, $\min(1,e^{-2\sigma(b+\kappa t)})$; exponential Arrhenius, $a e^{-\sigma(b+\kappa t)}$; and any positive neighbor-dependent symmetric prefactor. For example $c^\sigma(t)=\nu_0\exp[-\gamma(1+\sigma(b+\kappa t)/(2\gamma))^2]$, with $\gamma>0$, has the correct rate ratio. In an ideal aligned uniaxial thermal-barrier model one can interpret $\gamma$ as the dimensionless zero-field barrier and restrict the reduced local field to magnitude below one. This is a model example, not a derivation of actual device switching rates. Kinetic universality does not cover nonlocal dependence, memory, multi-site jumps, broken baseline reflection or arbitrary nonequilibrium driving. A physical control must still rescale the two directions of the same single-site kinetics by a common factor.
+
+\paragraph{No uniform resolution.}
+For independent heat-bath spins ($\kappa=0$), individually switchable tags $T$ expose exactly the tagged spin values and the count of untagged plus spins. Indeed the tagged spins are recovered by the first-site argument and permutations of other spins give the matching bound. The dimension is $2^{|T|}(N-|T|+1)$, which is $2N$ for one tag. At $\kappa=0$ more general prefactors can themselves encode interactions in the kinetics, so this is not a classification of all zero-energy-coupling models. For heat bath compare two initial configurations with equal tagged spin and magnetization, in distinct reflection orbits. Couple interacting and independent dynamics using common attempts and reset uniforms. Before the first mismatch, the mismatch probability per attempt is bounded by $|\kappa|$ by the Lipschitz bound on $\tanh$. For a protocol of duration $T$ switching only between the baseline $Q$ and the one-marked-site generator $Q'$, the output laws satisfy
+\[
+ \|\mathbb P_s-\mathbb P_{s'}\|_{\rm TV}
+ \leq \min\{1,2(N+\max(0,\epsilon))T|\kappa|\}.
+\]
+This follows by coupling each process to its independent version, whose two output laws agree. Exact rank therefore cannot imply uniform finite-horizon stability. Similar degeneracies occur as a clock contrast tends to zero or equilibrating intervals become very long. Furthermore estimating arbitrary distributions on $2^N$ states has an exponential-dimensional cost even with direct state access. The theorem is not a scalable tomography algorithm for arbitrary large systems.
+
+\paragraph{Failure of elementary coarse descriptions.}
+Magnetization need not be a Markov statistic. For heat-bath rates, two plus spins adjacent or separated in a sea of minuses give different downward jump rates, $2c^+(0)$ and $2c^+(-2)$. Even joint magnetization and energy fail to close, for every positive rate law here: take cyclic successive runs $(+^1,-^1,+^3,-^{N-5})$ and $(+^2,-^1,+^2,-^{N-5})$. Both have four positive spins and four walls, but only the former can lose two walls while decreasing magnetization. Positivity suffices. The exact quotient result is fundamentally an operational rather than a thermodynamic refinement.
+
+\section{A finite experimental design}\label{sec:design}
+
+The theorem is about known stochastic transition operators and repeated preparations. It yields an experimentally meaningful finite inverse problem, but a large symmetry-breaking contrast alone does not demonstrate completeness of reconstruction. We separate exact rank, statistical sensitivity, blind reconstruction and physical calibration.
+
+\subsection{Clock menu and endpoint certificate}
+
+Use a six-spin ring and three settings
+\[
+ A=(1,1,1,1,1,1),\quad B=(12,1,1,1,1,1),\quad C=(1,12,1,1,1,1),
+\]
+with $C$ admitted at most once in each run. Use heat-bath rates for the specific numerical design below, with the time unit the reciprocal baseline attempt frequency. Write $k(s)=(N+M(s))/2$, $P_k=\mathbf1_{k(s)=k}$, and $S_Z=e^{\tau Q_Z}$ for $Z\in\{A,B,C\}$. A word $w=w_1\cdots w_l$ denotes time order. The initial/terminal likelihood is
+\[
+ L_{(w,k_0,k_l),s}=\mathbf1_{k(s)=k_0}(S_{w_1}\cdots S_{w_l}P_{k_l})(s).
+\]
+Let $\mathcal W_1$ be the 30 nonempty words in $A,B$ of length at most four, and $\mathcal W_2$ the 79 such words in $A,B,C$ with at most one $C$. These are finite allowable menus; no inverse physical transitions occur. With one tag retain one representative per reflection orbit, and interpret the unknown coefficients as orbit masses.
+
+\begin{proposition}[Certified sampled designs]\label{prop:finite}
+Set $\tau=3/20$. At either of the following parameter choices
+\[
+ \begin{array}{c|cc}
+     &e^{4\kappa}&e^{2b}\\\hline
+   \text{baseline}&400&3/2\\
+   \text{revised}&1340&1
+ \end{array}
+\]
+the endpoint likelihood matrices satisfy
+\[
+ \operatorname{rank}L_{\mathcal W_1}=40,\qquad
+ \operatorname{rank}L_{\mathcal W_2}=64.
+\]
+\end{proposition}
+\begin{proof}
+Appendix~\ref{app:cert} establishes certified lower bounds from explicit square minors in each initial-magnetization block with rational arithmetic. The reflection and ambient dimension give the upper bounds.
+\end{proof}
+At the revised parameter $\kappa=\log(1340)/4\simeq1.80011$, $b=0$, the smallest and largest numerical singular values of the endpoint matrices are
+\[
+ \begin{array}{c|rrr}
+ \text{menu}&\sigma_{\min}&\sigma_{\max}&
+        \sigma_{\min}/\sqrt{\#\text{words}}\\\hline
+ \mathcal W_1&0.015122&8.883113&0.002761\\
+ \mathcal W_2&0.018129&17.794923&0.002040
+ \end{array}
+\]
+These numbers use the unweighted Euclidean norms and are not themselves certified enclosures. The baseline values of $\sigma_{\min}/\sqrt{\#\text{words}}$ are $0.002928$ and $0.003042$. Endpoint inversion is ill-conditioned; the revised parameters favor whole histories rather than endpoints.
+
+As a simple symmetry check, prepare a single positive spin at either $+1$ or $-1$ in a sea of minuses, denoted $s^{(+)}$ and $s^{(-)}$. All $A,B$ history laws agree. A $C$ interval produces
+\[
+ p_+(t)-p_-(t)=11t\,c^+(-2)+O(t^2)
+\]
+for the probability of observing all minuses. These are endpoint occupancy probabilities, not first-passage probabilities. At the revised parameters, the sampled probabilities are
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Setting & $p_+(\tau)$ & $p_-(\tau)$ & Difference\\\midrule
+$B$ &0.107065&0.107065&0\\
+$C$ &0.793137&0.129778&0.663358\\\bottomrule
+\end{tabular}
+\end{center}
+For each of the four cells, 260 independent runs give joint probability at least $1-8e^{-2(260)(0.1)^2}>0.95$ that all estimated probabilities lie within $0.1$ of their predictions (Hoeffding's inequality). This tests an elementary local kinetic effect and approximate reflection symmetry. It cannot certify exact symmetry or test the full rank.
+
+\subsection{Full histories and design optimization}
+
+Use all readings $y=(k_0,\ldots,k_l)$. The likelihood row is the function
+\[
+ \ell_{w,y}=P_{k_0} S_{w_1} P_{k_1}\cdots S_{w_l} P_{k_l}1 .
+\]
+For a microscopic mass vector $\mu$, the outcome probability is $\ell_{w,y}^{\mathsf T}\mu$. Let $B_0$ be a $64\times63$ matrix with orthonormal columns spanning $\mathbf1^\perp$, and $q_w$ be the protocol allocation probabilities. At the uniform microscopic law $\mu_0=\mathbf1/64$, the Fisher information per independent run in these tangent coordinates is
+\begin{equation}\label{eq:fisher}
+ \mathcal I(q)=\sum_w q_w\sum_y
+ \frac{B_0^{\mathsf T}\ell_{w,y}\ell_{w,y}^{\mathsf T}B_0}
+      {\ell_{w,y}^{\mathsf T}\mu_0}.
+\end{equation}
+All histories have positive probability because the finite sampled transitions have positive entries. Optimizing the least eigenvalue is a local E-optimal design criterion: it protects the least informative local direction at $\mu_0$, not every ensemble or a global reconstruction loss.
+
+The companion script \texttt{design.py} searches a finite heat-bath grid with
+\[
+ \begin{gathered}
+ \kappa\in\{0.8,1.2,\log(400)/4,\log(1340)/4\},\quad
+ b\in\{0,\log(3/2)/2\},\\
+ w_{\rm tag}\in\{6,12\},\qquad \tau\in\{0.10,0.15,0.25\}.
+ \end{gathered}
+\]
+The 48 grid points use equal allocation across $\mathcal W_2$. The highest numerical minimum eigenvalue on this grid is at the revised parameter instance of Proposition~\ref{prop:finite}. At this instance we then optimize a smooth approximation to the minimum eigenvalue over allocations $q_w\geq0.05/79$, $\sum_wq_w=1$. The floor keeps every certified protocol represented. The three dominant words are $ABBC$ ($65.98\%$), $ACBB$ ($23.98\%$) and $CBBB$ ($5.23\%$); every other word receives approximately $0.0633\%$. All allocation weights are in the supplementary JSON file. The optimization is numerical; no proof of global optimality over times, laws or protocols is claimed.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+Parameter instance & Readings and allocation & $\lambda_{\min}(\mathcal I)$\\\midrule
+Baseline & Endpoints, equal & $1.88164\cdot10^{-4}$\\
+Baseline & Full histories, equal & $1.53135\cdot10^{-2}$\\
+Revised & Full histories, equal & $1.61254\cdot10^{-2}$\\
+Revised & Full histories, optimized & $3.61940\cdot10^{-2}$\\\bottomrule
+\end{tabular}
+\end{center}
+The last value is approximately 192 times the original endpoint value in the chosen coordinates. This is a relative local information improvement under known ideal kernels, not a 192-fold uniform decrease in experimental sample complexity.
+
+For comparison, at the baseline dimensionless parameters and equal allocation, the least Fisher eigenvalues for Metropolis, exponential Arrhenius with $a=1$, and the barrier rate $e^{-\sigma H_i-H_i^2/16}$ (overall frequency absorbed in time) are respectively $0.007529$, $0.019799$ and $0.018259$. This is an illustration of the broadened kinetic class, not a fair comparison at matched physical switching speeds. No rank theorem at fixed word length for all rate laws follows.
+
+\paragraph{Necessary sampling estimates.}
+For each design construct $\mu_\pm=\mu_0\pm a v$, where $v$ is a unit tangent eigenvector of the least Fisher eigenvalue in microscopic coordinates and $a=0.8/(64\|v\|_\infty)$. Both laws are strictly positive. Let $D_w$ be the KL divergence from the induced positive-law output distribution to the negative-law output distribution at protocol $w$. For discriminating these simple hypotheses with both errors at most $0.05$, total variation of the joint data laws must be at least $0.9$. Pinsker's inequality and additivity give the necessary condition $n\sum_w q_w D_w\geq1.62$ for independent randomized or exactly balanced allocations (with $q$ the allocation). More generally $n\max_wD_w\geq1.62$ for any allocation among these words, including selection based on previous runs. This does not allow adaptive interventions within a word.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Design & $\TV(\mu_+,\mu_-)$ & $\sum_wq_w D_w$ & Necessary runs\\\midrule
+Baseline endpoints & 0.05945 & $1.5324\cdot10^{-7}$ & $1.057\cdot10^7$\\
+Baseline full & 0.05460 & $1.2126\cdot10^{-5}$ & $1.336\cdot10^5$\\
+Revised optimized full & 0.08586 & $5.3041\cdot10^{-5}$ & $3.054\cdot10^4$\\\bottomrule
+\end{tabular}
+\end{center}
+The pairs differ between designs; these calculations are numerical diagnostics for particular hard pairs, not minimax lower bounds across designs and not sufficient shot counts. For the revised pair the bound based on $\max_w D_w$ is about $2.973\cdot10^4$ runs. This explains why a thousand shots for the elementary mirror-singleton contrast are not adequate evidence for complete tomography.
+
+\subsection{Simulated blind-style ensemble reconstruction}\label{sec:blind}
+
+We model a separate preparation process and a reconstruction process. The preparation code draws independent initial configurations from a hidden target law and simulates heat-bath attempts, with a Poisson number of attempts on each scheduled interval, independent frequency-weighted site choices and the conditional reset probabilities. The event-driven preparation routine constructs only the clock profiles and does not compute or use matrix exponentials; the likelihood calculation is a separate routine. Only the protocol and all magnetization readings enter the reconstruction code, which computes likelihoods from the calibrated matrix exponentials and maximizes the multinomial log likelihood on the probability simplex:
+\[
+ \widehat\mu=\arg\max_{\mu\geq0,\,\mathbf1^{\mathsf T}\mu=1}
+                \sum_{w,y} n_{w,y}\log(\ell_{w,y}^{\mathsf T}\mu).
+\]
+For the one-tag case the parameter vector consists of reflection-orbit masses, using a representative per orbit in the likelihood calculation. To display the loss of information we also report a reflection-symmetric microscopic lift of this estimate. The lift is not an estimator of the true orientation in a general ensemble.
+
+Four targets were specified: a diffuse Dirichlet draw (concentration $3$ per state), a structured mixture (40 percent uniform plus masses $0.18,0.16,0.14,0.12$ at four distinct bit patterns), and the two hard-pair distributions of the optimized design. The code defines a bit pattern by bit $i=1$ for spin $i$ positive. It uses independent simulation seeds and records all results; no target distribution is given to the reconstruction optimizer. For a one-tag reference use the conditional allocation of the 30 words without $C$ (uniform, up to numerical precision) and the same number of independent runs. This is a simulated holdout, not a laboratory or independently administered blind experiment.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Full microscopic TV}&\multicolumn{2}{c}{One tag, 200,000 runs}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Target&50,000 runs&200,000 runs&Orbit TV&Lift TV\\\midrule
+diffuse & 0.1287 & 0.0692 & 0.0682 & 0.1107 \\
+structured & 0.1052 & 0.0642 & 0.0509 & 0.3421 \\
+hard+ & 0.1279 & 0.0655 & 0.0670 & 0.0812 \\
+hard- & 0.1467 & 0.0698 & 0.0826 & 0.0972 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Entries are mean total variation errors over three fixed, independent measurement seeds per common target and shot budget. All 48 numerical likelihood fits converged according to the optimizer's stopping criterion. At 200,000 runs the full microscopic errors ranged from $0.0516$ to $0.0885$ over all 12 trials. The 50,000-run errors were higher and the full design did not uniformly outperform the symmetric lift for every finite trial. The raw per-trial results and seeds are supplied in \texttt{replicated\_trials.json}.
+
+The structured law has exact distance $0.3$ from its reflection-symmetric lift even with ideal orbit masses. Moreover this law and its reflected law yield identical one-tag data; the triangle inequality forces a worst-case error of at least $0.3$ across the pair for any one-tag microscopic estimator. Adding $C$ has made the previously invisible orientation component available. The comparison for the difficult pair also shows that exact rank does not mean negligible finite-data error. These finite samples, chosen after a numerical search of ideal design parameters, are not a statistical guarantee for arbitrary targets or noisy hardware.
+
+\subsection{Physical apparatus and calibration}
+
+A programmable asynchronous stochastic-bit circuit is the immediate candidate. Couple six bistable variables on a periodic nearest-neighbor ring. A clock scheduler for a heat-bath device generates exponential attempt times of rate $\sum_iw_i$, selects site $i$ with probability $w_i/\sum_iw_i$, and performs a reset of that bit to $+1$ with probability
+\[
+ (1+e^{-2(b+\kappa(s_{i-1}+s_{i+1}))})^{-1}.
+\]
+Self-resampling events may leave the configuration unchanged. Restart the race at a scheduled change of setting. Memorylessness gives the piecewise-constant generator exactly in ideal continuous time; a digital realization has finite timing and random-number precision. For general rates use event-driven single-site jumps with the six local flip rates, or thinning of a dominating clock. A popcount circuit records only the total number of positive bits, initially and after each scheduled interval. Individual bits remain accessible to an independent calibration and preparation module but are not exposed to the tomographic estimator.
+
+Experimental precedents include stochastic-bit hardware emulation \cite{pervaiz} and asynchronous magnetic-tunnel-junction clock sources driving digital stochastic bits on FPGAs \cite{singh}. Neither precedent realizes the specific generator menu or tomography experiment here. A hardware implementation of the stipulated stochastic process tests the operational information prediction in that engineered system; it is not evidence that an unengineered magnetic material realizes the same dynamics.
+
+A magnetic implementation would additionally need individually controllable local kinetic rates, homogeneous reflection-symmetric nearest-neighbor interactions, reproducible non-equilibrium preparation, and sufficiently precise, noninvasive total-magnetization sensing. Experiments on thermally activated magnetization reversal and tunable magnetic-junction switching rates \cite{neelbrown,reiss} motivate this direction. They do not establish that a voltage or barrier change rescales both local flip directions equally in every neighborhood while leaving the other rates unchanged. The generalized theorem allows arbitrary positive symmetric local kinetic prefactors, removing the heat-bath restriction, but it does not remove this pure-clock constraint. A field-dependent barrier response, additional dipolar couplings or non-Markov memory would require a new calibrated model.
+
+The calibration and validation phases should be carried out independently of the blind experiment.
+
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{Preparation and sensor.} Prepare and record all 64 configurations in a calibration stream. Verify the seven magnetization levels, reset repeatability and the readout confusion matrix, and quantify back-action. Prepare an independently randomized, fixed non-equilibrium initial law for each blinded run. If every run begins at the Gibbs measure, the unknown ensemble problem is vacuous.
+\item \textbf{Kinetics.} Estimate both flip directions for all six local central-spin/neighborhood cases, across sites and settings, for example by clamping neighbors where available and recording residence times. Separately test unclamped joint trajectories. Compare the rate ratios with \eqref{eq:db}, check the two-sided clock multiplier, reflection, time homogeneity, negligible multi-site events and memory. Infer the rate table and confidence region before tomography. Validate a held-out collection of microscopic and projected transition probabilities. Measure stationary configuration frequencies in a separate calibration stream; agreement of only the magnetization histogram does not establish a common microscopic Gibbs law.
+\item \textbf{Simple symmetry check.} Execute the four-cell test of Section~\ref{sec:design}, randomized in order. Estimate confidence intervals for the contrasts in $B$ and $C$. A failure to reject zero in $B$ is not proof of exact reflection. Check several reflected preparations, including structured mixtures.
+\item \textbf{Blind reconstruction.} Fix protocols and shot budgets in advance. Use both menus on hidden initial laws chosen by the preparation module, including a law and its reflection, and at least one law with substantial orientation mass. Fit only from magnetization outcomes and the independently estimated transitions. Reveal preparation truth only after freezing estimates. Compare total variation of microscopic and orbit masses, out-of-sample predictive likelihoods, and uncertainty propagated from the rate and readout calibrations. A practical pilot uses 50,000 runs per menu to assess noise and drift, then about 200,000 if stable. As prospective working targets, require microscopic TV below $0.10$ for representative structured and diffuse ensembles with $C$, useful orbit reconstruction in both menus, and indistinguishability of reflected preparations without $C$ to the stated tolerance. These are engineering targets motivated by simulation, not guaranteed performance or proof of the universal theorem.
+\end{enumerate}
+For a baseline attempt rate $\nu$, the longest word lasts $0.6/\nu$, excluding reset, switching, data acquisition and calibration. The sample budget is substantial but the elementary operations are automated. At the revised heat-bath point, some conditional flip probabilities are $p=1/1341$ per attempt. Direct estimation from $n$ independent attempts in a fixed local context would have relative standard error $\sqrt{(1-p)/(np)}$; a $1\%$ target would therefore require about $1.34\cdot10^7$ attempts in that context (not a prescribed calibration budget or evidence that $1\%$ suffices). Rate-model fitting, pooling and active calibration may change this cost. The four targets and two menus at 200,000 runs per menu require 1.6 million runs before calibration, for one replication. The actual elapsed time depends on measured reset, switching, readout and sampling throughput in addition to the word duration. Arbitrary non-equilibrium configurations must be preparable. No laboratory clock frequency or achieved shot rate is assumed.
+
+\paragraph{Model and calibration error.}
+For a stochastic word of length $l$ with generator errors bounded in maximum absolute row sum by $\delta$, the Duhamel formula and stochastic contractivity give $\|S_Z-\widehat S_Z\|_\infty\leq\tau\delta$ for each step, provided both sets of generators are Markov generators. The $\ell^1$ error of the history distributions conditional on any starting state is at most $l\tau\delta$, by telescoping the path distributions (observations are deterministic projections). A readout confusion model can be propagated in the same way. In the normalized endpoint likelihood matrix with $d$ columns this gives the conservative perturbation bound $\|\widehat L-L\|_2/\sqrt{\#\text{words}}\leq\sqrt d\,4\tau\delta$. There is an open neighborhood of every certified full-column-rank likelihood matrix in which rank persists. For the revised full endpoint menu, the numerical normalized smallest singular value is $0.002040$; since $\sqrt d\,4\tau=4.8$, the bound suggests a conservative generator-only tolerance of about $4.25\cdot10^{-4}$ in maximum absolute row sum (about $2.13\cdot10^{-4}$ for a half-singular-value margin). These are illustrative estimates, not certified tolerances: a rigorous threshold requires a certified singular-value lower bound, and practical reconstruction also requires control of readout, preparation, drift and sampling errors. Propagate a measured calibration confidence region through the likelihood and reconstruction before declaring finite-resolution success. The one-tag upper bound, however, requires exact reflection of the real apparatus; small asymmetric imperfections can create small spurious singular values.
+
+A model-independent repeated-preparation estimate of the full endpoint matrix is costly. If each word--preparation combination is repeated $S$ times, the expected squared Frobenius error of the normalized empirical matrix is at most $d/S$. A Markov-inequality bound for operator error $\eta$ with failure probability $\rho$ is $S\geq d/(\rho\eta^2)$. At $d=64$, $\eta=0.002040/2$ and $\rho=0.05$ this crude sufficient count exceeds $10^9$ repeats per combination. This does not imply that such a count is necessary. It argues against relying on naive calibration of all columns without exploiting the local rate model. The six-rate model, controlled replication across sites, held-out tests and parameter uncertainty are central to an executable design. An apparent empirical rank increase due to sampling noise is not evidence of full rank.
+
+As an additional local diagnostic, holding the uniform initial law fixed and perturbing both tagged multipliers upwards by $0.1\%$, $0.5\%$ and $1\%$, the linearized population-score bias using the nominal optimized design gives microscopic TV shifts about $0.00051$, $0.00255$ and $0.00508$ respectively. This is obtained by applying the inverse nominal Fisher matrix to the perturbed expected score. It is not a bound for general rate errors or a substitute for calibration. Model misspecification, preparation drift and sensor errors can be appreciably worse.
+
+\section{Origin of the result and outlook}
+
+The theorem arose from a joint foundational research programme on the relationship between generative resources, relative recognition and observer-dependent discernibility. The initial mathematical question concerned coarsest exact Markov quotients in an interacting ring. The gap between an invariant diagonal function algebra and the linear span of statistically accessible likelihoods led to an initial heat-bath switched-clock theorem (an internal research note, Duality Cycle I, Theorem 5.1; the relevant source excerpt is supplied for provenance). Its first proof propagated a tagged spin using the heat-bath identity $c^++c^-=1$. The present proof replaces that restrictive identity by a positive adjoint commutator and local rate-signature interpolation. The remaining constant-product degeneracy required the independent diagonal escape-rate argument. The resulting exact observability property is insensitive to the three arbitrary positive prefactors in the reversible class, whereas experimental conditioning is not.
+
+Operational equivalence of ensembles is the annihilator of the accessible likelihood span. A larger control menu can strictly shrink that annihilator while holding the Gibbs law and the sensor fixed. The transformation descent test further gives an explicit positive certificate of failure of composition through a reduced observable sector. These are concrete finite realizations of the programme's proposed relation between generative extension, discernibility and coherent transformations. They do not identify generative laws solely from equilibrium or from arbitrary observation data. They do not prove a general origin--law duality, higher-categorical stabilization theorem, renormalization-group scaling law or unrestricted relative recognition principle.
+
+There are open questions about more general graphs and nonhomogeneous rates, physically accessible barrier modulations, quantitative finite-horizon stability, and adaptive or compressed tomography of restricted ensemble families. The exact theorem and the finite experiment can be evaluated independently of these questions and of the broader programme.
+
+\appendix
+\section{Exact sampled-rank certification}\label{app:cert}
+For the two rational-rate choices of Proposition~\ref{prop:finite}, let $a_0=e^{2b}$ and $b_0=e^{4\kappa}$. If $d$ neighbors are positive, the resampling odds are $a_0 b_0^{d-1}$. Each generator has rational entries. With $\lambda=17$ and $u=\lambda\tau=51/20$, $P_w=I+Q_w/\lambda$ is rational and stochastic. Uniformization gives
+\[
+ e^{\tau Q_w}=e^{-u}\sum_{j=0}^\infty \frac{u^j}{j!}P_w^j .
+\]
+Normalize the first $T+1$ coefficients, $T=32$, to sum to one. The omitted Poisson mass is at most
+\[
+ \delta_T=\frac{u^{T+1}}{(T+1)!}\frac1{1-u/(T+2)} ,
+\]
+using $e^{-u}\leq1$ and the geometric tail ratio. This truncation changes the transition by at most $2\delta_T$ in maximum absolute row sum. Approximate all nonnegative entries by rounding down at integer scale $D=10^{24}$, including $P_w$, normalized coefficients, powers and final weighted sum. Approximate matrices are substochastic. Telescoping products bounds the rounded $j$th-power error by $2\cdot64j/D$. Including coefficients and entry roundings, the error is bounded by
+\[
+ E=2\delta_T+\frac{2\cdot64T+(T+1)+64}{D}<4.200\cdot10^{-21}.
+\]
+A likelihood of at most four steps differs from its stored value by at most $4(E+1/D)$ in each coordinate, including the additional downward vector roundings.
+
+Each block of the likelihood matrix indexed by its initial plus count uses a square minor. The one-tag block dimensions are $1,4,9,12,9,4,1$, and the microscopic block dimensions $1,6,15,20,15,6,1$. Pivoted QR proposes a minor and a numerical inverse, which is rounded to multiples of $10^{-12}$. For a size-$d$ minor $B$ with rounded approximation $B_0$ and proposed left inverse $C$, exact integer/rational operations verify
+\[
+ \|I-CB\|_\infty
+ \leq\|I-CB_0\|_\infty+\|C\|_\infty d\,4(E+1/D)<1.
+\]
+The Neumann series proves nonsingularity. The maximal residual bounds in the two menus are respectively $8.65\cdot10^{-12}$ and $1.99\cdot10^{-11}$ at the baseline, and $4.88\cdot10^{-12}$ and $1.49\cdot10^{-11}$ at the revised instance (rounded upward). The row indices and bounds are supplied as CSV files; \texttt{verify\_experiment.py} recomputes them. Thus the exact rank assertions do not rest on a singular-value threshold.
+
+\section*{Reproducibility and disclosure}
+
+The accompanying reproducibility package contains the standalone source, exact uniformization rank certificates at both parameter choices, finite prime-field checks of general rate laws (including degenerate individual rates and both ring parities), design allocations, synthetic preparation and maximum-likelihood code, raw simulated results and separately implemented verification routines. The latter test 30 rational rate cases, re-certify the 28 published endpoint minors, reproduce the four principal Fisher eigenvalues and perform a fresh 200,000-run simulated reconstruction of the structured target. These checks are internal computational cross-checks, not external peer review. The finite computations are checks or instance certificates; the all-size theorem is proved analytically. Fisher values, KL values, optimized allocations and reconstructions are floating-point results, and reproducible within numerical tolerance, not interval-certified.
+
+The research direction, motivation, programme context and decision to pursue this result were contributed by Davide Bellucci. ChatGPT provided substantial assistance in proof search and derivation, literature comparison, experimental design, implementation, simulation and data analysis, computational verification, and manuscript drafting and revision. The analytical and numerical methods affected by this assistance are described in the paper and accompanying source. Davide Bellucci has approved the byline and disclosure and accepts scholarly accountability for the manuscript. No independent peer review, hardware experiment, laboratory data or definitive priority certification is claimed. No programme conjecture is changed by this paper.
+
+\begin{thebibliography}{99}\small
+\bibitem{glauber} R. J. Glauber, Time-dependent statistics of the Ising model, \emph{J. Math. Phys.} \textbf{4} (1963), 294--307. \href{https://doi.org/10.1063/1.1703954}{doi:10.1063/1.1703954}.
+\bibitem{maes} C. Maes, Frenesy: time-symmetric dynamical activity in nonequilibria, \emph{Phys. Rep.} \textbf{850} (2020), 1--33. \href{https://doi.org/10.1016/j.physrep.2020.01.002}{doi:10.1016/j.physrep.2020.01.002}.
+\bibitem{vh} R. van Handel, Observability and nonlinear filtering, \emph{Probab. Theory Relat. Fields} \textbf{145} (2009), 35--74. \href{https://doi.org/10.1007/s00440-008-0161-y}{doi:10.1007/s00440-008-0161-y}.
+\bibitem{kimmehta} J. W. Kim and P. G. Mehta, A dual characterization of observability for stochastic systems, \emph{IFAC-PapersOnLine} \textbf{54} (2021), 659--664. \href{https://doi.org/10.1016/j.ifacol.2021.06.126}{doi:10.1016/j.ifacol.2021.06.126}.
+\bibitem{kiefer} S. Kiefer, Notes on equivalence and minimization of weighted automata (2020). \href{https://arxiv.org/abs/2009.01217}{arXiv:2009.01217}.
+\bibitem{buchholz} P. Buchholz, Exact and ordinary lumpability in finite Markov chains, \emph{J. Appl. Probab.} \textbf{31} (1994), 59--75.
+\bibitem{ward} J. A. Ward and M. L\'opez-Garc\'ia, Exact analysis of summary statistics for continuous-time discrete-state Markov processes on networks using graph-automorphism lumping, \emph{Appl. Network Sci.} \textbf{4} (2019), 108. \href{https://doi.org/10.1007/s41109-019-0206-4}{doi:10.1007/s41109-019-0206-4}.
+\bibitem{dalessandro} D. D'Alessandro, On quantum state observability and measurement, \emph{J. Phys. A} \textbf{36} (2003), 9721--9735. \href{https://doi.org/10.1088/0305-4470/36/37/310}{doi:10.1088/0305-4470/36/37/310}.
+\bibitem{albertini} F. Albertini and D. D'Alessandro, Model identification for spin networks, \emph{Linear Algebra Appl.} \textbf{394} (2005), 237--256. \href{https://doi.org/10.1016/j.laa.2004.07.007}{doi:10.1016/j.laa.2004.07.007}.
+\bibitem{burgarth} D. Burgarth and K. Maruyama, Indirect Hamiltonian identification through a small gateway, \emph{New J. Phys.} \textbf{11} (2009), 103019. \href{https://doi.org/10.1088/1367-2630/11/10/103019}{doi:10.1088/1367-2630/11/10/103019}.
+\bibitem{localquantum} D. Burgarth, S. Bose, C. Bruder and V. Giovannetti, Local controllability of quantum networks, \emph{Phys. Rev. A} \textbf{79} (2009), 060305(R). \href{https://doi.org/10.1103/PhysRevA.79.060305}{doi:10.1103/PhysRevA.79.060305}.
+\bibitem{zeier} R. Zeier and T. Schulte-Herbr\"uggen, Symmetry principles in quantum systems theory, \emph{J. Math. Phys.} \textbf{52} (2011), 113510. \href{https://doi.org/10.1063/1.3657939}{doi:10.1063/1.3657939}.
+\bibitem{bkp} B. Bertini, P. Kos and T. Prosen, Exact spectral form factor in a minimal model of many-body quantum chaos, \emph{Phys. Rev. Lett.} \textbf{121} (2018), 264101. \href{https://arxiv.org/abs/1805.00931}{arXiv:1805.00931}.
+\bibitem{dunn} B. Dunn and Y. Roudi, Learning and inference in a nonequilibrium Ising model with hidden nodes, \emph{Phys. Rev. E} \textbf{87} (2013), 022127. \href{https://doi.org/10.1103/PhysRevE.87.022127}{doi:10.1103/PhysRevE.87.022127}.
+\bibitem{gaitonde} J. Gaitonde, A. Moitra and E. Mossel, Better models and algorithms for learning Ising models from dynamics (2025). \href{https://arxiv.org/abs/2507.15173}{arXiv:2507.15173}; Learning Ising models from evolutions, \emph{PMLR} \textbf{336} (2026), 2535--2536 (extended abstract).
+\bibitem{pervaiz} A. Z. Pervaiz, L. A. Ghantasala, K. Y. Camsari and S. Datta, Hardware emulation of stochastic p-bits for invertible logic, \emph{Sci. Rep.} \textbf{7} (2017), 10994. \href{https://doi.org/10.1038/s41598-017-11011-8}{doi:10.1038/s41598-017-11011-8}.
+\bibitem{singh} N. S. Singh et al., CMOS plus stochastic nanomagnets enabling heterogeneous computers for probabilistic inference and learning, \emph{Nat. Commun.} \textbf{15} (2024), 2685. \href{https://doi.org/10.1038/s41467-024-46645-6}{doi:10.1038/s41467-024-46645-6}.
+\bibitem{neelbrown} W. Wernsdorfer et al., Experimental evidence of the N\'eel--Brown model of magnetization reversal, \emph{Phys. Rev. Lett.} \textbf{78} (1997), 1791. \href{https://doi.org/10.1103/PhysRevLett.78.1791}{doi:10.1103/PhysRevLett.78.1791}.
+\bibitem{reiss} G. Reiss, J. Ludwig and K. Rott, Superparamagnetic dwell times and tuning of switching rates in perpendicular CoFeB/MgO/CoFeB tunnel junctions (2019). \href{https://arxiv.org/abs/1908.02139}{arXiv:1908.02139}.
+\end{thebibliography}
+\end{document}
