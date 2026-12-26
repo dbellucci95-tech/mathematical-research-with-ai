@@ -1,8 +1,5 @@
 Exact microscopic observability by local clock control in reversible Ising rings
-Davide Bellucci, 26 December 2026, version 1.0
-
-The manuscript (PDF and LaTeX source) is made available under Creative Commons
-Attribution 4.0 International: https://creativecommons.org/licenses/by/4.0/
-The unchanged reproducibility archive contains its original pre-dissemination
-release notes. This notice records the manuscript licence for public dissemination.
-No separate software licence is asserted for the accompanying verification code.
+Editorial version 1.1 — 26 December 2026
+The manuscript (PDF and LaTeX source) remains licensed under Creative Commons Attribution 4.0 International: https://creativecommons.org/licenses/by/4.0/. Credit the contributors identified in the manuscript and indicate changes.
+No separate software licence is asserted for any accompanying code or data.
+Original release: https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/cb7cf58461d2dae83e4469ea73dc89f86e450fa5/docs/ising

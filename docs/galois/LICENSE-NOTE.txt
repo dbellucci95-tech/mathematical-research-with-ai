@@ -1,0 +1,5 @@
+A Galois Correspondence for Finite Higher Local Systems
+Editorial version 1.1 — 26 December 2026
+The manuscript (PDF and LaTeX source) remains licensed under Creative Commons Attribution 4.0 International: https://creativecommons.org/licenses/by/4.0/. Credit the contributors identified in the manuscript and indicate changes.
+No separate software licence is asserted for any accompanying code or data.
+Original release: https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/cb7cf58461d2dae83e4469ea73dc89f86e450fa5/docs/galois
