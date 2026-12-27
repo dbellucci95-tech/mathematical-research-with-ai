@@ -1,0 +1,1554 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=15pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143950}
+\definecolor{jade}{HTML}{086663}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=jade,citecolor=jade,pdftitle={Sharp Limits of Equal-Time Entanglement Tomography in AdS3 Gravity}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Equal-time entanglement tomography in AdS$_3$}
+\fancyhead[R]{\small\color{jade}AI-generated research note \enspace / \enspace 1.2}
+\fancyfoot[C]{\small\thepage}
+\setlength\emergencystretch{2em}
+\widowpenalty=7000\clubpenalty=7000
+\raggedbottom
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{jade} MATHEMATICAL PHYSICS \hfill RESEARCH NOTE \quad 27 DECEMBER 2026}
+\par\medskip
+{\color{ink}\hrule height 1pt}
+\vspace{7mm}
+\noindent{\LARGE\bfseries\color{ink} Sharp Limits of Equal-Time Entanglement\\[3pt]
+Tomography in AdS$_3$ Gravity\par}
+\vspace{5mm}
+\noindent\small \textbf{Conceptual contribution and research direction.} Davide Bellucci initiated and directed the investigation of distinctions surviving restrictions of observables, with the aim of developing physically meaningful higher-flow dualities.\par
+\noindent\textbf{Technical development and writing.} ChatGPT (OpenAI), an AI system, substantially contributed to the mathematical development, proof derivation, literature comparison, computation, internal review and manuscript writing.\par
+\noindent Bellucci does not assume scholarly responsibility for the correctness of these results. This is an AI-generated research note, without an accountable scholarly author byline or independent peer review. Independent mathematical scrutiny is invited. The manuscript and source are distributed under CC BY 4.0.
+\par\normalsize\bigskip
+\begin{abstract}
+Which black-hole invariants can be inferred from ordinary interval entropies
+on one time slice? We fix a two-sided BTZ descendant filling, smooth
+positive chiral potentials and the classical extremal-surface law.
+The exact ambiguity is a chiral exchange on each component of an
+explicit comparison graph. Half a circle is the sharp worst-case aperture.
+At deficit $\delta$ on $1/2\le P,Q\le2$, with derivatives bounded through order $r$, the
+unresolved reduced horizon entropy has sharp width $\Theta(\delta^{2r+2})$.
+Matching the angular momenta gains one power and imposing zero angular
+momentum gains two. The absolute inner radius obeys different laws. We also obtain a uniform crossover as the lower bound on the potentials approaches zero.
+
+For potentials at least $1/2$ on the $2\pi$-circle, all 42 proper arcs
+on a regular heptagon recover both unordered Floquet exponents even at
+rank changes. Seven is the minimum number of fixed endpoints for proper arcs, even on $[1/2,2]$. On compact positive bands the corresponding invariant
+estimator is Lipschitz for the outer radius and sharply half-H\"older for
+the inner radius. With positivity alone two adaptive stages suffice,
+yet no uniform deterministic query bound exists. All quantum applications
+require separate control of the entropy discrepancy. The results are
+classical inverse-problem theorems, not a laboratory demonstration.
+\end{abstract}
+\section{The inverse problem}
+A local measurement of the energy density on a cylinder gives the sum of
+two chiral stresses. An equal-time interval entropy also mixes the two.
+One might therefore expect even a continuum of such entropies to leave
+a functional ambiguity in the stress difference. The decisive extra
+information lies in how the two endpoints vary together. A determinant
+of their derivatives recovers products of the difference at separated
+points. Its discrete counterpart compares cross ratios of two sets of
+four points. The same loss of a sign governs both problems.
+
+We use only single intervals on one marked boundary. A reading specifies
+the arc, including which of the complementary regions it denotes. Each
+entropy uses the least admissible extremal length. This restriction
+matters because a long arc may measure the other arc plus the horizon.
+The bulk topology, orientation, time slice and conformal frame are fixed
+before inference. The reconstructed inner radius is an absolute holonomy
+invariant; no interior probe or independent determination of the filling
+topology is involved.
+
+\paragraph{Results.}
+The principal quantitative result is the uniform crossover law
+(Theorem~\ref{thm:floor}), together with the sharp fixed-band widths
+(Theorems~\ref{thm:width} and~\ref{thm:inner}). These build on the exact
+ambiguity classification (Theorems~\ref{thm:det} and~\ref{thm:aperture}). For example, with $1/2\le P,Q\le2$, no derivative bound and zero angular momentum,
+the outer entropy width is quartic in the missing angle, while the
+absolute inner radius width is quadratic. Allowing arbitrarily small positive potentials changes these powers to $7/2$ and $2$, respectively. The missing information
+resides in the relative orientation of two nearly antipodal regions.
+A second variation detects it in the outer entropy. A first variation
+can already detect it in the splitting.
+
+The principal finite result is the rank-independent reconstruction
+and sharp seven-fixed-endpoint threshold (Theorem~\ref{thm:all} and
+Corollary~\ref{cor:six}). This is endpoint optimality, not optimality
+of the 42 scalar readings. Table~\ref{tab:design} summarizes the
+distinctions. Theorem~\ref{thm:span} gives the optimal maximum lag.
+Theorems~\ref{thm:finitefail} and~\ref{thm:adaptive} and
+Proposition~\ref{prop:unbounded} distinguish fixed experiments from
+adaptive ones. Theorem~\ref{thm:noise} separates intrinsic instability
+from a singular choice of coordinates.
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}p{.29\linewidth}p{.32\linewidth}p{.32\linewidth}@{}}
+\toprule
+Model & Observations & Unordered exponents\\\midrule
+Positive, regular frames & 9 points, lags 1--4 & Recovered from 36 arcs\\
+Positive, arbitrary frames & Any fixed finite list through $\pi$ & Can fail near any static BTZ representative\\
+$P,Q\ge1/2$ & 7 points, lags 1--6 & Always recovered\\
+$P,Q\ge1/2$ & At most 6 fixed points & Can fail on all proper arcs\\
+Positive, no fixed floor & Arbitrary fixed finite list & Can fail even given horizon\\
+Positive, no fixed floor & Two adaptive stages & Finite for each input\\
+\bottomrule
+\end{tabular}
+\caption{Ordinary equal-time observations at classical order. The
+positive designs use uniform grids. The endpoint lower bound permits
+arbitrary placements and excludes a separate whole-boundary reading.}
+\label{tab:design}
+\end{table}
+
+\paragraph{Relation to previous work.}
+The BTZ geometry and its asymptotic symmetries
+\cite{btz,bh}, the extremal-surface prescription \cite{hrt} and the
+quotient calculation \cite{max,plateau} supply the gravitational inputs.
+Sheikh-Jabbari and Yavartanoo \cite{exc,orbit} give the Hill bilocal,
+the relation of excitation entropy to geometry, and the Floquet
+description of orbit invariants. Varying a null endpoint independently
+recovers a chiral stress by saturated QNEC \cite{qnec}. Integral geometry
+\cite{czech} and covariant inversion in stationary homogeneous metrics
+\cite{chae} address different reconstruction problems. Chae also
+establishes invariance of equal-time data under reversal of the shift
+in the homogeneous setting. We retain arbitrary smooth boundary
+graviton profiles and classify the relative chiral ambiguity from
+restricted arcs, including the sharp worst-case widths.
+
+Finite entropy patterns already encode the static BTZ horizon in the
+cluster construction of Boldis and L\'evay \cite{boldis}. Here the
+unknowns include two independent, inhomogeneous chiral profiles, and
+the goal is recovery of both holonomy invariants. Split
+cross ratios and their norms are familiar in anti-de Sitter geometry
+\cite{mv}. Particularly close is the monodromy formula for a twisted
+polygon given its cross ratios by Arnold, Fuchs, Izmestiev and
+Tabachnikov \cite{afit}. We use that formula explicitly. The measured
+products supply neither chiral polygon separately. Our finite question
+is which ordinary minimal arcs suffice to recover their joint invariants,
+even when some of the two polygons' local cross ratios agree. The contributions claimed here are the exact restricted-data ambiguity,
+sharp width and crossover laws, and rank-independent finite recovery
+with a matching fixed-endpoint obstruction.
+The geometric dictionary, projective methods and individual trace
+formula are prior results.
+
+
+\section{The geometric model}\label{sec:model}
+Fix a cylinder of period $T=2\pi$, dimensionless time $t$,
+$x^\pm=t\pm\phi$ and one oriented, conformally marked boundary.
+Write on $t=0$
+\[
+ P(u)=L_+(u),\qquad Q(u)=L_-(-u),\qquad s=P+Q,\quad d=P-Q.
+\]
+Throughout the physical results we assume smooth positive periodic
+potentials, equal known chiral central charge $c$, vacuum Einstein
+gravity with AdS radius $\ell$, the ordinary nonextremal two-sided BTZ
+descendant filling and the leading classical HRT law. Each exception
+is specified explicitly. An arc means a lift $u<v<u+T$ modulo common
+translation by $T$. A direct branch joins the indicated lifts.
+An observation is the ordinary entropy of this arc, with fixed
+subtraction convention, never a request for a winding geodesic.
+
+For either potential $R$ use the kernel
+$\partial_v^2K_R=R(v)K_R$, $K_R(u,u)=0$,
+$\partial_v K_R(u,u)=1$. Set $F(u,v)=K_P(u,v)K_Q(u,v)$.
+In a common dimensionless radial convention, the Ba\~nados metric is \cite{orbit}
+\[
+ \ell^{-2} ds^2=d\rho^2-
+ (e^\rho dx^+-e^{-\rho}L_-(x^-)dx^-)
+ (e^\rho dx^--e^{-\rho}L_+(x^+)dx^+),
+\]
+with symmetric products. We take $2\pi\langle T_{\pm\pm}\rangle=cL_\pm/6$
+including the cylinder Casimir term and $c=3\ell/(2G_3)$.
+These are Brown--Henneaux boundary conditions for Einstein gravity.
+In the locally uniformizing patch a real solution pair $p=(p_1,p_2)$
+of unit Wronskian yields $f=p_2/p_1$, $f'=1/p_1^2$ and
+$\{f,u\}=-2P$, where braces denote the Schwarzian derivative.
+Indeed $f''/f'=-2p_1'/p_1$ gives the last identity. The bilocal
+$(f(v)-f(u))/\sqrt{f'(u)f'(v)}$ equals
+$\det[p(u),p(v)]$ where the chart has no pole. The determinant extends
+smoothly across chart changes. Reflection of the right argument
+reverses the Wronskian, so reverse one right solution sign as well.
+The product of the two resulting determinants is positive near the diagonal.
+
+In the Poincar\'e patch the regulated spacelike length satisfies
+\[
+  D_{\rm geo}/\ell=\log(|\Delta x^+\Delta x^-|/(z_1z_2))+o(1)
+\]
+as the radial cutoffs vanish at fixed endpoints. This follows
+by expanding the hyperbolic distance formula
+$\cosh(D_{\rm geo}/\ell)=1+[(z_1-z_2)^2-\Delta x^+\Delta x^-]/(2z_1z_2)$.
+The leading radial coordinate at each endpoint transforms by the square
+root of the two chiral derivatives. Substituting the determinants and
+the HRT law $S=D_{\rm geo}/(4G_3)$ gives \cite[Eqs.~(12)--(20)]{exc}
+\begin{equation}\label{eq:dict}
+ F(u,v)=\epsilon_u\epsilon_v\,e^{6S(u,v)/c}                       
+\end{equation}
+on a positive direct branch. Here $\epsilon_u,\epsilon_v$ are the marked frame cutoffs. The identity means the cutoff-independent limit of the right side at fixed endpoints, with a fixed additive convention. All diagonal limits below follow that limit. Global identification and competing branches
+are separate input. Absolute values alone on arbitrary patches do not
+provide signed kernels. At a freely varied null endpoint the Hill equation
+on the corresponding factor gives
+$S''+6(S')^2/c=cL_\pm/6$ in a constant cutoff frame.
+This is the established saturated QNEC calculation \cite{qnec}. The restriction
+to a single time slice removes that independent derivative.
+
+For a real potential $V$ put
+\[
+ A_V(y,x)=\mathcal P\exp\int_x^y
+ \begin{pmatrix}0&1\\ V(z)&0\end{pmatrix}dz,\qquad
+ M_V(x)=A_V(x+T,x),\qquad \Delta_V=\operatorname{tr}M_V(x).
+\]
+Later factors multiply on the left. The action is on $(\psi,\psi')^t$.
+Thus $K_V(x,y)=(A_V(y,x))_{12}$. The determinant of $A_V$ is one,
+composition is by multiplication, and changing the base point conjugates
+$M_V$. The natural minus coordinate runs backwards on a positive
+spatial circuit. With $R=\operatorname{diag}(1,-1)$,
+$M_Q(0)=R M_{L_-}(0)^{-1} R^{-1}$.
+For $\Delta_V>2$ let $\tau(V)=\operatorname{arcosh}(\Delta_V/2)$ and
+$\kappa_V=\tau(V)/T$.
+
+
+\subsection{Uniformization and homology}
+For $V>0$ the two fundamental columns starting at the identity are
+strictly positive after any positive distance, by the integral
+equation. Both diagonal entries exceed one. The Perron eigenvector
+gives a positive increasing Floquet solution $p_+$ with multiplier
+$e^{\tau(V)}$. Reversing the independent variable gives a positive
+decreasing solution $p_-$ with multiplier $e^{-\tau(V)}$.
+Quasiperiodicity extends the strict inequalities to the whole line.
+Writing $\kappa=\kappa_V$, the function
+$f=(2\kappa)^{-1}\log(p_+/p_-)$ has $f'>0$ and $f(x+T)=f(x)+T$.
+The Schwarzian chain rule and the unit initial derivative give
+\begin{equation}\label{eq:uniform}
+ V=\kappa^2 f'^2-\tfrac12\{f,x\},\qquad
+ K_V(x,y)=\frac{\sinh(\kappa(f(y)-f(x)))}
+ {\kappa\sqrt{f'(x)f'(y)}}.
+\end{equation}
+This constructs the boundary maps of a BTZ representative, using
+$-f_Q(-x^-)$ in the minus coordinate. Conversely these formulas hold
+for all increasing degree-one smooth diffeomorphisms of a positive
+constant representative, including those giving some negative $V$.
+
+For clarity, the geometric inputs are the BTZ quotient and the
+homologous extremal-surface law. Impose spacelike homology in
+the globally hyperbolic two-exterior development with the AdS
+boundary conditions, excluding extensions through a Cauchy horizon.
+The inner radius below is a holonomy invariant. No inner bifurcation
+curve is admitted as a competing surface. In the convention of Maxfield
+(\cite[Sec.~3.1]{max}), $r_+/\ell=\kappa_P+\kappa_Q$,
+$r_-/\ell=\kappa_Q-\kappa_P$ with signed $r_-$. Thus the bifurcation
+circle has entropy $S_H=2\pi r_+/(4G_3)=cH/6$, where $H=\tau(P)+\tau(Q)$. We call $6S/c$ the reduced entropy. For an oriented arc $I$
+from $x$ to $y$ with $0<y-x<T$, let $S_{\rm dir}(I)$ be the direct entropy given
+by \eqref{eq:uniform} and \eqref{eq:dict}. The same-side image lengths are obtained
+by adding $nT$ to \emph{both} increasing increments of $f_P,f_Q$.
+Each increment belongs to $(0,T)$, so every image is spacelike on
+the cover. The endpoint cutoff factors are common to all images.
+The zero image is the direct geodesic. The $-1$ image has the length
+of the complementary geodesic and requires the bifurcation circle
+by homology \cite{max,plateau}. These are the usual two admissible exterior configurations,
+carried along by the conformal maps. See also \cite[Sec.~7.2.2]{jm} for the transformed static comparison. All other images increase both
+absolute increments relative to the zero or $-1$ image, so none can improve the minimum. In particular any image with index
+$\le-2$ has both absolute increments greater than $T$ and hence
+longer length than the direct surface even before homology costs. Hence
+\begin{equation}\label{eq:competition}
+ S(I)=\min\{S_{\rm dir}(I),S_{\rm dir}(I^c)+S_H\}.
+\end{equation}
+This step uses the specified filling. No marked nonminimal length
+appears in the observations.
+
+The asymptotic charges are $E\ell=(c/6)(\bar P+\bar Q)$ and
+$J=(c/6)(\bar Q-\bar P)$ with normalized spatial averages and the
+above angular momentum convention. The BTZ representative uses
+$\kappa_P^2,\kappa_Q^2$ in place of these averages, generally changing
+both charges.
+The constant pair encodes orbit invariants \cite{orbit}.
+A global exchange at fixed orientation reverses the signed angular
+charge and preserves the two absolute radii. The HRT comparison assumes
+the indicated topology. The exterior stress alone need not select
+that topology.
+\begin{lemma}[Sharp uniform direct range]\label{lem:margin}
+Let $P,Q\ge k^2$ for some $k>0$. Every arc of length
+\[
+  h<h_k:=T-\frac{1}{2k}\log\frac{2}{1+e^{-2kT}}
+\]
+is strictly direct. In reduced units the advantage of the direct
+surface over its competitor is at least
+\begin{equation}\label{eq:margin}
+  2\log\frac{e^{kT}\sinh(k(T-h))}{\sinh(kh)}.
+\end{equation}
+Equality in this bound holds at $P=Q=k^2$, which ties at $h_k$.
+\end{lemma}
+\begin{proof}
+For either potential $V$, write $A=A_V(y,x)$ on the arc and
+$B=A_V(x+T,y)$ on the complement. Put $a=kh$, $b=k(T-h)$.
+By the positive integral series, all entries dominate their values
+for $k^2$. The Wronskian of $K_{k^2}$ and $K_V$ in the second
+variable starts at zero and has derivative $(V-k^2)K_{k^2}K_V\ge0$.
+Hence $A_{22}/A_{12}\ge k\coth a$. Reversing the potential replaces
+$A$ by $\operatorname{diag}(1,-1) A^{-1}\operatorname{diag}(1,-1)$,
+giving $A_{11}/A_{12}\ge k\coth a$. The determinant then yields
+$A_{21}/A_{12}\ge k^2\coth^2 a-1/A_{12}^2\ge k^2$.
+Consequently
+\[
+ \frac{\operatorname{tr}(BA)}{A_{12}}
+ \ge 2k(\cosh b\coth a+\sinh b)
+ =\frac{2k\cosh(kT)}{\sinh a}.
+\]
+As $\tau=\tau(V)\ge kT$ by comparison,
+$e^\tau=\operatorname{tr}(BA)/(1+e^{-2\tau})$. Using
+$B_{12}\ge \sinh b/k$ gives
+\[
+ \frac{A_{12}}{e^\tau B_{12}}\le
+   e^{-kT}\frac{\sinh a}{\sinh b}.
+\]
+Multiply for the two sectors and use \eqref{eq:competition}.
+Solving for equality in the constant case gives $h_k$.
+In particular $h_k>\pi$ and $h_k\downarrow\pi$ as $k\downarrow0$.
+\end{proof}
+
+The constant example has the familiar static switch \cite[Eq.~(4.12)]{shadow}. The branch crossover therefore varies even among homogeneous solutions.
+The information threshold proved next is independent of this crossover.
+
+
+\section{Exact ambiguity on one time slice}\label{sec:local}
+The product $F$ is symmetric on the lifted line, since each factor is
+antisymmetric. When taking endpoint derivatives we use open data
+rectangles on this line. Diagonal limits use smooth continuation.
+\begin{theorem}[Observable difference and local reconstruction]\label{thm:det}
+Let $P,Q$ be smooth real potentials. For $R=P,Q$ let $K_R(u,v)$ solve
+$\partial_v^2K_R=R(v)K_R$, $K_R(u,u)=0$, $\partial_v K_R(u,u)=1$.
+Write $F=K_PK_Q$ on the unwrapped branch. Then
+\begin{equation}\label{eq:jet}
+ \boxed{\quad \det\left[\partial_u^i\partial_v^j F(u,v)\right]_{i,j=0}^3
+           =16\,d(u)d(v).\quad}                                    
+\end{equation}
+On every open interval with all pairs available, the data determine
+the restrictions of $(P,Q)$ up to one exchange, including through arbitrarily flat
+coincidences. For all arcs of length $<a$, $0<a\le\pi$, join two
+points of $\{d\ne0\}$ when their circular distance is $<a$. The complete
+ambiguity in the ordered smooth potentials is one independent sign per
+graph component. For an empty graph there is just one ordered pair.
+This conclusion assumes the product branch throughout the observed arcs.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:det}]
+Let $q$ denote a unit Wronskian pair for $Q$, let
+$w=p\otimes q$ and let $\mathcal J=\varepsilon\otimes\varepsilon$ for the
+two-dimensional determinant form $\varepsilon$. Then
+$F(u,v)=w(u)^t\mathcal J w(v)$, with $\det\mathcal J=1$ and signature $(2,2)$.
+Use at each point the unit-volume up to sign basis
+$w,p'\otimes q,p\otimes q',p'\otimes q'$. The next three columns are
+\[
+ w'=(0,1,1,0)^t,\quad
+ w''=(s,0,0,2)^t,\quad
+ w'''=(s',s+2Q,s+2P,0)^t.
+\]
+Thus $\det[w,w',w'',w''']$ in this basis is $-4d$.
+The two constant orientation signs cancel when multiplying the determinants
+at $u,v$. This proves \eqref{eq:jet}.
+
+For centred arcs, Taylor expansion gives
+\begin{equation}\label{eq:series}
+ Y_h(x)=\frac{F(x-h/2,x+h/2)}{h^2}
+ =1+\frac{s}{6}h^2+
+ \left(\frac{s''}{240}+\frac{s^2}{90}-\frac{d^2}{360}\right)h^4+O(h^6).
+\end{equation}
+Indeed, at the left endpoint the ODE gives
+\[
+ K_R(u,u+h)/h=1+R h^2/6+R'h^3/12+(R''/40+R^2/120)h^4+O(h^5).
+\]
+Substitution of $u=x-h/2$ gives the centred coefficients $R/6$
+and $R''/240+R^2/120$. Reversing the interval proves evenness. Hence $s$ and $d^2$
+are known. Formula \eqref{eq:jet} transports the sign of a nonzero $d$ across every
+observed edge. Conversely the components are separated by gaps of at
+least $a$, so there are finitely many. Flipping the sign on a component
+keeps $d$ smooth, since any boundary separating different choices abuts
+an open zero gap. Every observed arc contains nonzero values of at most
+one component. The potentials there are either unchanged or interchanged
+on the entire arc. The initial-value kernel on the arc is unaffected
+as a product. For an open window with every pair measured, the nonzero
+set is a complete graph. These arguments also prove the degenerate case.
+\end{proof}
+
+
+The graph mechanism is related to connected-component phase recovery
+in other measurement problems \cite[Theorem~5.1.13]{bart}. The
+specific issue here is why the entropy gives the products, and why
+no further comparisons survive on the allowed arcs. In particular
+one isolated extra reading does not provide the derivatives of a
+two-variable function.
+\begin{theorem}[Sharp angular aperture]\label{thm:aperture}
+Suppose $P,Q$ are smooth, periodic and everywhere positive. They admit
+the specified descendant filling. Every equal-time arc of length
+$h\le\pi$ is strictly on its direct branch. All ordinary single-interval
+entropies with $0<h<\pi$ determine the unordered pair of functions,
+their marked Hill transports up to exchange, and the horizon entropy
+\[
+ S_H=\frac{c}{6}H,\qquad H=\tau(P)+\tau(Q).
+\]
+Every fixed smaller aperture fails, even with $s=2$ everywhere and
+zero total angular momentum. Theorem~\ref{thm:width} quantifies the failure.
+For general degree-one descendants, allowing both complementary arcs of
+every endpoint pair suffices even when the direct branch switches.
+\end{theorem}
+
+
+\begin{proof}
+The construction in Section~\ref{sec:model} gives the required
+representative. By compactness the positive pair has a positive
+common floor. Lemma~\ref{lem:margin} gives strict direct dominance
+through the semicircle.
+Apply Theorem~\ref{thm:det}. Every non-antipodal pair is
+available on its shorter arc, and continuity supplies the antipodal
+products. If $d$ is nonzero anywhere this fixes every relative sign.
+
+For general descendants compare $S(I)$ and $S(I^c)$. The lesser value
+is strictly direct for its own arc since $S_H>0$. At equality both
+are strictly direct. In a neighborhood use the same selected arc,
+even if the two entropies reverse order there. This yields a smooth
+direct germ at each endpoint pair, enough for \eqref{eq:jet} with either order
+of endpoints. Short arcs supply the diagonal data. This proves
+sufficiency. The sharpness construction is given in Theorem~\ref{thm:width}.
+\end{proof}
+
+
+\paragraph{Additional information.}
+For a nonzero analytic $d$ the nonzero set is dense, hence connected
+in the comparison graph at every positive aperture. More generally the
+graph itself gives the test. For a disconnected graph, enumerate the
+remaining sign choices modulo overall reversal, integrate the Hill
+equations and evaluate \eqref{eq:competition} for each proposed new arc.
+A list resolves the desired observable precisely when every two
+candidates with different values are separated by at least one entry.
+Equivalently one must cover these candidate pairs by the separating
+sets of the added arcs. Edge counts alone miss comparisons that
+combine several sign choices in one number.
+
+Equal-time data cannot distinguish a global exchange. Once only this
+exchange remains, one sign bit of momentum density at a known point
+with $d\ne0$ is necessary and sufficient in the binary sense. Alternatively
+tilt a small centred interval by taking time increment $vh$ and spatial
+increment $h$, $0<|v|<1$. The product divided by $(1-v^2)h^2$ has
+quadratic coefficient $[(1+v)^2P+(1-v)^2Q]/6$. The two predictions
+differ for all sufficiently small $h$ at such a point. There is no
+ordering to resolve if $d=0$ everywhere.
+
+
+\section{How much horizon information can be hidden?}\label{sec:global}
+Fix an integer $r\ge0$. Use the class of smooth periodic $P,Q$ taking
+values in $[1/2,2]$, with all derivatives of orders $1$ to $r$ bounded
+in absolute value by one. For $0<\delta<\pi$ let $W_r(\delta)$ be the
+supremum of $|H-\widetilde H|$ for pairs of models with identical ordinary
+entropy on \emph{all} arcs of length $<\pi-\delta$. Write
+$W_r^{\mathrm{match}}$ when they must also have equal $J$, allowed to vary
+between comparisons, and $W_r^0$ when both must have $J=0$.
+
+\begin{theorem}[Sharp residual widths]\label{thm:width}
+As $\delta\downarrow0$, with constants allowed to depend on $r$,
+\begin{align*}
+ W_r(\delta)&\asymp \delta^{2r+2},&
+ W_r^{\mathrm{match}}(\delta)&\asymp \delta^{2r+3},&
+ W_r^0(\delta)&\asymp \delta^{2r+4}.
+\end{align*}
+If $|J|/c$ is bounded below by a fixed positive number, the ambiguity
+in $H$ vanishes for sufficiently small $\delta$. For the unrestricted
+and zero-spin lower bounds one can fix $s=2$ throughout.
+\end{theorem}
+
+\begin{proof}
+Equal short data give the same $s$ and $d^2$. Write the two models as
+\[
+ (V+X+Y,V-X-Y),\qquad (V+X-Y,V-X+Y),
+\]
+where $V=s/2$, $X=(d+\tilde d)/4$ and $Y=(d-\tilde d)/4$.
+Then $XY=0$. By \eqref{eq:jet} every point of the support of $X$ is at circular
+distance at least $\pi-\delta$ from every point of the support of $Y$.
+If either vanishes identically, $H$ is unchanged. Otherwise each is
+confined to an arc of length $2\delta$ opposite any fixed support
+point of the other. The derivative bounds and integration from the
+zero side of such an arc give
+$\|X\|_1+\|Y\|_1=O_r(\delta^{r+1})$.
+This also forces $|J|/c=O_r(\delta^{r+1})$. When the charges match,
+$\int Y=0$, so $Y$ has a primitive $Y_0$ supported in that same arc
+with $\|Y_0\|_1=O_r(\delta^{r+2})$. At zero spin this holds for $X$ too.
+
+To control the nonlinear invariant, integrate on the entire parameter
+square. All intermediate potentials stay in the band by convexity.
+\begin{equation}\label{eq:double}
+ H-\widetilde H=\int_{-1}^1\!\!\int_{-1}^1
+ D^2\tau(V+aX+bY)[X,Y]\,da\,db .
+\end{equation}
+For $x<y<x+T$, write $U(x)=K_V(x,x+T)$. The kernel of $D^2\tau(V)$ is
+\begin{equation}\label{eq:hessian}
+ G_V(x,y)=g'(\Delta_V)K_V(x,y)K_V(y,x+T)
+             +g''(\Delta_V)U(x)U(y),\qquad
+ g(z)=\operatorname{arcosh}(z/2).
+\end{equation}
+Indeed, differentiate the ordered transfer integral, as in the monodromy variation of \cite[Prop.~2.1]{bst}. Inserting the
+matrix $e_2 e_1^t$ once in the trace and cycling the factors gives
+$U(x)$. Inserting it at two ordered positions gives
+$K_V(x,y)K_V(y,x+T)$, extended symmetrically for the other order.
+Thus $D\tau(V)[Z]=g^\prime(\Delta_V)\int_0^T U(x)Z(x)\,dx$. The chain rule gives \eqref{eq:hessian}. The ordered series converges
+absolutely and is analytic in bounded perturbation parameters.
+On separated supports, $G_V,\partial_xG_V,\partial_yG_V$ and
+$\partial_x\partial_yG_V$ are uniformly bounded. Indeed
+$\partial_x K_V,\partial_y K_V,\partial_x\partial_y K_V$ are respectively
+$-A_{11},A_{22},-A_{21}$ for $A=A_V(y,x)$. Transfer bounds follow
+from the integral equation and $\Delta_V\ge2\cosh(T/\sqrt2)$ by
+positive comparison. The same expressions vary continuously in the
+$L^1$ norm of the potential, uniformly on the separated arcs, by
+variation of constants. Thus integrating by parts once for each
+available zero-mean profile in \eqref{eq:double} gives the three
+upper bounds.
+
+For sharpness let $b$ be a nonnegative smooth bump of integral one
+supported in $(-1/4,1/4)$. Near $z=0,\pi$ use the periodic profiles
+\[
+ B_z(x)=\alpha\delta^r b((x-z)/\delta),\qquad
+ C_z(x)=\alpha\delta^r b'((x-z)/\delta),
+\]
+with $\alpha>0$ fixed sufficiently small depending on $r,b$. No
+permitted arc can meet both supports, so the two models above give
+identical observations. At $V=1$ the kernel is
+\[
+ G_1(x,y)=-\frac{\cosh(T-2(y-x))}{4\sinh T},\qquad
+ \partial_x\partial_yG_1(x,y)=\frac{\cosh(T-2(y-x))}{\sinh T}.
+\]
+Take $X=B_0,Y=B_\pi$ for the unrestricted case, and
+$X=C_0,Y=C_\pi$ for the zero-spin case. The compact primitives of
+$C_z$ are $\delta B_z$. Every intermediate potential approaches one
+in $L^1$, including for $r=0$. Evaluating \eqref{eq:double} with zero
+or two integrations by parts gives leading coefficients
+$-\alpha^2/\sinh T$ and $4\alpha^2/\sinh T$, respectively, at the
+claimed powers. This proves failure at every smaller aperture by
+choosing $\delta$ sufficiently small. A nonzero horizon gap entails
+different unordered pairs of monodromy traces.
+
+For matched charges take $X=B_0,Y=C_\pi$. A nonconstant background is
+useful since $\partial_yG_1(0,\pi)=0$. Use \eqref{eq:uniform} with
+$\kappa=1$ and $f(x)=x+\eta(\cos(2x)-1)$ for small fixed nonzero $\eta$,
+leaving strict slack in all bounds. Under this fixed map perturbations
+of the constant potential pull back with multiplier $f'^2$, and the
+monodromy is conjugated by the periodic change of frames. Changing
+variables in the Hessian therefore gives
+\[
+ G_V(x,y)=\frac{G_1(f(x),f(y))}{f'(x)f'(y)} .
+\]
+In particular $\partial_yG_V(0,\pi)=4\eta G_1(0,\pi)\ne0$.
+One integration by parts gives leading coefficient
+$-4\alpha^2\partial_yG_V(0,\pi)$ at order $\delta^{2r+3}$.
+Both models have the same angular momentum, which tends to zero.
+\end{proof}
+
+For absolute loss the worst optimal error from these exact readings is
+half the corresponding width. The lower bound follows from a pair
+of indistinguishable models. Taking the midpoint of the infimum and
+supremum on each data fibre attains it. This is an information bound
+with no computational or statistical guarantee.
+
+\begin{theorem}[Sharp width of the inner radius]\label{thm:inner}
+Replace $H$ by $D=|\tau(P)-\tau(Q)|=T|r_-|/\ell$ in the three
+widths of Theorem~\ref{thm:width}, and denote the results by $U$.
+Then
+\[
+ U_r\asymp\delta^{r+1},\qquad
+ U_r^{\mathrm{match}}\asymp U_r^0\asymp\delta^{r+2}.
+\]
+The same three orders hold for either sorted exponent and for the
+unordered pair in the optimal maximum matching distance.
+\end{theorem}
+\begin{proof}
+Write $L_V(Z)=\tau(V+Z)-\tau(V-Z)$. For the two models we compare
+$|L_V(X+Y)|$ and $|L_V(X-Y)|$. The reverse triangle inequality
+bounds their difference in absolute value by the change of the
+signed functional. Integrate along $X+tY$ for $-1\le t\le1$.
+The two first-variation densities in the integrand are of the form
+\[
+   q_R(x)=g'(\Delta_R)K_R(x,x+T).
+\]
+They and their first spatial derivatives are uniformly bounded
+by the same transfer estimates. Hence the width is $O(\|Y\|_1)$
+or $O(\|Y_0\|_1)$ when $\int Y=0$. Exchanging the roles of the
+two profiles after reversing an overall sign also gives the bound
+with $X$ whenever the analogous cancellation is available.
+
+For the free lower bound use $V=1$, $X=B_0$, $Y=B_\pi$ as before.
+Here $q_1=1/2$. Integrating the first variation gives
+$L_V(X\pm Y)=\alpha(1\pm1)\delta^{r+1}+o(\delta^{r+1})$.
+For both charge constraints use the nonconstant $V$ of the preceding
+proof and $X=C_0$, $Y=C_\pi$. Equation~\eqref{eq:uniform} gives
+$q_V=1/(2f')$, so $q'_V(0)=q'_V(\pi)=2\eta$. With one integration by
+parts,
+\[
+ L_V(X\pm Y)=-4\eta\alpha(1\pm1)\delta^{r+2}
+                    +o(\delta^{r+2}).
+\]
+In each calculation use
+$L_V(Z)=\int_{-1}^1D\tau(V+tZ)[Z]\,dt$.
+The densities converge in $C^1$ uniformly in $t$ by the $L^1$
+transfer estimate, justifying the little-oh errors even for $r=0$.
+Taking absolute values leaves a nonzero leading difference.
+Finally the sorted $\tau$'s are $(H\pm D)/2$. The corresponding
+width of $H$ is of strictly smaller order in every case.
+\end{proof}
+
+Thus a state can have zero total angular momentum and a strictly
+positive invariant splitting. Its boundary graviton contribution
+matters even at fixed local energy density across a comparison.
+
+\subsection{The crossover toward a parabolic representative}
+The positive floor matters to all three horizon powers. We can
+allow it to approach zero at any rate. The cold witnesses in this
+result concern a specified classical filling only and can approach
+the massless BTZ limit. The result is not a fixed-outer-radius
+near-extremality theorem: that would require additional constraints on $H$.
+
+\begin{theorem}[Uniform dependence on the lower bound]\label{thm:floor}
+Use the same derivative constraints and upper bound, but impose
+$P,Q>0$ and $P,Q\ge\nu$ with $0\le\nu\le1/2$. Write $W_{r,\nu}$
+for the resulting widths. Put $m_0=\delta^{r+1}$ and $b=\nu+m_0$.
+Uniformly for small $\delta$,
+\begin{equation}\label{eq:crossover}
+\boxed{\begin{aligned}
+ W_{r,\nu}&\asymp m_0^2 b^{-3/2},\\
+ W_{r,\nu}^{\mathrm{match}}&\asymp \delta m_0^2 b^{-1/2},\\
+ W_{r,\nu}^0&\asymp \delta^2 m_0^2 b^{-1/2}.
+\end{aligned}}
+\end{equation}
+For $D$ the free width is $\asymp m_0 b^{-1/2}$ and both constrained
+widths are $\asymp\delta m_0$. Constants may depend on $r$.
+\end{theorem}
+\begin{proof}
+Put $M=\int_0^T R$ for an intermediate potential $R$ in the square
+of \eqref{eq:double}. For $0<R\le2$, expansion about the zero potential gives
+\[
+ \Delta_R=2+TM+O(M^2),\quad \Delta_R-2\ge TM,\qquad
+ U_R=T+O(M),\quad U_R'=O(M).
+\]
+Here $U_R(x)=K_R(x,x+T)$ and $U_R'=A_{22}-A_{11}$ for the period
+transfer. The first insertion gives $TM$ in the trace and the higher
+terms are nonnegative, bounded by the exponential series in $CM$
+starting at degree two. Endpoint derivatives of separated transfer
+factors retain the same control since they are transfer entries.
+Thus $g'\asymp M^{-1/2}$ and $-g''\asymp M^{-3/2}$ on this bounded
+mass range. By \eqref{eq:hessian},
+\[
+ |G_R|\lesssim M^{-3/2},\qquad
+ |\partial_yG_R|+|\partial_x\partial_yG_R|\lesssim M^{-1/2},
+ \qquad |q_R'|\lesssim\sqrt M .
+\]
+
+If either profile vanishes both invariants agree. Henceforth assume both are nonzero.
+Write $a_1=\|X\|_1$, $a_2=\|Y\|_1$, both $O_r(m_0)$.
+For $\nu\ge m_0$ the free bound follows from $M\ge T\nu$
+and \eqref{eq:double}. For $\nu<m_0$, the trace is uniformly
+Lipschitz in $L^1$ by the bounded insertion formula and $g$ is
+half-H\"older on the compact trace range including two. Changing
+one profile costs $O(\sqrt{m_0})$ in each $\tau$. The free bound for
+$D$ follows in the same regimes using $q_R$ or half-H\"older
+continuity. For constrained $D$ use $q_R'$ and the primitive of $Y$.
+
+For constrained $H$, the four corners imply $V\ge\nu+|X|+|Y|$.
+For square parameters $s,t$ we have
+\[
+ M\ge T\nu+(1-|s|)a_1+(1-|t|)a_2 .
+\]
+Integrating $M^{-1/2}$ over the square costs at most
+$C/\sqrt{\nu+\max(a_1,a_2)}$ by integrating first in the variable
+with larger mass, assuming both profiles nonzero. After the applicable
+integrations by parts this multiplies $C\delta^j a_1 a_2$ with $j=1,2$.
+The quotient $w^2/\sqrt{\nu+w}$ increases in $w$, proving the bounds.
+
+\textit{Uniform witnesses.}
+It suffices to treat $b$ below a sufficiently small fixed constant.
+For larger $b$ the preceding band witnesses remain admissible and
+give the needed orders. Use the same bumps and dipoles $B_z,C_z$
+as before. Let $E_z$ be translates of a nonnegative smooth
+envelope supported in $|x-z|<\delta/3$ dominating $|B_z|+|C_z|$,
+obtained by scaling a fixed cutoff with amplitude a constant times
+$\alpha\delta^r$. Choose a smooth probability density $\psi$ near
+$\pi/2$ and set
+\[
+ V=\nu+b(1+\psi)+E_0+E_\pi.
+\]
+Take $\alpha$ small depending only on the fixed shapes and $r$, then
+$b$ small. The bounds through order $r$ have slack, all potentials
+are positive and above the floor, and $M\asymp b$ throughout the square.
+The common background preserves exact short-arc agreement.
+
+For $x$ near $0$ and $y$ near $\pi$ in the two support arcs,
+write $J_R(x,y)=K_R(x,y)K_R(y,x+T)$. At $R=0$ this is
+$(y-x)(T-y+x)$, hence
+$\partial_y J_R=O(\delta+b)$ and
+$\partial_x\partial_y J_R=2+O(b)$ by the endpoint formulas.
+With $[t-y]_T\in[0,T)$ the positive residue,
+\[
+ U'_R(y)=\int_0^T(2[t-y]_T-T)R(t)\,dt+O(M^2).
+\]
+Indeed the one-insertion term in $U_R(y)$ has kernel
+$[t-y]_T(T-[t-y]_T)$, continuous at the cut. The derivative
+also follows by expanding $A_{22}-A_{11}$. The constant part of
+$V$ contributes zero to this integral. The $\psi$ term contributes
+at least $c_0 b$ for some $c_0>0$ by its position, while all
+localized terms together cost $O(\alpha m_0)$. Thus $U'_R(y)\gtrsim b$.
+The two terms of \eqref{eq:hessian} now give uniformly
+\[
+ -G_R\asymp b^{-3/2},\qquad
+ -\partial_yG_R\asymp b^{-1/2},\qquad
+ \partial_x\partial_yG_R\asymp b^{-1/2}.
+\]
+In the middle estimate $g'\partial_yJ_R$ is smaller by
+$O(\delta+b)$, and in the last the product term $g''U'_R(x)U'_R(y)$
+costs only $O(\sqrt b)$. Use respectively two bumps, a bump and a dipole,
+or two dipoles. Their nonnegative bumps and compact primitives
+have masses $\alpha m_0$ and $\alpha\delta m_0$. The fixed signs
+after integration by parts on the whole square give \eqref{eq:crossover}.
+
+For free $D$ use equal bumps and a $\pi$-periodic background obtained
+by dropping $\psi$. Opposite signs give zero splitting by translation
+through $\pi$. Equal signs give splitting $\gtrsim m_0/\sqrt b$ by
+integration of $q_R\asymp b^{-1/2}$. For the constrained lower bounds
+on $D$ use Theorem~\ref{thm:inner} unchanged.
+\end{proof}
+
+
+\subsection{One extra entropy can distinguish exponentially many horizons}
+
+\begin{proposition}[A sparse comparison in an explicit class]\label{prop:many}
+For each $k\ge2$ there are smooth positive models with $s=2$, $J=0$
+and a common short-arc data set admitting exactly $2^{k-1}$ unordered
+reconstructions, all with distinct horizon entropy. One fixed extra
+ordinary entropy distinguishes them all.
+\end{proposition}
+\begin{proof}
+Choose an aperture $a>0$ sufficiently small for $k$ disjoint smooth
+nonnegative nonzero bumps $b_i$ inside $(0,1)$, each of support diameter
+$<a$, with successive gaps $>a$. Put
+$Z_\sigma=\sum_i \sigma_i t_i b_i'$ with signs $\sigma_i=\pm1$ and
+positive weights $t_i$. Use the pair $1\pm\lambda Z_\sigma$ for a
+sufficiently small common positive $\lambda$. Theorem~\ref{thm:det}
+gives precisely the stated count for observations of length $<a$.
+Consider the two functionals $\tau(V)$ and $\log K_V(0,1)$.
+For the latter, two ordered insertions and the derivative of the
+logarithm give the Hessian kernel at $V=1$, for $0<x<y<1$,
+\[
+ -\frac{\sinh^2(x)\sinh^2(1-y)}{\sinh^2(1)} .
+\]
+Its mixed spatial derivative is positive, as is that of $G_1$.
+Hence for either functional $D^2[B_i,B_j]>0$ at $1$ for
+$B_i=b_i',B_j=b_j'$ with $i\ne j$, by two integrations by parts.
+Summing the functional over the two chiralities cancels the odd
+Taylor terms. The quadratic coefficient is $D^2[Z_\sigma,Z_\sigma]$.
+Any two sign words inequivalent under total reversal differ in a
+pairwise sign product. Their quadratic coefficients differ by a
+nonzero polynomial in the $t_i$. Choose weights outside the finite
+union of zero sets for both functionals, then take $\lambda$ small
+enough for all the strict differences. Since $1<\pi$, the extra
+entropy on $(0,1)$ is strictly direct. With no extra reading,
+the short data leave all these horizons indistinguishable.
+\end{proof}
+
+The comparison is exact given the continuum of short readings. It is
+minimal in number of additional scalar entropies on this family.
+There is no uniform separation as $k$ grows. Keeping the potentials
+in the fixed band makes the range of the extra reduced entropy bounded
+at fixed cutoff, so some two readings differ by $O(2^{-k})$.
+
+\section{Finite determination of black-hole invariants}\label{sec:finite}
+\subsection{The four-point construction}
+The split Gram representation gives a particularly short formula on
+regular data. The following two methods recover invariants conditional
+on the geometric model. Neither is a test of general state realizability.
+\begin{theorem}[A finite cyclic measurement of holonomy]\label{thm:chain}
+Let $u_{j+m}=u_j+T$ be an increasing marked grid with $m\ge9$.
+Measure the $4m$ intervals $(u_j,u_{j+k})$, $1\le k\le4$,
+$0\le j<m$. Assume positive direct branches on these lifts.
+For instance take equal spacing and positive potentials in the preceding
+BTZ sector. From these readings form $F_{ij}$ by \eqref{eq:dict}, set
+$F_{ii}=0$ and use symmetry and simultaneous period translation.
+For $I_j=(j,j+1,j+2,j+3)$ define
+\[
+ G_j=F[I_j,I_j],\qquad C_j=F[I_j,I_{j+1}],\qquad
+ \mathcal H=\prod_{j=0}^{m-1}G_j^{-1} C_j
+\]
+with earlier factors to the left. If every $G_j$ is nonsingular, the
+two squared traces of the chiral monodromies are the unordered roots of
+\begin{equation}\label{eq:quad}
+ X^2-\frac{(\operatorname{tr}\mathcal H)^2+4-\operatorname{tr}(\mathcal H^2)}{2}X+
+                 (\operatorname{tr}\mathcal H)^2=0.                      
+\end{equation}
+The rule is invariant under every positive endpoint rescaling
+$F_{ij}\mapsto b_i b_j F_{ij}$ with $b_{i+m}=b_i$.
+It determines the unordered two BTZ exponents on the hyperbolic
+principal sector without a specified finite-dimensional model for
+the two functions.
+\end{theorem}
+\begin{proof}
+Put $W_j=[w(u_i)]_{i\in I_j}$ with the vectors as columns. The
+Gram and cross matrices are $W_j^t \mathcal J W_j$ and $W_j^t \mathcal J W_{j+1}$.
+Thus $G_j^{-1} C_j=W_j^{-1}W_{j+1}$. These changes of frame compose
+on any segment. By periodicity the shift of the solution vectors
+is by fixed $SL(2,\mathbb R)$ matrices $M_1,M_2$, up to transpose
+or conjugation according to fundamental matrix convention. Reflection
+of the second light ray inverts its spatial monodromy up to conjugation
+and preserves trace. Thus $\mathcal H=W_0^{-1}(M_1\otimes M_2)W_0$ in vector
+convention. Put $x_i=(\operatorname{tr}M_i)^2$. Then
+$(\operatorname{tr}\mathcal H)^2=x_1x_2$ and
+$\operatorname{tr}(\mathcal H^2)=(x_1-2)(x_2-2)$. This proves \eqref{eq:quad}.
+Endpoint rescaling multiplies $W_j$ by a periodic diagonal matrix on
+the right, so changes $\mathcal H$ by conjugacy. The same proof applies to
+more general chains of four-point frames with all within-frame and
+successive cross readings. It needs no entropies for nonminimal
+winding geodesics.
+\end{proof}
+
+In particular this procedure is insensitive to local additive endpoint
+counterterms. It requires calibrated $c$ and the leading geometric entropy
+law. Arbitrary state-dependent pair corrections are not endpoint factors.
+The positive exponents are
+$\kappa_i=T^{-1}\operatorname{arcosh}(\sqrt{x_i}/2)$.
+Thus both $\kappa_1+\kappa_2$ and $|\kappa_1-\kappa_2|$ are determined.
+A long interval and its complement in the plateau phase can already
+give the sum by subtraction. Here every measured interval can be short,
+and the absolute splitting is additional information. The squared traces
+do not classify general lifted projective structures.
+
+\paragraph{When the test is nonempty.}
+For a constant unequal positive pair all consecutive equally spaced
+four-frames are nonsingular. In exponential bases the rows evaluate
+$e^{(\pm\kappa_1\pm\kappa_2)u}$, giving a Vandermonde determinant with
+four distinct nodes. This persists on an open set of nonconstant
+potentials. For a fixed admissible positive grid with equally spaced
+points, it is dense in the positive class as well. Interpolate the
+potentials linearly to a constant unequal pair. The product of the
+determinants is real analytic along this line by the Volterra series
+and nonzero at its far end. Zeros cannot accumulate at its starting point.
+
+More intrinsically, on any arc with three different projective values
+in each factor, the triple Gram determinant is twice the product of
+the three pairings and is nonzero. A fourth column is dependent exactly
+when the two projective cross ratios agree. Indeed send the first three
+rays in each factor separately to $0,1,\infty$. Their tensors span
+the symmetric matrices and a decomposable fourth belongs to this
+space precisely when its two rays coincide. If every consecutive
+four-frame is singular and triples are nondegenerate, all columns lie
+in one nondegenerate three-plane by propagation. Compute its return
+using triples in the same formula. The orthogonal line then has
+multiplier the inverse determinant of that return since the ambient
+return has determinant one. Appending that scalar again gives \eqref{eq:quad}.
+A mixture of regular and singular frames cannot simply be treated by
+pseudoinversion.
+
+
+The equal grid with $m=9$ uses 36 readings of length below $\pi$.
+The same proof with $m=8$ gives 32 if both complementary semicircles
+are allowed as distinct readings. This count has no general minimality
+claim.
+\subsection{Reconstruction across rank changes}
+
+A change of variables removes the regularity test. For a uniform grid
+the largest measured angle is at most $\pi+3T/m$.
+Here and below $F_{ij}$ is evaluated on the lifted segment between
+indices $i,j$, with simultaneous translation by $m$ allowed.
+Reducing the two indices independently would identify different arcs.
+
+\begin{theorem}[Finite recovery with arbitrary ranks]\label{thm:all}
+For $m\ge7$ put $p=\lfloor m/2\rfloor$. On any marked cyclic grid
+assume direct access to forward lags $1,\ldots,p+3$, with positive
+kernels in the principal sector. There are rational functions of these
+entries giving the sum and product of the two squared traces, with
+denominators nonzero on the full positive orthant. They are invariant
+under arbitrary positive periodic endpoint factors.
+
+In particular for $P,Q\ge1/2$ all 42 proper ordinary arcs between
+seven equally spaced points determine the two unordered exponents.
+No regularity of consecutive four-point frames is required.
+\end{theorem}
+\begin{proof}
+\textit{One chiral polygon.} We first recall the cross-ratio monodromy
+formula of \cite[Lemma 3.2 and Theorem 1]{afit} in the present indexing.
+Indices refer to the increasing lift. For one chirality set
+\[
+ a_i=K_R(u_i,u_{i+1}),\quad b_i=K_R(u_i,u_{i+2}),\quad
+ x_i=\frac{a_i a_{i+2}}{b_i b_{i+1}}.
+\]
+Write $p_i$ for the column of its two solution values.
+Taking brackets with $p_i,p_{i+1}$ gives
+$p_{i+2}=(b_i/a_i)p_{i+1}-(a_{i+1}/a_i)p_i$.
+Consequently
+\begin{align*}
+ K_R(u_i,u_{i+L})&=a_i\prod_{k=i}^{i+L-2}\frac{b_k}{a_k}\ D_{i,L},
+ \qquad D_{i,1}=D_{i,2}=1,\\
+ D_{i,L}&=D_{i,L-1}-x_{i+L-3}D_{i,L-2}\quad(L\ge3).
+\end{align*}
+Thus only $L-2$ consecutive $x$'s enter the polynomial for $L\ge2$.
+Rescale $p_i$ to $t_i p_i$ by $t_{i+2}/t_{i+1}=a_i/b_i$.
+The new recurrence has transfer $B(x_{i-1})$ with
+$B(x)=\left(\begin{smallmatrix}1&-x\\1&0\end{smallmatrix}\right)$.
+The accumulated scale is $\prod_i(a_i/b_i)=\sqrt{\prod_i x_i}$
+over one period. The scaled return is conjugate to the original
+return times this scalar, so
+\[
+ \operatorname{tr}M_R=
+ \frac{\operatorname{tr}\big(B(x_{m-1})\cdots B(x_0)\big)}
+ {\sqrt{\prod_i x_i}}.
+\]
+
+
+
+\textit{Recovering relative signs.}
+Let $x_i,y_i$ be these ratios for $P,Q$. Put
+$A_i=(x_i+y_i)/2$, $z_i=(x_i-y_i)/2$ and $D_i=F_{i,i+2}F_{i+1,i+3}$.
+The two-dimensional determinant identity gives
+$1-x_i=K_P(u_i,u_{i+3})K_P(u_{i+1},u_{i+2})/
+(b_i b_{i+1})$ in the first sector, and similarly in the second.
+Consequently
+\begin{equation}\label{eq:localratios}
+ P_i:=x_i y_i=\frac{F_{i,i+1}F_{i+2,i+3}}{D_i},\qquad
+ 2A_i=1+P_i-\frac{F_{i,i+3}F_{i+1,i+2}}{D_i}.
+\end{equation}
+The key comparison is
+\begin{equation}\label{eq:mixed}
+ \boxed{\quad z_i z_j=\frac{\det F[I_i,I_j]}{4D_i D_j}.\quad}
+\end{equation}
+For $0\le i\le j<m$ use $j$ if $j-i\le p$ and $j-m$ otherwise.
+This fixes the tie for even $m$. Use symmetry for the reversed entry. Thus no entry needs
+a lag exceeding $p+3$. To prove the formula, the determinant of
+the four tensors $W_i$ equals $\pm D_i(x_i-y_i)$, with one fixed
+convention sign. Indeed normalize the first three rays of each
+quadruple to $(1,0),(1,1),(0,1)$, using invertible linear maps
+and individual rescalings. Both sides transform by the same
+determinant squares and individual scale products. For fourth vectors
+$(u,v),(U,V)$ the tensor determinant in lexicographic order is
+$uV-vU$, while the two ratios are $-u/(v-u)$ and $-U/(V-U)$.
+This proves the assertion. Now
+$\det(W_i^t \mathcal J W_j)=\det W_i\det W_j$ in the split form convention.
+Simultaneous monodromy preserves the oriented volumes. This gives
+\eqref{eq:mixed}, including all zero determinants. Endpoint factors
+cancel from each displayed quotient.
+
+\textit{Eliminating the common sign.}
+If any $z_i^2>0$, one row of \eqref{eq:mixed} and one square root
+determine all $z_j$ up to common sign. If every diagonal vanishes,
+take all $z_j=0$. There is an even simpler route to stable symmetric
+quantities. Write $N(x)=\operatorname{tr}(B(x_{m-1})\cdots B(x_0))$
+and $R(x)=\prod_i x_i$. The sum $\sigma$ and product $\rho$ of the
+squared traces are
+\begin{equation}\label{eq:sr}
+ \sigma=\frac{N(x)^2 R(y)+N(y)^2 R(x)}{\prod_i P_i},\qquad
+ \rho=\frac{N(x)^2 N(y)^2}{\prod_i P_i}.
+\end{equation}
+Substitute $x=A+z$, $y=A-z$. Both numerators are even under
+$z\mapsto-z$. Pair the factors of $z$ in each monomial and use
+\eqref{eq:mixed}. All denominators are products of positive entries
+and numerical constants. The last assertion follows from
+$6T/7<h_{1/\sqrt2}$ in Lemma~\ref{lem:margin}.
+\end{proof}
+
+\paragraph{Evaluation without expanding the polynomial.}
+Represent any intermediate expression by $e+\sum_j o_j z_j$ and
+denote the measured right side of \eqref{eq:mixed} by $Z_{ij}$.
+Multiplication by $x_i$ sends
+\[
+ (e,o)\longmapsto
+ (A_i e+\textstyle\sum_j Z_{ij} o_j,\ A_i o+e\,\mathbf e_i),
+\]
+where $\mathbf e_i$ is the $i$th coordinate vector. Apply this to
+the four entries of the running product and to $R$ in increasing
+index order, multiplying new matrices on the left. If $N$ and $R$
+have pairs $(n,u)$ and $(r,v)$, the two numerators in
+\eqref{eq:sr} are respectively
+$2[(n^2+u^t Z u)r-2n u^t Z v]$ and $(n^2-u^t Z u)^2$.
+This specifies a single smooth extension even to inconsistent positive
+input arrays, in $O(m^2)$ arithmetic operations. An exact-data adaptive
+implementation can instead read lags 1--3, then use a nonzero pivot
+for at most $16(m-1)$ extra entries. No division by a small signed
+difference is needed in the polynomial implementation.
+
+
+\subsection{Why the longest lag is needed}
+\begin{theorem}[Sharp span in a fixed grid]\label{thm:span}
+Fix $m\ge 6$ marked cyclic points, with no restriction on spacings.
+Use proper ordinary arcs between them and put $p=\lfloor m/2\rfloor$.
+No fixed list of forward lags at most $p+2$ always determines
+the unordered exponents, even for smooth potentials above any prescribed
+positive lower bound. The examples can approach a common constant in
+every fixed $C^r$ norm, with every proper grid arc strictly direct.
+Thus six marked points never suffice in this class, even using every
+proper arc in both directions. Seven suffice for the lower bound $1/2$
+by the uniform construction above. When only lags through $p+3$ are
+allowed and $m\ge7$, at least $m$ arcs of lag $p+3$ are necessary for
+odd $m$, or at least $m/2$ for even $m$. In particular all seven arcs
+of lag six are necessary on seven points. The seven-point lower bounds
+also hold on the uniform grid for the band $[1/2,2]$.
+\end{theorem}
+\begin{proof}
+Start at $R=k^2$ for $k$ so large that all proper grid arcs are strictly
+direct. Each $x_i$ tends to zero as $k\to\infty$ by the sinh formula,
+since $u_{i+2}-u_{i+1}>0$. The polynomial $N(x)$ tends to one as all $x_i$ tend to zero.
+Thus $\partial_{\log x_i}\log\operatorname{tr}M_R\to -1/2$,
+and all $\partial_{\log x_i}\tau$ are strictly negative for sufficiently
+large fixed $k$. On the uniform seven-point grid one may use $k=1$.
+Indeed all arcs are strictly direct, and at any uniform constant
+background the partial derivatives are equal by cyclicity and negative
+since $x_i=(2\cosh(kT/m))^{-2}$ decreases while $\tau=kT$ increases.
+
+We use the local monodromy control of \cite[Lemma~2.2(b)]{bst}, spelling out the special case. Arbitrary sufficiently small changes of all $a_i,b_i$ are possible.
+Indeed, for the transfer $A_i$ across cell $i$, retain its upper left
+entry, set $(A_i)_{12}=a_i$, and set
+$(A_i)_{22}=(b_i-(A_{i+1})_{11}a_i)/a_{i+1}$.
+The determinant fixes the last entry. These nearby matrices are realized
+independently by smooth perturbations supported strictly inside each
+cell. After left translation to the identity, the transfer differential
+is integration against $A(s)^{-1}e_2e_1^tA(s)$, where $A(s)$ is constant
+background transfer over displacement $s$ from the left endpoint.
+The entries are $-\sinh(ks)\cosh(ks)/k$, $-\sinh^2(ks)/k^2$,
+$\cosh^2(ks)$ and $\sinh(ks)\cosh(ks)/k$ in row order.
+These matrices span $\mathfrak{sl}_2$ on any open cell since
+$1,\sinh(2ks),\cosh(2ks)$ are independent. Three sufficiently narrow
+smooth bumps therefore give an invertible differential. Apply the
+inverse function theorem on these fixed parameters. This also proves
+the asserted closeness and preserves the strict branch choices.
+
+In the rest of this proof $z$ denotes a new vector of perturbations.
+For $P$ perturb the baseline log values of $a_i,b_i$ by
+$z_i/2,(z_{i+1}-z_i)/2$, respectively, and for $Q$ by their negatives.
+The log changes of $x_i$ are exactly $\pm z_i$.
+Compare $z=t(e_0+e_p)$ with $z=t(e_0-e_p)$ for sufficiently small $t>0$.
+The prefactors in the two kernels cancel their perturbations in the
+product. No string of at most $p$ consecutive $x$'s sees both changes,
+so the two polynomial factors are unchanged up to interchange.
+Yet the absolute exponent gap, in $\tau$ units, has leading term
+$2t|c_0\pm c_p|+O(t^2)$ with $c_i=\partial_{\log x_i}\tau<0$ at the
+baseline. These coefficients differ.
+
+Smaller point sets may be extended to six. Finally each pair of indices
+at cyclic separation $p$ must occur together in some polynomial,
+by the same perturbation. Each string of $p+1$ consecutive indices
+can contain only one such pair. Counting pairs proves the final bound.
+\end{proof}
+
+\begin{corollary}[Six arbitrary fixed points on a compact band]\label{cor:six}
+For any placement of at most six fixed endpoints, all proper ordinary
+arcs together can fail to determine the unordered exponents even on
+$1/2\le P,Q\le2$. Thus seven is also optimal on this band.
+\end{corollary}
+\begin{proof}
+Extend to six points. Choose an interior constant pair $P=Q=k^2$
+away from every grid branch tie. This is possible by the nonconstant
+analytic switch angle in Lemma~\ref{lem:margin}. Strict choices
+persist on a neighbourhood. If any arc is complementary a longest
+one is, and it has lag five. Label its start zero in that case.
+
+The preceding cell control and log perturbations make the six $x_i$
+of a \emph{common} nearby background vary over an open set. Write
+$\tau(x)$ for the period exponent obtained from the trace formula,
+$c_i=\partial_{\log x_i}\tau$ and $h_{ij}=\partial_{\log x_j}c_i$.
+We may choose this background with
+\[
+ c_5 c_2 h_{02}(c_5 h_{02}-c_0 h_{52})\ne0 .
+\]
+Indeed $c_i=(x_i\partial_i N-N/2)/\sqrt{N^2-4R}$ with $R=\prod x_i$,
+so clearing the positive denominators reduces the claim to nonzero
+polynomials. To check nonvanishing evaluate at $x_i=q$ small.
+Multiplying the six matrices gives $N=1-\sum x_i+\sum x_i x_j
+-x_0x_2x_4-x_1x_3x_5$, with the pair sum over nonadjacent unordered
+cyclic pairs. Thus $N=1-6q+9q^2-2q^3$,
+$\partial_i N=-1+3q-q^2$, $\partial_{02}N=1-q$ and
+$\partial_{52}N=1$. The correction in
+$\tau=\log N-\tfrac12\log R+O(q^6)$ retains order six under log
+derivatives by analyticity in $R/N^2$. Therefore $c_i\to-1/2$,
+$h_{02}=-q^3+O(q^4)$ and $h_{52}=O(q^4)$, as required.
+
+If every arc is direct, the perturbation at indices $5,2$ of the
+previous proof works since $c_5,c_2$ are both nonzero. Otherwise
+no direct continuant sees both index $2$ and either $5$ or $0$.
+Indeed $5,2$ are opposite, and only the omitted direct lag-five arc
+could compare $0,2$. Every complementary observation uses the
+direct product on its shorter complement and $H$.
+
+Use the opposite chiral log perturbations of the previous proof,
+comparing $z=t(e_5+u e_0+e_2)$ with $z=t(e_5+u e_0-e_2)$.
+All required direct products agree. The difference of the two horizon
+sums divided by $4t^2$ extends analytically to $t=0$ with value
+$h_{52}+u h_{02}$, by Taylor expansion of $\tau$ in log coordinates.
+The implicit function theorem supplies $u(t)$ through
+$u(0)=-h_{52}/h_{02}$ making the horizons exactly equal. The two
+absolute gaps have linear coefficients $2|c_5+u(0)c_0\pm c_2|$,
+which differ by the nonvanishing condition. The strict phase choices
+and band persist for sufficiently small $t>0$.
+\end{proof}
+
+
+\subsection{Unknown temperature and adaptive observations}
+\begin{theorem}[No universal fixed finite list]\label{thm:finitefail}
+For every fixed finite list of ordinary equal-time intervals, there are
+two positive smooth BTZ descendants agreeing on that list and on the
+horizon entropy with different unordered pairs of exponents. The
+absolute splitting can be zero in one and positive in the other.
+The models can be arbitrarily close in any prescribed finite $C^r$ norm.
+\end{theorem}
+\begin{proof}
+Ignore the empty and full intervals. For each arc of length $>\pi$
+retain its shorter complement, and retain every listed arc of length
+$\le\pi$ itself. Choose antipodal points off all endpoints. No retained
+closed arc contains both points. By finiteness there are disjoint open
+neighbourhoods $U,V$ of the points, avoiding all endpoints, such that
+no retained arc meets both. At $P=Q=b^2$ for sufficiently small $b>0$
+all listed arcs longer than $\pi$ are strictly in the complementary
+phase. Indeed the reduced direct difference tends to
+$2\log(h/(T-h))>0$ as $b\downarrow0$, while $H=2Tb$ tends to zero.
+All retained arcs are strictly direct by Theorem~\ref{thm:aperture}.
+
+Take nonnegative smooth densities $\rho_U,\rho_V$ of integral one
+supported in the neighbourhoods. For $A\subseteq\{U,V\}$ set
+\[
+ z_A'=b+\lambda\sum_{j\in A}\rho_j,\qquad
+ R_A=(z_A')^2-\tfrac12\{z_A,x\}.
+\]
+Equation~\eqref{eq:uniform} with $f=z_A/(b+|A|\lambda/T)$ gives
+$\tau(R_A)=Tb+|A|\lambda$. For small positive $\lambda$ all
+potentials remain positive and the finitely many strict branch choices
+persist. Compare
+\[
+ (R_{\{U,V\}},R_\varnothing)
+ \qquad\text{and}\qquad
+ (R_{\{U\}},R_{\{V\}}).
+\]
+On each retained arc the two potential pairs agree up to a single
+exchange, by locality in $z_A'$. The direct products agree there.
+Both reduced horizon entropies equal $2Tb+2\lambda$. This proves
+equality on every originally requested arc by \eqref{eq:competition}.
+The absolute logarithmic multiplier differences $D$ are $2\lambda$ and zero; the differences of normalized exponents $|\kappa_P-\kappa_Q|$ are $2\lambda/T$ and zero.
+\end{proof}
+
+This construction uses a specified classical saddle. It requires no
+claim about dominance of a low-temperature canonical ensemble. It also
+preserves the total local energy profile $s$. It does not impose equality
+of the signed angular charge.
+For a list containing only arcs through $\pi$, take \emph{any}
+fixed $b>0$, however large. There are no longer arcs for which
+a complementary phase must be arranged. Thus even a hot reference
+state does not rescue a fixed short-only design. In contrast, the
+arbitrary-length proof can require very small $b$.
+\begin{theorem}[Two-stage recovery]\label{thm:adaptive}
+With smooth positive potentials and the specified filling, there is a
+deterministic two-stage procedure recovering the unordered exponents
+from finitely many ordinary entropies for every input, even with
+unknown periodic endpoint factors.
+\end{theorem}
+\begin{proof}
+Take four successive equally spaced points $a,b,c,d$ with step
+$l=T/6$. From four strictly direct readings compute
+\[
+  C=\frac{F(a,c)F(b,d)}{16 F(a,b)F(c,d)}.
+\]
+Then $1<C<e^{2H}$. Indeed $K(a,c)>2K(a,b)$ in each sector by
+strict convexity, and the same holds for $K(b,d)>2K(c,d)$ in reverse.
+Also $h<K_V(x,x+h)<he^{\tau(V)}$ for $0<h<T$, since
+$K\le h A_{22}$ by convexity and the Perron root of $BA$
+exceeds $(BA)_{22}\ge A_{22}$. This proves both inequalities.
+
+For any arc, $\operatorname{tr}(BA)\ge A_{11}+A_{22}\ge 2A_{12}/h$,
+using convexity in both directions. Thus
+\[
+ \frac{F(I)}{e^H F(I^c)}
+ \le\left(\frac{h}{T-h}\right)^2
+ \frac{(1+e^{-2\tau(P)})(1+e^{-2\tau(Q)})}{4}
+ \le\left(\frac{h}{T-h}\right)^2\frac{1+C^{-1}}{2}.
+\]
+Here $F(I),F(I^c)$ refer to the direct products on their own lifts.
+The second inequality uses $(1-a)(1-b)\ge0$ for the two exponentials.
+Take an odd $m\ge7$ so large that the last bound is strictly below
+one at $h=(\lfloor m/2\rfloor+3)T/m$. Such an $m$ exists as $C>1$.
+All the readings in Theorem~\ref{thm:all} are then ordinary direct
+values and can be requested together. The first-stage ratio is
+independent of the endpoint factors.
+\end{proof}
+In particular a prescribed positive lower bound on $H$ gives a
+\emph{fixed} design, by replacing $C^{-1}$ in the last bound by the
+exponential of minus twice that lower bound. No pointwise lower
+bound beyond strict positivity is needed for this conclusion.
+
+\begin{proposition}[Unbounded adaptive cost]\label{prop:unbounded}
+On the entire smooth positive class, no deterministic protocol with
+a uniform finite bound on its number of ordinary equal-time interval
+queries recovers the unordered exponents, even with $H$ supplied.
+\end{proposition}
+\begin{proof}
+Fix a depth bound $N$ and the calibrated frame. Use the same two
+pairs $ (R_{\{U,V\}},R_\varnothing)$ and $(R_{\{U\}},R_{\{V\}})$ as in
+the fixed-list construction, with $U,V$ arcs of radius $\epsilon$
+about $x,x+\pi$, and the densities translates of a common smooth
+unit-mass bump of this scale. The unknown position $x$ will be
+chosen last. When the endpoints of an arc $I$ of length $h$ lie
+outside $U,V$, each support is either included or missed. In fact
+\[
+ K_{R_A}(I)=\frac{\sinh(bh+\lambda n_A(I))}{b},
+\]
+where $n_A(I)$ counts the included supports indexed by $A$.
+The complement has the complementary counts. For fixed $b,\lambda$,
+the first model therefore gives at most four possible entropy
+answers to any given query with endpoints outside $U,V$.
+
+Take $\epsilon>0$ so small that
+$24\epsilon\sum_{j=0}^{N-1}4^j<T$, with $N\ge1$.
+Choose $b>0$ sufficiently small that
+$2\log[\sinh(b(\pi+\epsilon))/\sinh(b(\pi-\epsilon))]>2Tb$.
+Choose $\lambda>0$ so small that all potentials stay positive and
+\[
+ 2\log\frac{\sinh(b(\pi+\epsilon))}
+ {\sinh(b(\pi-\epsilon)+2\lambda)}> 2Tb+2\lambda .
+\]
+This guarantees strict complementary selection for both models
+on every proper arc of length at least $\pi+\epsilon$ with endpoints
+outside the supports. These choices are uniform in $x$.
+
+Draw the finite tree of the protocol on all possible answers just
+described for the first model. A full-boundary or empty query has
+a single answer. Impossible histories may be discarded, or the
+rule extended arbitrarily to them. There are at most
+$\sum_{j=0}^{N-1}4^j$ query nodes. For each of their two endpoints
+exclude from possible $x$ the radius-$3\epsilon$ neighbourhoods of
+that endpoint and its antipode. The total excluded length is less
+than $T$. Choose any remaining $x$.
+
+Every arc of length at most $\pi+\epsilon$ in this tree contains
+at most one support, since containing both centres with this endpoint
+clearance requires length at least $\pi+6\epsilon$.
+On such an arc the two direct products agree.
+For lengths at most $\pi$ both models are strictly direct.
+For lengths between $\pi$ and $\pi+\epsilon$ the complements also
+contain at most one support, so both competing values agree.
+For longer arcs only the complementary value is used and agrees.
+The common horizon term is $H=2Tb+2\lambda$ throughout. Induction
+on the queries gives an identical transcript despite distinct
+splittings. The case $N=0$ is immediate.
+\end{proof}
+\section{Entropy errors and the two radii}\label{sec:errors}
+Assume the fixed grid of Theorem~\ref{thm:all}, $0<v\le P,Q\le V_*$
+and the given direct branches. A bound on the shortest measured
+interval is implicit in this fixed design. Let the input be
+\begin{equation}\label{eq:error}
+ \widehat F_{ij}=b_i b_j F_{ij}e^{e_{ij}},\qquad
+ b_i>0,\quad b_{i+m}=b_i,\qquad |e_{ij}|\le\eta .
+\end{equation}
+An absolute error $\epsilon_S$ in each entropy contributes
+$6\epsilon_S/c$ to $\eta$. Residual log calibration errors add to
+this bound. If $c$ is uncertain, include
+$6|1/\widehat c-1/c|\max|S|$ and scale the raw entropy error
+by $6/\widehat c$, with a specified cutoff. Arbitrary periodic
+endpoint errors cancel exactly in the rational procedure even in
+the presence of the $e_{ij}$. A wrong branch is a separate error.
+For branch selection from two competing estimates, require the
+reduced margin to exceed twice their individual error bounds.
+
+\paragraph{Four-frame baseline.}
+For calibrated entries with $b_i=1$ the absolute input error is at most $\xi=\max F_{ij}(e^\eta-1)$. One can use the measured maximum in the same bound, or absorb the unknown endpoint factors into the true table. In spectral norm suppose the errors of all $G_j,C_j$ are at most
+$\eta_G$, their true least Gram singular values at least $\gamma>\eta_G$,
+and $\|G_j^{-1}C_j\|\le B$. The individual transfer errors are at most
+$e=\eta_G(1+B)/(\gamma-\eta_G)$ by subtracting the two linear systems.
+A telescoping sum gives
+\[
+ \|\widehat{\mathcal H}-\mathcal H\|\le m e(B+e)^{m-1}.
+\]
+A uniform entry error $\xi$ permits $\eta_G=4\xi$. One can instead use
+measured singular values minus $\eta_G$ as lower bounds, then verify the
+hypotheses. For $E$ the displayed bound, the trace and squared-matrix
+trace errors are at most $4E$ and $4E(2\|\mathcal H\|+E)$. Propagate these intervals
+through \eqref{eq:quad}, intersect the discriminant with the nonnegative axis,
+and use monotonicity of the square root and inverse hyperbolic cosine
+on the admitted hyperbolic domain. Empty intervals reject the model
+at that precision. Separated roots away from $4$ give local Lipschitz
+bounds. A double root or the parabolic endpoint costs a square root
+in this estimate. This bound can be large.
+
+
+
+
+\begin{theorem}[Uniform stability through all ranks]\label{thm:noise}
+On the above band the procedure of Theorem~\ref{thm:all} admits
+estimates from \eqref{eq:error} satisfying, for $0\le\eta\le1$,
+\[
+ |\widehat H-H|+|\widehat{D^2}-D^2|\le C\eta,\qquad
+ |\widehat D-D|\le\sqrt{C\eta}.
+\]
+The constant depends only on the band and the fixed grid. If $D>0$
+the latter error is also at most $C\eta/D$. The two sorted exponents
+inherit the corresponding bounds. On a nontrivial band with strict
+direct access at an interior equal constant pair, the linear rate for $H$
+and square-root rate for $D$ are sharp for bounded adversarial log
+errors in this design.
+\end{theorem}
+\begin{proof}
+Ignore the endpoint factors by invariance. For a lag of length $h$,
+$h^2\le F\le \sinh^2(\sqrt{V_*}h)/V_*$ by comparison. Enlarge this
+box by factors $e^{\pm1}$. On it \eqref{eq:sr} with the specified
+pairing has bounded first derivatives in log entries, by positivity
+of every denominator. Hence $|\Delta\sigma|,|\Delta\rho|\le L\eta$
+where $L$ may be the maximum interval upper bound for the sum of
+the absolute log partials of either expression on this box. Compute
+them by the sum, product and quotient rules, differentiating the
+entries with respect to their own logs by multiplying by the entry.
+One can also work on the smaller box about an observed table, treating
+the true endpoint factors as fixed.
+
+For clarity, write $U=\cosh H$, $W=\cosh D$. Direct expansion gives
+\[
+ U+W=\sqrt\rho/2=:s_*,\qquad UW=(\sigma-4)/4=:p_*,
+\]
+\[
+ U-W=2\sinh\tau(P)\sinh\tau(Q)\ge d_0:=2\sinh^2(T\sqrt v).
+\]
+In particular these roots stay separated even when the \emph{chiral}
+roots coincide. Clip $\rho$ to the physical range
+$[16\cosh^4(T\sqrt v),16\cosh^4(T\sqrt{V_*})]$, then compute $s_*,p_*$.
+With $\rho_{\min}$ the lower endpoint, errors are bounded by
+$e_s=L\eta/(4\sqrt{\rho_{\min}})$ and $e_p=L\eta/4$.
+Set $s_{\max}=2\cosh^2(T\sqrt{V_*})$.
+Clip $s_*^2-4p_*$ from below at $d_0^2$ before taking its square
+root. Each error in $U,W$ is at most
+\[
+ e_*=\tfrac12\left(e_s+
+       \frac{2s_{\max}e_s+4e_p}{2d_0}\right).
+\]
+Clip the larger root from below at $\cosh(2T\sqrt v)$ and the smaller
+at one. Inverting gives errors at most $e_*/\sinh(2T\sqrt v)$ in $H$
+and $2e_*$ in $D^2$, since $2t/\sinh t\le2$. Taking a square root or
+factoring the difference of squares proves the bounds. A common shift of
+constant potentials changes $H$ to first order. Opposite shifts
+$R\pm t$ change $D$ to first order in $|t|$, but every log entry
+only by $O(t^2)$ by exchange symmetry. The midpoint of the two log
+tables is therefore consistent with both models at the stated error
+scale. This proves sharpness.
+\end{proof}
+For direct evaluation one may instead form the chiral quadratic
+with coefficients $\sigma,\rho$, clipping a negative discriminant
+to zero and either root below four to four. This version has the
+same local rates on a fixed positive band. Indeed the clipped
+discriminant changes by $O(\eta)$ and the true roots stay away
+from four. For the sum of the two smooth inverse images, dependence
+on the root offset is even with bounded second derivative, hence
+Lipschitz in the squared offset. This latter implementation is
+tested below. Clipping is an estimation convention. It cannot
+establish consistency of a noisy table with a classical solution.
+The constants can deteriorate near a parabolic sector as $v\to0$.
+
+\subsection{Numerical checks}
+Use $f_1(x)=x+\alpha\sin x$, $f_2(x)=x+\alpha\sin 2x$ in
+\eqref{eq:uniform}. Table~\ref{tab:tests} compares different designs
+on the same potentials. The point test adds $\eta\sin(19i+7l)$
+to the log entry starting at $i$ with lag $l$, with $i$ starting at zero.
+The box test independently allows every log entry to move by up to
+$\eta$. Values were enclosed by integer intervals with mesh $10^{-100}$,
+using Taylor remainders for elementary functions and monotone checks
+for the inverse. The last column uses the interval gradient throughout
+the box, evaluated before the discriminant square root. It bounds
+the specified estimator, without optimizing over estimators.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$(\kappa_1,\kappa_2)$ & $\alpha$ & $\eta$ & 36 point & 42 point & 42 box\\
+\midrule
+$(.65,.95)$   & .015 & $10^{-7}$ & $6.193\,10^{-6}$ & $4.212\,10^{-6}$ & $3.778\,10^{-3}$\\
+$(.65,.66)$   & 0 & $10^{-10}$ & $1.234\,10^{-4}$ & $6.740\,10^{-8}$ & $1.498\,10^{-6}$\\
+$(.65,.66)$   & 0 & $10^{-7}$ & NR & $6.786\,10^{-5}$ & $2.251\,10^{-3}$\\
+$(.65,.6501)$ & 0 & $10^{-10}$ & NR & $7.094\,10^{-6}$ & $7.473\,10^{-5}$\\
+$(.65,.6501)$ & 0 & $10^{-7}$ & NR & $5.410\,10^{-5}$* & $4.142\,10^{-3}$\\
+$(.65,.65)$ & 0 & $10^{-10}$ & NR & $4.110\,10^{-9}$* & $1.143\,10^{-4}$\\
+$(.90,1.10)$ & .01 & $10^{-7}$ & --- & $1.971\,10^{-5}$ & $9.417\,10^{-3}$\\
+\bottomrule
+\end{tabular}
+\caption{Certified upper bounds on the maximum sorted $\kappa$ error.
+NR denotes a certified negative chiral discriminant. Stars denote the
+same event with clipping in the 42-reading estimator. A dash denotes
+an untested case. The last row lies in the band of the width theorems at $r=0$.}\label{tab:tests}
+\end{table}
+
+For all seven-point examples $P,Q\ge0.4$ follows from the lower
+bound $\kappa^2(1-j\alpha)^2-j^3\alpha/[2(1-j\alpha)]$ for harmonic
+$j$. Lemma~\ref{lem:margin} still applies at this floor. In the last
+row the upper bound follows by adding the two absolute Schwarzian
+terms to $\kappa^2(1+j\alpha)^2$, giving $P,Q\in[1/2,2]$.
+For $(.65,.6501)$ with no imposed error the nine-grid Gram condition
+number reaches $6.43\,10^{10}$. Straight double precision produced
+nonreal roots in one implementation and an error of $3.69\,10^{-4}$
+with differently rounded inputs. The high-precision error was below
+$5\,10^{-81}$. At exact coincidence the Gram algorithm is undefined,
+while the seven-grid noiseless error was bounded by $2.171\,10^{-46}$.
+For a separate near-extremal test $(.01,.95)$,
+$\alpha=10^{-6}$, the short nine-grid point bound at $\eta=10^{-7}$
+was $4.158\,10^{-5}$. No seven-grid long-arc guarantee is assumed in
+that test. Exact rational examples also check mixed ranks and the seam.
+These are synthetic checks. A small error after clipping can conceal
+failure to resolve a small splitting.
+
+\section{Physical scope and an observation protocol}\label{sec:physical}
+\paragraph{A conditional boundary family.}
+Use unitary, modular-invariant CFTs on the $2\pi$-circle with equal
+large chiral central charges and the light-spectrum sparseness
+hypothesis of \cite[Sec.~3.1]{hks}. Take a thermal density matrix
+proportional to
+$\exp[-\beta_P(L_0-c/24)-\beta_Q(\bar L_0-c/24)]$, or its two-sided
+purification, assigning generators according to the chosen orientation.
+Let $\beta_i=\pi/\kappa_i$ in a compact subinterval of $(0,2\pi)$.
+The leading $\log Z$ is $(\pi^2 c/6)(\beta_P^{-1}+\beta_Q^{-1})$
+\cite[Eq.~(3.7)]{hks}. Under differentiable thermodynamic control
+this gives the stated constant stresses and thermal entropy $cH/6$.
+Choose the ordinary rotating BTZ bulk phase, and conjugate the state
+by the conformal unitaries implementing the smooth boundary maps
+of \eqref{eq:uniform}, with the convention that observables are
+evaluated at their images. Restrict to maps satisfying the potential
+bounds. The last row of Table~\ref{tab:tests} is an explicit example
+of these classical parameters. The energy and angular momentum of
+the descendant are computed after the Schwarzian transformation.
+
+To use the entropy law one must additionally assume the appropriate
+Einstein saddle for the interval replicas or the classical HRT
+dictionary for this family. On a regulated theory the entropy is
+$-\partial_n\log\operatorname{Tr}\rho_I^n|_{1}$. A conformal change
+of the branch-point coordinates contributes the two primary Jacobians
+with weights $c(n-1/n)/24$ in each sector. Differentiating gives
+the endpoint factors in \eqref{eq:uniform}. The circle at finite
+temperature has nontrivial replica cycles
+\cite[Secs.~3.1--3.2]{gerb}. The plane twist correlator alone does
+not choose a torus channel. A derivation by large-$c$ saddle selection
+before $n\to1$ needs control of continuation and of the derivative
+of the remainder near one on the selected branch. Ordinary thermal
+free-energy dominance does not supply that input, especially for
+rotating, unequally timed images. The low-temperature examples in
+Proposition~\ref{prop:unbounded} concern a specified classical filling
+only.
+
+\begin{corollary}[Discrepancy budget]\label{cor:budget}
+On a fixed band and grid as in Theorem~\ref{thm:noise}, suppose that,
+after periodic endpoint terms, each observed entropy differs from
+the classical one by at most $B$ in absolute units, with additional
+nonlocal error at most $q$ in log units. At known $c$ put
+$\eta=6B/c+q\le1$. Then the errors in $H$ and $D^2$ are bounded
+in sum by $C\eta$. In particular, if $q=0$, a sufficient condition
+for $|\widehat D-D|\le D/2$ at $D>0$ is
+$c\ge\max(6B,12CB/D^2)$.
+\end{corollary}
+\begin{proof}
+Use \eqref{eq:error} and $|\widehat D-D|\le C\eta/D$.
+\end{proof}
+A bounded order-one discrepancy thus allows $O(c^{-1})$ reduced
+horizon error and $O(c^{-1/2})$ splitting error. Bulk entanglement
+and other quantum corrections \cite{flm} need not factorize.
+We establish no uniform $B$ for a microscopic CFT. The classical
+widths concern the continuum limit taken before $\delta\to0$.
+They require arbitrarily short intervals and derivatives that are
+not uniformly controlled by pointwise noise. A finite design reduces
+the number of distinct entropies requested, not the number of
+microscopic measurements needed to estimate them. No regulated
+holographic Hamiltonian or feasible preparation-and-readout budget
+is supplied here.
+
+\paragraph{Estimating the entries.}
+For a specified regulated boundary Hamiltonian and state, one
+protocol is to form the reduced matrices by partial trace on the
+42 arcs and diagonalize each. For local dimensions with interval
+product $d_I$, dense diagonalization alone takes order $d_I^3$
+operations. Preparation and storage may dominate. Alternatively,
+on a factorizing regulator with independently prepared copies,
+measure an informationally complete set on each interval and fit a
+positive trace-one matrix. For example, on $n$ qubits per interval,
+estimate all $d_I^2-1$ nonidentity Pauli means, $d_I=2^n$.
+For $M$ total means, $2t^{-2}\log(2M/\alpha)$ fresh copies per
+mean, rounded up, suffice for simultaneous error at most $t$
+with probability $1-\alpha$ by Hoeffding and a union bound.
+Pauli orthogonality bounds the linear estimate's Hilbert--Schmidt
+error by $\sqrt{d_I}\,t$. Metric projection in that norm onto
+density matrices cannot increase it. The trace distance is at most
+$u=d_I t/2$. For $u\le1-1/d_I$ the entropy error is at most
+$u\log(d_I-1)+h_2(u)$ \cite{aud}, with $h_2$ binary entropy in nats.
+This deliberately expensive bound concerns sampling only.
+A swap measurement alone gives a second R\'enyi entropy.
+
+One must budget regulator extrapolation, state preparation, saddle
+selection and angular resolution separately. For endpoint offsets
+bounded by $\xi$ on a common direct branch with lengths at least
+$h_0>0$ throughout the displacement, each endpoint derivative of
+$\log F$ is bounded by $2\sqrt{V_*}\coth(\sqrt{V_*}h_0)$ by reversed
+Wronskian comparison. Thus $4\xi\sqrt{V_*}\coth(\sqrt{V_*}h_0)$
+suffices in log units after consistent endpoint calibration.
+None of these bounds constitutes a laboratory realization.
+
+\section{Discussion}
+A restricted set of measurements can lose a relative chirality
+while retaining a quantitatively bounded amount of horizon
+information. The same issue is visible discretely. A rank defect in
+a local frame may be harmless when longer ordinary arcs compare the
+missing signs. Even perfect inference of the two radii leaves
+infinitely many boundary profiles possible. For example, conformal
+maps supported inside the open grid cells can change the potentials
+while preserving every endpoint value and derivative in
+\eqref{eq:uniform}. Further questions include the minimum number of
+scalar readings across unrestricted placements, optimal noise constants
+and uniform replica error control for rotating descendants. The proofs
+use the chosen filling throughout and give no uniqueness theorem for
+other interiors or for general quantum states.
+
+\begin{thebibliography}{99}\small
+\bibitem{btz} M. Ba\~nados, C. Teitelboim and J. Zanelli,
+The black hole in three dimensional space time, \arx{hep-th/9204099}.
+\bibitem{bh} J. D. Brown and M. Henneaux, Central charges in the canonical
+realization of asymptotic symmetries, \emph{Commun. Math. Phys.} \textbf{104}
+(1986), 207--226. \href{https://doi.org/10.1007/BF01211590}{doi:10.1007/BF01211590}.
+\bibitem{hrt} V. E. Hubeny, M. Rangamani and T. Takayanagi,
+A covariant holographic entanglement entropy proposal, \arx{0705.0016}.
+\bibitem{max} H. Maxfield, Entanglement entropy in three dimensional gravity, \arx{1412.0687}.
+\bibitem{plateau} V. E. Hubeny, H. Maxfield, M. Rangamani and E. Tonni,
+Holographic entanglement plateaux, \arx{1306.4004}.
+\bibitem{exc} M. M. Sheikh-Jabbari and H. Yavartanoo, Excitation
+entanglement entropy in 2d conformal field theories, \arx{1605.00341}.
+\bibitem{orbit} M. M. Sheikh-Jabbari and H. Yavartanoo, On 3d bulk
+geometry of Virasoro coadjoint orbits, \arx{1603.05272}.
+\bibitem{jm} H. Jiang and M. Mezei, New horizons for inhomogeneous quenches and Floquet CFT, \arx{2404.07884}.
+\bibitem{qnec} C. Ecker, D. Grumiller, W. van der Schee, M. M. Sheikh-Jabbari
+and P. Stanzer, Quantum null energy condition and its (non)saturation
+in 2d CFTs, \arx{1901.04499}.
+\bibitem{czech} B. Czech, L. Lamprou, S. McCandlish and J. Sully,
+Integral geometry and holography, \arx{1505.05515}.
+\bibitem{chae} J.-S. Chae, Covariant holographic entanglement entropy inversion
+to reconstruct bulk geometry, \emph{JHEP} \textbf{09} (2026), 251.
+\href{https://doi.org/10.1007/JHEP09(2026)251}{doi:10.1007/JHEP09(2026)251}, \arx{2605.16459}.
+\bibitem{boldis} B. Boldis and P. L\'evay, Cluster algebraic description of
+entanglement patterns for the BTZ black hole,
+\emph{Phys. Rev. D} \textbf{105} (2022), 046020, \arx{2108.10638}.
+\bibitem{mv} F. Mazzoli and G. Viaggi, Length functions in Teichm\"uller
+and anti de Sitter geometry, \arx{2212.11106}.
+\bibitem{afit} M. Arnold, D. Fuchs, I. Izmestiev and S. Tabachnikov,
+Cross-ratio dynamics on ideal polygons, \arx{1812.05337}.
+\bibitem{shadow} B. Freivogel, R. A. Jefferson, L. Kabir, B. Mosk and I.-S. Yang,
+Casting shadows on holographic reconstruction, \arx{1412.5175}.
+\bibitem{bart} D. Bartusel, Injectivity conditions for STFT phase retrieval on
+$\mathbb Z$, $\mathbb Z_d$ and $\mathbb R^d$, \arx{2206.06729}.
+\bibitem{bst} D. Burghelea, N. C. Saldanha and C. Tomei,
+The geometry of the critical set of nonlinear periodic Sturm--Liouville
+operators, \arx{0707.1256}.
+\bibitem{hks} T. Hartman, C. A. Keller and B. Stoica, Universal spectrum
+of 2d conformal field theory in the large $c$ limit, \arx{1405.5137}.
+\bibitem{gerb} M. Gerbershagen, Monodromy methods for torus conformal
+blocks and entanglement entropy at large central charge, \arx{2101.11642}.
+\bibitem{flm} T. Faulkner, A. Lewkowycz and J. Maldacena, Quantum corrections
+to holographic entanglement entropy, \arx{1307.2892}.
+\bibitem{aud} K. M. R. Audenaert, A sharp Fannes-type inequality for
+the von Neumann entropy, \arx{quant-ph/0610146}.
+\end{thebibliography}
+\end{document}

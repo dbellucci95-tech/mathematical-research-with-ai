@@ -1,3 +1,7 @@
+# Holographic tomography — 27 December 2026
+
+Added the first public issue (v1.2) of *Sharp Limits of Equal-Time Entanglement Tomography in AdS₃ Gravity*, following the archive’s established title-first AI-generated-note convention. The six previous notes are unchanged. The new note is not independently peer reviewed and has no accountable scholarly byline.
+
 # Editorial release 1.2 — 26 December 2026
 
 All six current publications are identified as AI-generated mathematical research notes. Their individual contribution statements distinguish Bellucci’s documented conceptual and research-direction roles from the mathematical development, computations where applicable, and writing performed by ChatGPT (OpenAI). Bellucci has not independently verified the technical proofs and does not assume scholarly responsibility for their correctness. The previous Ising byline and any prior statement of scholarly responsibility are explicitly superseded. No AI system is represented as an accountable scholarly author.

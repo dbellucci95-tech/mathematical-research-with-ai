@@ -2,7 +2,21 @@
 
 [Preprint archive](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/) · [SHA-256 checksums](SHA256SUMS) · [Historical v1.0](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/cb7cf58461d2dae83e4469ea73dc89f86e450fa5) · [Historical v1.1](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/41c4eac815b9299f50b89828a88431062006df34) · [Editorial changes](CHANGELOG.md)
 
-Six standalone AI-generated mathematical research notes, available for independent specialist scrutiny. Editorial version 1.2 (26 December 2026) revises the contribution disclosures and citation metadata. All mathematical statements, proofs, examples, calculations and bibliographies are unchanged. Davide Bellucci’s distinct conceptual and research-direction contributions are credited individually. He has not independently verified the technical proofs and does not assume scholarly responsibility for their correctness. All six notes use title-first citations without a scholarly author byline. This attribution supersedes every earlier byline and responsibility statement, including the former Ising byline. Historical versions are retained for provenance, not as current attribution statements. No independent peer review or definitive priority certification is claimed.
+Seven standalone AI-generated mathematical research notes, available for independent specialist scrutiny. Editorial version 1.2 of the first six notes (26 December 2026) revises the contribution disclosures and citation metadata. All mathematical statements, proofs, examples, calculations and bibliographies are unchanged. Davide Bellucci’s distinct conceptual and research-direction contributions are credited individually. He has not independently verified the technical proofs and does not assume scholarly responsibility for their correctness. All seven notes use title-first citations without a scholarly author byline. This attribution supersedes every earlier byline and responsibility statement, including the former Ising byline. Historical versions are retained for provenance, not as current attribution statements. No independent peer review or definitive priority certification is claimed.
+
+## Sharp Limits of Equal-Time Entanglement Tomography in AdS₃ Gravity
+
+**AI-generated research note · Version 1.2 · 21 pages** (first publicly issued 27 December 2026).
+
+Theorems 3.1–3.2 classify the equal-time chiral ambiguity; Theorems 4.1–4.3 establish sharp horizon-information widths and a uniform crossover. Theorem 5.2 and Corollary 5.4 give rank-independent recovery and the optimal seven-fixed-endpoint threshold in the stated positive class. Theorem 6.1 quantifies the intrinsic sensitivity of the invariant splitting. All results are conditional on the specified classical HRT filling; no laboratory realization is claimed.
+
+[PDF](docs/holography/Sharp_Limits_of_Equal_Time_Entanglement_Tomography_v1.2.pdf) · [LaTeX](docs/holography/Sharp_Limits_of_Equal_Time_Entanglement_Tomography_v1.2.tex) · [Reading guide](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/holography/) · [BibTeX](docs/holography/citation.bib) · [Complete release](docs/holography/Sharp_Limits_of_Equal_Time_Entanglement_Tomography_v1.2_Release.zip) · [Checksums](docs/holography/SHA256SUMS.txt) · [Licence](docs/holography/LICENSE-NOTE.txt)
+
+**Conceptual contribution and research direction.** Davide Bellucci initiated and directed the research on distinctions surviving restrictions of observables, aiming toward physically meaningful higher-flow dualities.
+
+**Technical development and writing.** ChatGPT (OpenAI), an AI system, substantially contributed to mathematics, proof derivation, literature comparison, computation, internal review and writing.
+
+Bellucci does not assume scholarly responsibility for correctness. This is an AI-generated research note without a scholarly author byline or independently established human verification. Independent specialist scrutiny is invited. No external peer review or definitive priority certification is claimed.
 
 ## Extension preservation fails at linear clique-width three and twin-width one
 
