@@ -1,0 +1,2 @@
+exact algebra after normalizing lambda to 1: PASS
+1000 low-rank and traceless-block checks: PASS

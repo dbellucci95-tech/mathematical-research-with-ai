@@ -1,0 +1,22 @@
+grid size, best (hundredths), margin and lead floor 29044 (90, 2, 97) 47024054 10752 in 1e-9
+a b g t m W 0.9 0.02 0.97 0.125 -0.0007092146 0.1336887262
+short pair acceptance and polarization 0.5011056308 -0.0938406024
+a b g t m W 0.9 0.02 0.97 1.0 -0.0470240542 -0.5409919649
+a b g t m W 0.9 0.02 0.97 2.0 0.0841401264 -0.8025851353
+a b g t m W 0.2 0.008 1.0 0.125 0.0002621157 0.1296974523
+a b g t m W 0.2 0.008 1.0 1.0 -0.0105338748 -0.6274698414
+a b g t m W 0.2 0.008 1.0 2.0 0.0206129736 -0.9303862715
+a b g t m W 0.35 0.028 1.0 0.125 0.0022045854 0.1297535211
+a b g t m W 0.35 0.028 1.0 1.0 -0.0056114494 -0.6189336546
+a b g t m W 0.35 0.028 1.0 2.0 0.0574012805 -0.9132017508
+one-sided 3-test budget 0.0 [3704, 1157, 28]
+simultaneous 95% intervals, detect signs 0.0 [17324, 5410, 131]
+one-sided 3-test budget 0.015 [7987, 1713, 30]
+simultaneous 95% intervals, detect signs 0.015 [132215, 13067, 147]
+selected four Pauli means, radius .003 1127817
+axes signs, Sylvester floors (1e-6), surviving contrast 1 1 [1331853, 562453, 2200, 29] 0.0085135135
+axes signs, Sylvester floors (1e-6), surviving contrast 1 -1 [1331853, 562453, 2200, 29] 0.0085135135
+axes signs, Sylvester floors (1e-6), surviving contrast -1 1 [1331853, 562453, 2200, 29] 0.0085135135
+axes signs, Sylvester floors (1e-6), surviving contrast -1 -1 [1331853, 562453, 2200, 29] 0.0085135135
+sigma_2 enclosure floor on r=.025, in 1e-9 51440
+PASS

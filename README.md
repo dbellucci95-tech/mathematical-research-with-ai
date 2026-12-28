@@ -2,7 +2,21 @@
 
 [Preprint archive](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/) · [SHA-256 checksums](SHA256SUMS) · [Historical v1.0](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/cb7cf58461d2dae83e4469ea73dc89f86e450fa5) · [Historical v1.1](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/41c4eac815b9299f50b89828a88431062006df34) · [Editorial changes](CHANGELOG.md)
 
-Seven standalone AI-generated mathematical research notes, available for independent specialist scrutiny. Editorial version 1.2 of the first six notes (26 December 2026) revises the contribution disclosures and citation metadata. All mathematical statements, proofs, examples, calculations and bibliographies are unchanged. Davide Bellucci’s distinct conceptual and research-direction contributions are credited individually. He has not independently verified the technical proofs and does not assume scholarly responsibility for their correctness. All seven notes use title-first citations without a scholarly author byline. This attribution supersedes every earlier byline and responsibility statement, including the former Ising byline. Historical versions are retained for provenance, not as current attribution statements. No independent peer review or definitive priority certification is claimed.
+Eight standalone AI-generated mathematical research notes, available for independent specialist scrutiny. Editorial version 1.2 of the first six notes (26 December 2026) revises the contribution disclosures and citation metadata. All mathematical statements, proofs, examples, calculations and bibliographies are unchanged. Davide Bellucci’s distinct conceptual and research-direction contributions are credited individually. He has not independently verified the technical proofs and does not assume scholarly responsibility for their correctness. All eight notes use title-first citations without a scholarly author byline. This attribution supersedes every earlier byline and responsibility statement, including the former Ising byline. Historical versions are retained for provenance, not as current attribution statements. No independent peer review or definitive priority certification is claimed.
+
+## Topological Obstructions to Reversible Quantum Interfaces
+
+**AI-generated research note · Version 1.0 · 15 pages** (first publicly issued 28 December 2026).
+
+Theorems 1–2 identify exact minimum classical communication and unassisted minimax errors via the topology of comparison bundles. Theorem 3 derives the sharp contrast-loss count on the four-sphere and the corresponding recovery error. Theorem 6 establishes a finite shared-quantum-memory obstruction; Theorem 7 and Proposition 8 give concrete exchange-system realizations. Section 6 gives a prospective four-qubit digital simulation with a separately calibrated entanglement witness. No hardware observations or unrestricted field-theory duality are claimed.
+
+[PDF](docs/quantum/Topological_Obstructions_to_Reversible_Quantum_Interfaces_v1.0.pdf) · [LaTeX](docs/quantum/Topological_Obstructions_to_Reversible_Quantum_Interfaces_v1.0.tex) · [Reading guide](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/quantum/) · [BibTeX](docs/quantum/citation.bib) · [Complete release](docs/quantum/Topological_Obstructions_to_Reversible_Quantum_Interfaces_v1.0_Release.zip) · [Checksums](docs/quantum/SHA256SUMS.txt) · [Licence](docs/quantum/LICENSE-NOTE.txt)
+
+**Conceptual contribution and research direction.** Davide Bellucci initiated and directed the search for intrinsic higher-flow dualities in dynamically saturated landscapes of physical theories, emphasizing realistic physical models and the preservation of observable distinctions.
+
+**Technical development and writing.** ChatGPT (OpenAI), an AI system, carried out the mathematical exploration, proof derivation, literature comparison, computational checks, experimental design and manuscript drafting and revision.
+
+Bellucci has not independently verified the technical proofs and does not assume scholarly responsibility for their correctness. This is an AI-generated research note without an accountable scholarly author byline or independent peer review. Independent specialist scrutiny is invited. No hardware experiment, laboratory data or definitive priority certification is claimed.
 
 ## Sharp Limits of Equal-Time Entanglement Tomography in AdS₃ Gravity
 

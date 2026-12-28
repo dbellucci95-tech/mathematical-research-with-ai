@@ -1,3 +1,7 @@
+# Quantum interfaces — 28 December 2026
+
+Added the first public issue (v1.0) of *Topological Obstructions to Reversible Quantum Interfaces*, following the archive’s established title-first AI-generated-note convention. The seven previous notes are unchanged. The new note is not independently peer reviewed and has no accountable scholarly byline.
+
 # Holographic tomography — 27 December 2026
 
 Added the first public issue (v1.2) of *Sharp Limits of Equal-Time Entanglement Tomography in AdS₃ Gravity*, following the archive’s established title-first AI-generated-note convention. The six previous notes are unchanged. The new note is not independently peer reviewed and has no accountable scholarly byline.
