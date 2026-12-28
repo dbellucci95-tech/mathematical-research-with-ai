@@ -1,3 +1,7 @@
+# Hidden quantum calibration — 28 December 2026
+
+Added the first public issue (v1.0) of *The Cost of Local Calibration in Quantum Walks with Dark Momenta*, following the archive’s established title-first AI-generated-note convention. The eight previous notes are unchanged. The new note is not independently peer reviewed and has no accountable scholarly byline.
+
 # Quantum interfaces — 28 December 2026
 
 Added the first public issue (v1.0) of *Topological Obstructions to Reversible Quantum Interfaces*, following the archive’s established title-first AI-generated-note convention. The seven previous notes are unchanged. The new note is not independently peer reviewed and has no accountable scholarly byline.

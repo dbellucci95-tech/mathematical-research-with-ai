@@ -2,7 +2,21 @@
 
 [Preprint archive](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/) · [SHA-256 checksums](SHA256SUMS) · [Historical v1.0](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/cb7cf58461d2dae83e4469ea73dc89f86e450fa5) · [Historical v1.1](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/41c4eac815b9299f50b89828a88431062006df34) · [Editorial changes](CHANGELOG.md)
 
-Eight standalone AI-generated mathematical research notes, available for independent specialist scrutiny. Editorial version 1.2 of the first six notes (26 December 2026) revises the contribution disclosures and citation metadata. All mathematical statements, proofs, examples, calculations and bibliographies are unchanged. Davide Bellucci’s distinct conceptual and research-direction contributions are credited individually. He has not independently verified the technical proofs and does not assume scholarly responsibility for their correctness. All eight notes use title-first citations without a scholarly author byline. This attribution supersedes every earlier byline and responsibility statement, including the former Ising byline. Historical versions are retained for provenance, not as current attribution statements. No independent peer review or definitive priority certification is claimed.
+Nine standalone AI-generated mathematical research notes, available for independent specialist scrutiny. Editorial version 1.2 of the first six notes (26 December 2026) revises the contribution disclosures and citation metadata. All mathematical statements, proofs, examples, calculations and bibliographies are unchanged. Davide Bellucci’s distinct conceptual and research-direction contributions are credited individually. He has not independently verified the technical proofs and does not assume scholarly responsibility for their correctness. All nine notes use title-first citations without a scholarly author byline. This attribution supersedes every earlier byline and responsibility statement, including the former Ising byline. Historical versions are retained for provenance, not as current attribution statements. No independent peer review or definitive priority certification is claimed.
+
+## The Cost of Local Calibration in Quantum Walks with Dark Momenta
+
+**AI-generated research note · Version 1.0 · 19 pages** (first publicly issued 28 December 2026).
+
+Theorem 3.1 gives a sharp weighted finite-period calibration criterion. Theorems 4.1–4.2 identify the folded dark-momentum asymptotics and excitation-floor crossover. Theorems 5.1–5.3 derive the exact finite-period costs, asymptotic probe count and randomized witnesses. Theorem 6.1 certifies exact seven-layer attainment at period two; Proposition 7.1 gives the optimal three-setting test. The proposed experiment has not been performed.
+
+[PDF](docs/calibration/Hidden_Quantum_Calibration_v1.0.pdf) · [LaTeX](docs/calibration/Hidden_Quantum_Calibration_v1.0.tex) · [Reading guide](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/calibration/) · [BibTeX](docs/calibration/citation.bib) · [Complete release](docs/calibration/Hidden_Quantum_Calibration_v1.0_Release.zip) · [Checksums](docs/calibration/SHA256SUMS.txt) · [Licence](docs/calibration/LICENSE-NOTE.txt)
+
+**Conceptual contribution and research direction.** Davide Bellucci initiated and directed the development of the higher computational ruliad within the unified generativity programme, emphasizing physically testable consequences.
+
+**Technical development and writing.** ChatGPT (OpenAI), an AI system, carried out the mathematical exploration, proof derivation, literature comparison, computational checks, experimental design and manuscript drafting and revision.
+
+Bellucci has not independently verified the technical proofs and does not assume scholarly responsibility for their correctness. This is an AI-generated research note without an accountable scholarly author byline or independent peer review. Independent specialist scrutiny is invited. No hardware experiment, laboratory data or definitive priority certification is claimed.
 
 ## Topological Obstructions to Reversible Quantum Interfaces
 
