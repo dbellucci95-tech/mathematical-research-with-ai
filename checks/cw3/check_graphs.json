@@ -1,0 +1,15 @@
+{
+  "width_certificates_and_two_pins": {"n_min":3,"n_max":29},
+  "full_formula_proper_restrictions_rejected": {"3":1023,"4":4095,"5":16383,"6":65535,"7":262143,"8":1048575},
+  "extensions_at_fixed_pin": [
+    {"n":3,"added":1,"tested":1024,"reject":0,"marker_at_t":128,"multiple_differences":568,"multiple_heads":291,"continuation":37},
+    {"n":4,"added":1,"tested":4096,"reject":0,"marker_at_t":512,"multiple_differences":3404,"multiple_heads":136,"continuation":44},
+    {"n":5,"added":1,"tested":16384,"reject":0,"marker_at_t":2048,"multiple_differences":14118,"multiple_heads":163,"continuation":55},
+    {"n":6,"added":1,"tested":65536,"reject":0,"marker_at_t":8192,"multiple_differences":57078,"multiple_heads":192,"continuation":74},
+    {"n":7,"added":1,"tested":262144,"reject":0,"marker_at_t":32768,"multiple_differences":229044,"multiple_heads":223,"continuation":109},
+    {"n":8,"added":1,"tested":1048576,"reject":0,"marker_at_t":131072,"multiple_differences":917072,"multiple_heads":256,"continuation":176},
+    {"n":3,"added":2,"tested":2097152,"reject":0,"marker_at_t":491520,"multiple_differences":1428096,"multiple_heads":175510,"continuation":2026}
+  ],
+  "without_head_uniqueness_control": "fails_as_expected",
+  "all_labeled_graphs_order_7": {"tested":2097152,"models":76230,"one_vertex_extensions_of_models_accepted":9757440}
+}

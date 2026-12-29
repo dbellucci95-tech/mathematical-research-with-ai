@@ -1,0 +1,26 @@
+# Finite checks for monoid compression · v1.3
+
+Run these commands from the directory containing `check_derivatives.py`. Use Python 3.10 or later with the standard library and assertions enabled. The recorded run used Python 3.12.16.
+
+```sh
+set -eu
+mkdir -p build
+python3 -B check_derivatives.py > build/observed.json
+cmp derivatives.json build/observed.json
+```
+
+The commands completed successfully and reproduced the JSON byte for byte. The file specifies the six binary presentations, their seals, the degree limits and each rank computation.
+
+## Method
+
+The homogeneous examples allow exact enumeration at each word length. The script constructs the equivalence classes of words by performing the replacements in both directions in every context. For each contextual relation it computes the original derivative and the compressed derivative in exterior coordinates.
+
+Stacking the compressed rows below the original ones leaves the rank unchanged. This tests that the proposed quotient map is well defined. Adding columns formed from pairs of annihilator elements with zero target also leaves the stacked rank unchanged. The rank of the added columns alone equals both the difference of the original and target ranks and the raw tensor dimension less the rank of the balancing relations.
+
+## Results
+
+The script checks 180 degree–prime combinations over the fields of orders 2, 3 and 101. In 66 cases the kernel is nonzero. In 12 cases balancing over the short-return algebra changes the dimension. For example, the relation `aaaaa = aabaa` with seal `aa` gives a raw dimension of 6 in degree 9 and a balanced dimension of 5.
+
+A separate substitution check uses `ababa = aba` with seal `aba`. Two copies of the short return `ba` give the word `abababa`, which reduces to the seal in two steps. The test makes no truncation of the nonhomogeneous congruence.
+
+These are checks of specific maps and finite instances. They cannot establish integral exactness in all degrees or the general finiteness theorem.

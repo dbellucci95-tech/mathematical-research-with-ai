@@ -1,0 +1,320 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,tikz}
+\usepackage[top=27mm,bottom=27mm,left=30mm,right=30mm,headsep=9mm]{geometry}
+\usepackage[unicode,hidelinks,bookmarksnumbered,
+ pdfauthor={AI-generated research note},
+ pdftitle={Extension preservation fails at linear clique-width three and twin-width one},
+ pdfsubject={Version 1.3, 29 December 2026}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\cw}{\operatorname{cw}}
+\newcommand{\lcw}{\operatorname{lcw}}
+\newcommand{\tww}{\operatorname{tww}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\pagestyle{headings}
+\raggedbottom
+\linespread{1.03}
+\widowpenalty=10000 \clubpenalty=10000
+\setlength{\parskip}{2pt plus .2pt}
+\title[Extension preservation at small widths]{Extension preservation fails at linear clique-width three and twin-width one}
+\author[AI-generated research note]{AI-generated research note}
+\date{Version 1.3, 29 December 2026. First issued 20 December 2026}
+\thanks{Contribution and review details appear at the end of the paper.}
+\begin{document}
+\begin{abstract}
+A single first-order sentence preserved by induced extensions on finite
+graphs has arbitrarily large minimal models of linear clique-width three
+and twin-width one. This gives negative answers to two questions of
+Eleftheriadis. In the construction, a clique marks successive edges of
+a path. Each edge loses one marker, and all edges losing the same
+marker must have the same head. This forces any extension satisfying
+the local conditions to preserve the entire set of heads.
+\end{abstract}
+\maketitle
+
+\section{The width thresholds}
+
+We work with finite simple undirected graphs, including the empty
+graph, in the language of adjacency and equality. A sentence is
+\emph{preserved by extensions} on a class if, for any two graphs
+$H,G$ in the class with $H$ induced in $G$, truth in $H$ implies
+truth in $G$. A class has \emph{extension preservation} if each such
+first-order sentence is equivalent there to an existential sentence
+with quantifier-free matrix. We allow truth constants.
+
+Eleftheriadis used two interleaved orders to exhibit failure of
+extension preservation at linear clique-width four
+\cite[Theorem~7, Observation~8 and Corollary~9]{E}.
+He asked whether preservation holds at clique-width three or at
+twin-width one \cite[\S5, p.~7:15]{E}. The same family answers both
+questions.
+
+\begin{theorem}\label{main}
+There is a first-order sentence $\Phi$ of quantifier rank at most seven
+preserved by induced extensions on all finite graphs. For every $n\ge3$
+there is a model $G_n$ of $\Phi$ with
+\[
+ |V(G_n)|=2n+4,\qquad \cw(G_n)=\lcw(G_n)=3,\qquad \tww(G_n)=1
+\]
+such that no proper induced subgraph of $G_n$ satisfies $\Phi$.
+\end{theorem}
+
+On a hereditary class (one closed under induced subgraphs), an
+extension-preserved sentence has an existential equivalent exactly
+when its minimal models have bounded order \cite[Lemma~2]{E}. Indeed,
+the witnesses for an existential sentence induce a model of order at
+most the number of variables. Conversely, a bound leaves only finitely
+many minimal models up to isomorphism. The disjunction of their
+existential induced diagrams suffices, since every finite model
+contains a minimal one. Each diagram specifies distinct vertices
+and all adjacencies and nonadjacencies among them.
+
+Thus $\Phi$ has no existential equivalent on any hereditary class
+containing $G_n$ for arbitrarily large $n$. This includes the
+intersection of the classes of linear clique-width at most three
+and twin-width at most one. We prove sharpness of the width bounds
+in \S\ref{widths}.
+
+\section{The sentence}\label{sentence}
+Start with the path $s=x_1,x_2,\ldots,x_n=t$. Attach a square
+$s,a,r,b$ in cyclic order at $s$ and two leaves $d,e$ at $t$. To
+obtain $G_n$, add a clique $Y=\{y_1,\ldots,y_{n-1}\}$ of
+\emph{markers} with
+\begin{equation}\label{prefix}
+ N(y_i)\setminus Y=\{a,r,b\}\cup\{x_1,\ldots,x_i\}.
+\end{equation}
+These are all the edges. At the $i$th path edge, $y_i$ is the only
+marker adjacent to $x_i$ but missing $x_{i+1}$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=0.86cm,
+ v/.style={circle,draw,fill=white,inner sep=1.8pt,font=\small},
+ every path/.style={line width=.6pt}]
+\node[v] (s) at (1,0) {$s$};
+\node[v] (a) at (0,0.82) {$a$};
+\node[v] (r) at (-1,0) {$r$};
+\node[v] (b) at (0,-.82) {$b$};
+\draw (s)--(a)--(r)--(b)--(s);
+\foreach \i in {2,...,5}{\node[v] (x\i) at ({1+1.83*(\i-1)},0) {$x_{\i}$};}
+\node[v] (t) at (10.15,0) {$t$};
+\node[v] (d) at (11.26,.78) {$d$};
+\node[v] (e) at (11.26,-.78) {$e$};
+\draw (t)--(d) (t)--(e);
+\foreach \p/\u/\i in {s/x2/1,x2/x3/2,x3/x4/3,x4/x5/4,x5/t/5}{
+\draw[->,>=stealth] (\p)--node[above,font=\small] {$y_{\i}$} (\u);}
+\end{tikzpicture}\par
+{\small The vertices outside $Y$ in $G_6$. Each arrow records the loss of its label.}
+\end{center}
+
+In an arbitrary graph, let $P(s,a,t)$ require pairwise distinct
+parameters and both of the following conditions.
+\begin{enumerate}
+\item Some $r,b,z$ give an induced square $s,a,r,b$ in that order,
+with $z$ outside the square adjacent to $s$ and nonadjacent to $r$.
+\item The vertex $t$ is nonadjacent to $s$ and $a$ and has three
+pairwise nonadjacent distinct neighbours.
+\end{enumerate}
+The two choices of witnesses are independent. In particular $z$ can
+be a neighbour of $t$, as it is in $G_3$.
+
+Given these parameters, define
+\[
+ Y=N(s)\cap N(a),\qquad X=V(G)\setminus Y,\qquad M(u)=N(u)\cap Y.
+\]
+We have $s,t\in X$ and $M(s)=Y$. No clique condition is imposed on $Y$.
+For $u,v\in X$ and $y\in Y$, put
+\[
+ D_y(u,v):=E(u,v)\land E(u,y)\land\neg E(v,y),\qquad
+ u\to v\ \Longleftrightarrow\ \exists y\in Y\,D_y(u,v).
+\]
+Call $u\to v$ a step. If $D_y(u,v)$ holds, it loses $y$ and $v$ is
+a head for $y$. Write $H_y(v):=\exists u\in X\,D_y(u,v)$.
+
+Let $A$ require $M(t)=\varnothing$ and the two local conditions
+\begin{enumerate}
+\item $|M(u)\mathbin\triangle M(v)|\le1$ for every edge $uv$ in $G[X]$,
+\item each marker has at most one head, allowing several steps to that head.
+\end{enumerate}
+Let $B$ require an initial step and continuation from each head other than $t$,
+\[
+ (\exists v\in X\ s\to v)\ \land\
+ \forall v\in X\,\big[(v\ne t\land\exists u\in X\ u\to v)
+                   \Rightarrow\exists w\in X\ v\to w\big].
+\]
+Here $A$ controls which steps may coexist, while $B$ imposes no
+condition on a vertex merely because a step starts there. The
+sentence is
+\begin{equation}\label{sentenceform}
+ \Phi=\exists s\,\exists a\,\exists t\,[P\land(A\Rightarrow B)] .
+\end{equation}
+
+For fixed parameters, every failure of $A$ has witnesses among
+vertices already present. They are a marker adjacent to $t$, two
+markers distinguishing the ends of an edge, or two steps losing one
+marker at different heads. All these witnesses persist in induced
+extensions because membership in $X,Y$ is quantifier-free.
+
+Both $P$ and $B$ have rank
+at most three. The first local condition quantifies two endpoints
+and two markers. The second quantifies $y$ and two possible heads,
+with the witnesses in the two occurrences of $H_y$ in separate
+branches. Thus $A$ has rank at most four, giving the bound in
+Theorem~\ref{main}.
+
+Separately, $\Phi$ has a prenex equivalent with prefix
+$\exists^*\forall^*\exists^*$. A failure of $A$ has existential
+witnesses. Quantify these, the witnesses for $P$ and the initial
+step in the first block. The variables for any proposed incoming
+step are universal, leaving only an outgoing step to witness.
+The parameters allow arbitrary values in unused disjuncts.
+Both forms reject the empty graph.
+
+\newpage
+\section{Preservation and minimality}\label{proofs}
+\begin{lemma}\label{path}
+Whenever $P,A,B$ hold, there is a directed path from $s$ to $t$
+losing each marker exactly once. Its vertices other than $s$ are
+precisely the heads in the graph.
+\end{lemma}
+\begin{proof}
+Every step losing $y$ satisfies $M(v)=M(u)\setminus\{y\}$ by
+the first local condition. Starting at $s$, continue by $B$ until
+reaching $t$. The strict decrease of $|M|$ forbids repetition and
+forces termination, which $B$ allows only at $t$. Since $M(s)=Y$
+and $M(t)=\varnothing$, every marker is lost exactly once. Uniqueness
+of its head puts every head on the path.
+\end{proof}
+
+\begin{proposition}\label{pres}
+The sentence $\Phi$ is preserved by induced extensions.
+\end{proposition}
+\begin{proof}
+Let $G\models\Phi$ and retain witnessing parameters in an induced
+extension $G'$. The witnesses for $P$ persist, and every old vertex
+retains its membership in $X$ or $Y$. If $A$ fails in $G'$, the same
+parameters suffice by \eqref{sentenceform}. Otherwise $A$ holds also
+in $G$, since every failure of $A$ would persist. Thus $B$ holds in
+$G$ and we may use the path of Lemma~\ref{path}.
+
+A new marker would be adjacent to $s$ and nonadjacent to $t$.
+At its first loss along the old path, two markers would distinguish
+the ends of the same edge, contrary to $A$ in $G'$. Hence there are
+no new markers. Each marker already has a head on the path, so every
+step in $G'$ ends at an old head. The old path supplies the required
+continuations and initial step, proving $B$ in $G'$.
+\end{proof}
+
+\begin{proposition}\label{min}
+For $n\ge3$, the graph $G_n$ is a minimal induced model of $\Phi$.
+\end{proposition}
+\begin{proof}
+First determine every possible choice of parameters. The displayed
+square is the unique induced square. Indeed, delete $d,e$ and then
+$x_n,\ldots,x_2$ in decreasing order. Each deleted vertex has a
+clique of remaining neighbours, for $x_j$ consisting of $x_{j-1}$
+and the $y_i$ with $i\ge j$. Such a vertex lies on no induced square.
+The remaining markers are universal, so none lies on an induced square
+either.
+
+Only $x_2$ outside the square distinguishes opposite vertices, and
+its only neighbour there is $x_1$. Thus $s=x_1$, $z=x_2$ and either
+square neighbour can serve as $a$. Both choices recover exactly
+the clique $Y$. Every square vertex and marker is adjacent to $s$ or to $a$. For $2\le j<n$, the neighbours of $x_j$ are covered by
+two cliques, $\{x_{j-1}\}\cup\{y_i:i\ge j\}$ and $\{x_{j+1}\}$.
+Neither these vertices nor the leaves can serve as $t$. This forces
+$t=x_n$ with witnesses $x_{n-1},d,e$.
+
+For either parameter choice, \eqref{prefix} gives
+$M(x_j)=\{y_i:i\ge j\}$. The square has constant marker set $Y$ and
+the two leaves have empty marker sets. The only steps are
+$x_i\to x_{i+1}$, each witnessed only by $y_i$. Hence $P,A,B$ hold.
+
+If an induced subgraph satisfies $\Phi$, its witnesses for $P$ persist
+in $G_n$. They force the entire square, the endpoints and both leaves
+to survive. For either choice of $a$, condition $A$ descends to the
+subgraph, so $B$ holds there too. Its path from Lemma~\ref{path}
+retains every step and witnessing marker in $G_n$. The only such
+path uses every $x_i$ and requires every $y_i$. Thus the subgraph
+is $G_n$.
+\end{proof}
+
+\section{The width certificates}\label{widths}
+Clique-width counts the fewest labels needed to build a graph from
+labelled singletons by disjoint union, relabelling an entire class and
+joining two distinct classes by all possible edges. Linear clique-width
+requires a singleton operand at each union. For twin-width, merge parts
+of a partition two at a time from singletons to one part. A pair of
+parts is mixed if some but not all cross edges occur. Minimize the
+maximum number of mixed partners of any part at any stage
+\cite[\S2.2]{A}. All three parameters are hereditary. Delete absent
+singletons from an expression, suppressing empty operands, or restrict
+partitions and discard empty parts and repeated stages. Give the
+empty graph width zero.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+For a linear expression start with $r$ in label $0$, $s$ in $1$
+and $a,b$ in $2$, adding one vertex at a time. Join $2$ to $0$ and
+to $1$, then relabel $2$ as $0$. This makes the square.
+
+At stage $i$, only $x_i$ bears label $1$ and all other vertices bear
+$0$. Introduce $y_i$ in $2$, join $2$ to both old classes and merge
+$2$ into $0$. This gives exactly \eqref{prefix} and joins $y_i$ to
+the earlier markers. Introduce $x_{i+1}$ in $2$, join $2$ to $1$
+alone and relabel $1$ as $0$, then $2$ as $1$. This restores the
+invariant. After stage $n-1$, add $d,e$ in $2$ and join $2$ to $1$.
+
+For twin-width, first merge the twin pairs $d,e$ and $a,b$.
+Merge $s,r$ and absorb $\{a,b\}$ into the resulting part. At each
+of these last two stages only the growing part and $\{x_2\}$ are
+mixed. Next absorb the singletons in order
+\[
+ y_1,x_2,y_2,x_3,\ldots,y_{n-1},x_n .
+\]
+Just before and just after absorbing $y_i$, all remaining markers
+are complete to the growing part. Only $x_{i+1}$ is mixed with it,
+by adjacency to $x_i$ and nonadjacency to $r$. Later path vertices
+and the leaf pair miss it altogether. All pairs outside it are
+homogeneous since the leaves are twins. After absorbing $x_n$ only
+the leaf pair remains to be merged. This gives width at most one.
+
+Finally, $a,s,x_2,x_3$ induce $P_4$. Its complement is connected.
+A connected two-label graph of order at least two has disconnected
+complement, since a join of two nonempty classes must follow the
+last disjoint union and these classes exhaust the vertices. Also
+$P_4$ has no twins, whereas a first merger of width zero requires
+twins. Heredity gives the lower bounds. The path, three additional square vertices, two leaves and $n-1$ markers give $2n+4$ vertices. Applying Propositions~\ref{pres} and~\ref{min} proves the theorem.
+\end{proof}
+
+\begin{corollary}
+The first bounds at which extension preservation fails are three for
+clique-width and linear clique-width, and one for twin-width.
+\end{corollary}
+\begin{proof}
+By the $P_4$ argument, all smaller bounds give hereditary subclasses
+of the $P_4$-free graphs. These are well-quasi-ordered by induced
+embedding \cite{D}. Pairwise nonisomorphic minimal models form an
+antichain, hence are finite in number. Apply the criterion in \S1.
+\end{proof}
+
+\section*{Contributions and review}
+Davide Bellucci selected the clique-width-three case and requested
+critical scrutiny of preservation and minimality. ChatGPT (OpenAI)
+developed the construction, proofs, finite checks and manuscript.
+Bellucci has not independently verified the proofs and does not
+assume scholarly responsibility for their correctness. Independent
+expert review is outstanding.
+
+\begin{thebibliography}{9}
+\bibitem{A} J. Ahn, H. Jacob, N. K\"ohler, C. Paul, A. Reinald and S. Wiederrecht,
+\emph{Twin-width one}, STACS 2025, LIPIcs \textbf{327} (2025), 6:1--6:19.
+\doi{10.4230/LIPIcs.STACS.2025.6}.
+\bibitem{D} P. Damaschke, \emph{Induced subgraphs and well-quasi-ordering},
+J. Graph Theory \textbf{14} (1990), 427--435. \doi{10.1002/jgt.3190140406}.
+\bibitem{E} I. Eleftheriadis, \emph{Extension preservation on dense graph classes},
+CSL 2025, LIPIcs \textbf{326} (2025), 7:1--7:21.
+\doi{10.4230/LIPIcs.CSL.2025.7}.
+\end{thebibliography}
+\end{document}

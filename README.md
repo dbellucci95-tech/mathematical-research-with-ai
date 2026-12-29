@@ -1,8 +1,10 @@
 # Mathematical Research with AI
 
-[Preprint archive](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/) · [SHA-256 checksums](SHA256SUMS) · [Historical v1.0](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/cb7cf58461d2dae83e4469ea73dc89f86e450fa5) · [Historical v1.1](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/41c4eac815b9299f50b89828a88431062006df34) · [Editorial changes](CHANGELOG.md)
+[Preprint archive](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/) · [SHA-256 checksums](SHA256SUMS) · [Historical v1.0](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/cb7cf58461d2dae83e4469ea73dc89f86e450fa5) · [Historical v1.1](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/41c4eac815b9299f50b89828a88431062006df34) · [Revision history](CHANGELOG.md)
 
-Nine standalone AI-generated mathematical research notes, available for independent specialist scrutiny. Editorial version 1.2 of the first six notes (26 December 2026) revises the contribution disclosures and citation metadata. All mathematical statements, proofs, examples, calculations and bibliographies are unchanged. Davide Bellucci’s distinct conceptual and research-direction contributions are credited individually. He has not independently verified the technical proofs and does not assume scholarly responsibility for their correctness. All nine notes use title-first citations without a scholarly author byline. This attribution supersedes every earlier byline and responsibility statement, including the former Ising byline. Historical versions are retained for provenance, not as current attribution statements. No independent peer review or definitive priority certification is claimed.
+Nine standalone AI-generated mathematical research notes, open for independent specialist scrutiny. The current editions and the [revision history](CHANGELOG.md) distinguish manuscript changes from updates to reproducibility materials. Earlier downloads remain available at their original URLs. [Snapshot before the 29 December revisions](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/c5530494412448d71fc57649e55c483f4157a678).
+
+Citations begin with the paper title. Davide Bellucci’s conceptual and research-direction contributions are credited individually. ChatGPT (OpenAI) developed the mathematical arguments and manuscripts. Bellucci has not independently verified the technical proofs and does not assume scholarly responsibility for their correctness. The current contribution statements supersede previous bylines, including the former Ising byline. No independent peer review or definitive priority certification is claimed.
 
 ## The Cost of Local Calibration in Quantum Walks with Dark Momenta
 
@@ -10,7 +12,9 @@ Nine standalone AI-generated mathematical research notes, available for independ
 
 Theorem 3.1 gives a sharp weighted finite-period calibration criterion. Theorems 4.1–4.2 identify the folded dark-momentum asymptotics and excitation-floor crossover. Theorems 5.1–5.3 derive the exact finite-period costs, asymptotic probe count and randomized witnesses. Theorem 6.1 certifies exact seven-layer attainment at period two; Proposition 7.1 gives the optimal three-setting test. The proposed experiment has not been performed.
 
-[PDF](docs/calibration/Hidden_Quantum_Calibration_v1.0.pdf) · [LaTeX](docs/calibration/Hidden_Quantum_Calibration_v1.0.tex) · [Reading guide](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/calibration/) · [BibTeX](docs/calibration/citation.bib) · [Complete release](docs/calibration/Hidden_Quantum_Calibration_v1.0_Release.zip) · [Checksums](docs/calibration/SHA256SUMS.txt) · [Licence](docs/calibration/LICENSE-NOTE.txt)
+The 29 December package adds missing [replay dependencies](docs/calibration/requirements.txt). The manuscript is unchanged. The [original package](docs/calibration/Hidden_Quantum_Calibration_v1.0_Release.zip) remains available.
+
+[PDF](docs/calibration/Hidden_Quantum_Calibration_v1.0.pdf) · [LaTeX](docs/calibration/Hidden_Quantum_Calibration_v1.0.tex) · [Reading guide](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/calibration/) · [BibTeX](docs/calibration/citation.bib) · [Complete release](docs/calibration/Hidden_Quantum_Calibration_v1.0_Release_r1.zip) · [Checksums](docs/calibration/SHA256SUMS.txt) · [Licence](docs/calibration/LICENSE-NOTE.txt)
 
 **Conceptual contribution and research direction.** Davide Bellucci initiated and directed the development of the higher computational ruliad within the unified generativity programme, emphasizing physically testable consequences.
 
@@ -20,11 +24,11 @@ Bellucci has not independently verified the technical proofs and does not assume
 
 ## Topological Obstructions to Reversible Quantum Interfaces
 
-**AI-generated research note · Version 1.0 · 15 pages** (first publicly issued 28 December 2026).
+**AI-generated research note · Version 1.1 · 15 pages** · 29 December 2026 (first publicly issued 28 December 2026).
 
-Theorems 1–2 identify exact minimum classical communication and unassisted minimax errors via the topology of comparison bundles. Theorem 3 derives the sharp contrast-loss count on the four-sphere and the corresponding recovery error. Theorem 6 establishes a finite shared-quantum-memory obstruction; Theorem 7 and Proposition 8 give concrete exchange-system realizations. Section 6 gives a prospective four-qubit digital simulation with a separately calibrated entanglement witness. No hardware observations or unrestricted field-theory duality are claimed.
+Theorems 1–2 identify exact minimum classical communication and unassisted minimax errors via the topology of comparison bundles. Theorem 3 derives the sharp contrast-loss count on the four-sphere and the corresponding recovery error. For nonzero relative charge, Theorem 6 gives an obstruction for shared resources with constant finite receiver rank. Theorem 7 and Proposition 8 give concrete exchange-system realizations. Section 6 gives a prospective four-qubit digital simulation with a separately calibrated entanglement witness. No hardware observations or unrestricted field-theory duality are claimed.
 
-[PDF](docs/quantum/Topological_Obstructions_to_Reversible_Quantum_Interfaces_v1.0.pdf) · [LaTeX](docs/quantum/Topological_Obstructions_to_Reversible_Quantum_Interfaces_v1.0.tex) · [Reading guide](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/quantum/) · [BibTeX](docs/quantum/citation.bib) · [Complete release](docs/quantum/Topological_Obstructions_to_Reversible_Quantum_Interfaces_v1.0_Release.zip) · [Checksums](docs/quantum/SHA256SUMS.txt) · [Licence](docs/quantum/LICENSE-NOTE.txt)
+[PDF](docs/quantum/Topological_Obstructions_to_Reversible_Quantum_Interfaces_v1.1.pdf) · [LaTeX](docs/quantum/Topological_Obstructions_to_Reversible_Quantum_Interfaces_v1.1.tex) · [Reading guide](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/quantum/) · [BibTeX](docs/quantum/citation.bib) · [Complete release](docs/quantum/Topological_Obstructions_to_Reversible_Quantum_Interfaces_v1.1_Release.zip) · [Checksums](docs/quantum/SHA256SUMS.txt) · [Licence](docs/quantum/LICENSE-NOTE.txt) · [Previous PDF](docs/quantum/Topological_Obstructions_to_Reversible_Quantum_Interfaces_v1.0.pdf) · [Previous ZIP](docs/quantum/Topological_Obstructions_to_Reversible_Quantum_Interfaces_v1.0_Release.zip)
 
 **Conceptual contribution and research direction.** Davide Bellucci initiated and directed the search for intrinsic higher-flow dualities in dynamically saturated landscapes of physical theories, emphasizing realistic physical models and the preservation of observable distinctions.
 
@@ -48,11 +52,11 @@ Bellucci does not assume scholarly responsibility for correctness. This is an AI
 
 ## Extension preservation fails at linear clique-width three and twin-width one
 
-**AI-generated research note · Editorial v1.2 · 9 pages** (first issued 20 December 2026).
+**AI-generated research note · Version 1.3 · 4 pages** · 29 December 2026 (first issued 20 December 2026).
 
-Theorem 1 constructs a sentence of quantifier rank at most seven with unbounded minimal models of linear clique-width three and twin-width one, preserved under induced extensions on finite graphs. The width calculations and fixed-rank decision procedure are explicit.
+Theorem 1 constructs a sentence of quantifier rank at most seven with unbounded minimal models of linear clique-width three and twin-width one, preserved under induced extensions on finite graphs. The [C++17 checks](checks/cw3/) test the width constructions, restrictions, extensions and a failure of a weakened sentence.
 
-[PDF](docs/graphs/Extension_preservation_v1.2.pdf) · [LaTeX](docs/graphs/Extension_preservation_v1.2.tex) · [Reading guide](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/graphs/) · [BibTeX](docs/graphs/citation.bib) · [Complete release](docs/graphs/Extension_preservation_v1.2_Release.zip) · [Checksums](docs/graphs/SHA256SUMS.txt) · [Licence](docs/graphs/LICENSE-NOTE.txt) · [Historical v1.0](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/cb7cf58461d2dae83e4469ea73dc89f86e450fa5/docs/graphs) · [Historical v1.1](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/41c4eac815b9299f50b89828a88431062006df34/docs/graphs)
+[PDF](docs/graphs/Extension_preservation_v1.3.pdf) · [LaTeX](docs/graphs/Extension_preservation_v1.3.tex) · [Reading guide](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/graphs/) · [BibTeX](docs/graphs/citation.bib) · [Complete release](docs/graphs/Extension_preservation_v1.3_Release.zip) · [Checksums](docs/graphs/SHA256SUMS.txt) · [Licence](docs/graphs/LICENSE-NOTE.txt) · [Historical v1.0](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/cb7cf58461d2dae83e4469ea73dc89f86e450fa5/docs/graphs) · [Historical v1.1](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/41c4eac815b9299f50b89828a88431062006df34/docs/graphs) · [Previous PDF](docs/graphs/Extension_preservation_v1.2.pdf) · [Previous ZIP](docs/graphs/Extension_preservation_v1.2_Release.zip)
 
 **Conceptual contribution and research direction.** Davide Bellucci selected the clique-width-three case and requested critical scrutiny of the preservation and minimality arguments.
 
@@ -62,11 +66,11 @@ Bellucci has not independently verified the technical proofs and does not assume
 
 ## Compression and two-sided homological finiteness of one-relator monoids
 
-**AI-generated research note · Editorial v1.2 · 21 pages** (first issued 20 December 2026).
+**AI-generated research note · Version 1.3 · 7 pages** · 29 December 2026 (first issued 20 December 2026).
 
-Theorem 1 presents a claimed proof of two-sided homological finiteness for every one-relator monoid on a finite alphabet. The compression argument also treats finite presentations admitting a common sealing word. Sections 5–8 are the central proof obligations for specialist scrutiny.
+Theorem 1 proposes two-sided homological finiteness for every one-relator monoid on a finite alphabet. The main steps are the comparison of conormal modules in Proposition 6 and the proof for the two outer ideals in Lemma 7. The [Python checks](checks/monoid/) cover specified finite degrees.
 
-[PDF](docs/monoids/One_relator_monoids_v1.2.pdf) · [LaTeX](docs/monoids/One_relator_monoids_v1.2.tex) · [Reading guide](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/monoids/) · [BibTeX](docs/monoids/citation.bib) · [Complete release](docs/monoids/One_relator_monoids_v1.2_Release.zip) · [Checksums](docs/monoids/SHA256SUMS.txt) · [Licence](docs/monoids/LICENSE-NOTE.txt) · [Historical v1.0](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/cb7cf58461d2dae83e4469ea73dc89f86e450fa5/docs/monoids) · [Historical v1.1](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/41c4eac815b9299f50b89828a88431062006df34/docs/monoids)
+[PDF](docs/monoids/One_relator_monoids_v1.3.pdf) · [LaTeX](docs/monoids/One_relator_monoids_v1.3.tex) · [Reading guide](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/monoids/) · [BibTeX](docs/monoids/citation.bib) · [Complete release](docs/monoids/One_relator_monoids_v1.3_Release.zip) · [Checksums](docs/monoids/SHA256SUMS.txt) · [Licence](docs/monoids/LICENSE-NOTE.txt) · [Historical v1.0](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/cb7cf58461d2dae83e4469ea73dc89f86e450fa5/docs/monoids) · [Historical v1.1](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/41c4eac815b9299f50b89828a88431062006df34/docs/monoids) · [Previous PDF](docs/monoids/One_relator_monoids_v1.2.pdf) · [Previous ZIP](docs/monoids/One_relator_monoids_v1.2_Release.zip)
 
 **Conceptual contribution and research direction.** Davide Bellucci initiated the investigation of two-sided homological finiteness and requested separate examination of both arguments for the unbordered case.
 
@@ -76,11 +80,11 @@ Bellucci has not independently verified the technical proofs and does not assume
 
 ## A Galois Correspondence for Finite Higher Local Systems
 
-**AI-generated research note · Editorial v1.2 · 11 pages** (first issued 21 December 2026).
+**AI-generated research note · Version 1.3 · 11 pages** · 29 December 2026 (first issued 21 December 2026).
 
 Theorem A classifies full replete subcategories of finite higher local systems under the stated closure conditions. Theorem B treats the fibre functor, and Theorem 6.2 computes an explicit higher homotopy group.
 
-[PDF](docs/galois/A_Galois_Correspondence_for_Finite_Higher_Local_Systems_v1.2.pdf) · [LaTeX](docs/galois/A_Galois_Correspondence_for_Finite_Higher_Local_Systems_v1.2.tex) · [Reading guide](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/galois/) · [BibTeX](docs/galois/citation.bib) · [Complete release](docs/galois/A_Galois_Correspondence_for_Finite_Higher_Local_Systems_v1.2_Release.zip) · [Checksums](docs/galois/SHA256SUMS.txt) · [Licence](docs/galois/LICENSE-NOTE.txt) · [Historical v1.0](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/cb7cf58461d2dae83e4469ea73dc89f86e450fa5/docs/galois) · [Historical v1.1](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/41c4eac815b9299f50b89828a88431062006df34/docs/galois)
+[PDF](docs/galois/A_Galois_Correspondence_for_Finite_Higher_Local_Systems_v1.3.pdf) · [LaTeX](docs/galois/A_Galois_Correspondence_for_Finite_Higher_Local_Systems_v1.3.tex) · [Reading guide](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/galois/) · [BibTeX](docs/galois/citation.bib) · [Complete release](docs/galois/A_Galois_Correspondence_for_Finite_Higher_Local_Systems_v1.3_Release.zip) · [Checksums](docs/galois/SHA256SUMS.txt) · [Licence](docs/galois/LICENSE-NOTE.txt) · [Historical v1.0](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/cb7cf58461d2dae83e4469ea73dc89f86e450fa5/docs/galois) · [Historical v1.1](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/41c4eac815b9299f50b89828a88431062006df34/docs/galois) · [Previous PDF](docs/galois/A_Galois_Correspondence_for_Finite_Higher_Local_Systems_v1.2.pdf) · [Previous ZIP](docs/galois/A_Galois_Correspondence_for_Finite_Higher_Local_Systems_v1.2_Release.zip)
 
 **Conceptual contribution and research direction.** Davide Bellucci proposed studying generation through internal indistinguishability and directed the research toward that structural question.
 
@@ -90,11 +94,11 @@ Bellucci has not independently verified the technical proofs and does not assume
 
 ## Recognition and Primitive Generation for Theories with Nonunique Witnesses
 
-**AI-generated research note · Editorial v1.2 · 18 pages** (first issued 21 December 2026).
+**AI-generated research note · Version 1.3 · 18 pages** · 29 December 2026 (first issued 21 December 2026).
 
 Theorems A–C study weak reflection, recognition of reduct equivalences and coherent families of answers over ordinary small parameter categories, with precisely stated presentation and truncation hypotheses.
 
-[PDF](docs/recognition/Recognition_and_Primitive_Generation_for_Theories_with_Nonunique_Witnesses_v1.2.pdf) · [LaTeX](docs/recognition/Recognition_and_Primitive_Generation_for_Theories_with_Nonunique_Witnesses_v1.2.tex) · [Reading guide](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/recognition/) · [BibTeX](docs/recognition/citation.bib) · [Complete release](docs/recognition/Recognition_and_Primitive_Generation_for_Theories_with_Nonunique_Witnesses_v1.2_Release.zip) · [Checksums](docs/recognition/SHA256SUMS.txt) · [Licence](docs/recognition/LICENSE-NOTE.txt) · [Historical v1.0](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/cb7cf58461d2dae83e4469ea73dc89f86e450fa5/docs/recognition) · [Historical v1.1](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/41c4eac815b9299f50b89828a88431062006df34/docs/recognition)
+[PDF](docs/recognition/Recognition_and_Primitive_Generation_for_Theories_with_Nonunique_Witnesses_v1.3.pdf) · [LaTeX](docs/recognition/Recognition_and_Primitive_Generation_for_Theories_with_Nonunique_Witnesses_v1.3.tex) · [Reading guide](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/recognition/) · [BibTeX](docs/recognition/citation.bib) · [Complete release](docs/recognition/Recognition_and_Primitive_Generation_for_Theories_with_Nonunique_Witnesses_v1.3_Release.zip) · [Checksums](docs/recognition/SHA256SUMS.txt) · [Licence](docs/recognition/LICENSE-NOTE.txt) · [Historical v1.0](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/cb7cf58461d2dae83e4469ea73dc89f86e450fa5/docs/recognition) · [Historical v1.1](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/41c4eac815b9299f50b89828a88431062006df34/docs/recognition) · [Previous PDF](docs/recognition/Recognition_and_Primitive_Generation_for_Theories_with_Nonunique_Witnesses_v1.2.pdf) · [Previous ZIP](docs/recognition/Recognition_and_Primitive_Generation_for_Theories_with_Nonunique_Witnesses_v1.2_Release.zip)
 
 **Conceptual contribution and research direction.** Davide Bellucci formulated the motivating question of recognition by internal distinctions, and directed the inquiry into how recognition can be grounded in intrinsically available operations and comparisons rather than externally stipulated identifications.
 
@@ -104,11 +108,11 @@ Bellucci has not independently verified the technical proofs and does not assume
 
 ## Finite Models for Categories of Relative Realizations
 
-**AI-generated research note · Editorial v1.2 · 10 pages** (first issued 21 December 2026).
+**AI-generated research note · Version 1.3 · 10 pages** · 29 December 2026 (first issued 21 December 2026).
 
 Given an initially finite relative realization, Theorem A computes finite domination and finiteness of the constant point on each Euler-residue sector from relative universal-cover homology and the residue. Theorems B and C address finite-poset presentations and simultaneous attachments.
 
-[PDF](docs/realizations/Finite_Models_for_Categories_of_Relative_Realizations_v1.2.pdf) · [LaTeX](docs/realizations/Finite_Models_for_Categories_of_Relative_Realizations_v1.2.tex) · [Reading guide](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/realizations/) · [BibTeX](docs/realizations/citation.bib) · [Complete release](docs/realizations/Finite_Models_for_Categories_of_Relative_Realizations_v1.2_Release.zip) · [Checksums](docs/realizations/SHA256SUMS.txt) · [Licence](docs/realizations/LICENSE-NOTE.txt) · [Historical v1.0](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/cb7cf58461d2dae83e4469ea73dc89f86e450fa5/docs/realizations) · [Historical v1.1](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/41c4eac815b9299f50b89828a88431062006df34/docs/realizations)
+[PDF](docs/realizations/Finite_Models_for_Categories_of_Relative_Realizations_v1.3.pdf) · [LaTeX](docs/realizations/Finite_Models_for_Categories_of_Relative_Realizations_v1.3.tex) · [Reading guide](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/realizations/) · [BibTeX](docs/realizations/citation.bib) · [Complete release](docs/realizations/Finite_Models_for_Categories_of_Relative_Realizations_v1.3_Release.zip) · [Checksums](docs/realizations/SHA256SUMS.txt) · [Licence](docs/realizations/LICENSE-NOTE.txt) · [Historical v1.0](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/cb7cf58461d2dae83e4469ea73dc89f86e450fa5/docs/realizations) · [Historical v1.1](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/41c4eac815b9299f50b89828a88431062006df34/docs/realizations) · [Previous PDF](docs/realizations/Finite_Models_for_Categories_of_Relative_Realizations_v1.2.pdf) · [Previous ZIP](docs/realizations/Finite_Models_for_Categories_of_Relative_Realizations_v1.2_Release.zip)
 
 **Conceptual contribution and research direction.** Davide Bellucci proposed treating formation as intrinsically relative, questioned whether stipulating admissible operations merely relocates the ambiguity of effectiveness, and asked which operations and directed comparisons follow from generating rules. These questions motivated the investigation of quantification over realizations.
 
@@ -118,11 +122,13 @@ Bellucci has not independently verified the technical proofs and does not assume
 
 ## Exact microscopic observability by local clock control in reversible Ising rings
 
-**AI-generated research note · Editorial v1.2 · 16 pages** (first issued 26 December 2026).
+**AI-generated research note · Version 1.3 · 16 pages** · 29 December 2026 (first issued 26 December 2026).
 
 Theorem 1 identifies the exact reflection commutant for the specified positive reversible nearest-neighbour spin-flip rates on finite interacting rings (at least six sites), and gives a criterion for full microscopic ensemble observability after one calibrated insertion. Finite tests, simulated reconstruction and prospective apparatus limitations are separate from the proof.
 
-[PDF](docs/ising/Clock_Control_Reversible_Ising_v1.2.pdf) · [LaTeX](docs/ising/Clock_Control_Reversible_Ising_v1.2.tex) · [Reading guide](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/ising/) · [BibTeX](docs/ising/citation.bib) · [Complete release](docs/ising/Clock_Control_Reversible_Ising_v1.2_Release.zip) · [Checksums](docs/ising/SHA256SUMS.txt) · [Licence](docs/ising/LICENSE-NOTE.txt) · [Historical v1.0](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/cb7cf58461d2dae83e4469ea73dc89f86e450fa5/docs/ising) · [Historical v1.1](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/41c4eac815b9299f50b89828a88431062006df34/docs/ising)
+Page 7 adds a uniform bound on history length for each fixed ring size. The required number of repeated trials remains a separate question.
+
+[PDF](docs/ising/Clock_Control_Reversible_Ising_v1.3.pdf) · [LaTeX](docs/ising/Clock_Control_Reversible_Ising_v1.3.tex) · [Reading guide](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/ising/) · [BibTeX](docs/ising/citation.bib) · [Complete release](docs/ising/Clock_Control_Reversible_Ising_v1.3_Release.zip) · [Checksums](docs/ising/SHA256SUMS.txt) · [Licence](docs/ising/LICENSE-NOTE.txt) · [Historical v1.0](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/cb7cf58461d2dae83e4469ea73dc89f86e450fa5/docs/ising) · [Historical v1.1](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/41c4eac815b9299f50b89828a88431062006df34/docs/ising) · [Previous PDF](docs/ising/Clock_Control_Reversible_Ising_v1.2.pdf) · [Previous ZIP](docs/ising/Clock_Control_Reversible_Ising_v1.2_Release.zip)
 
 **Conceptual contribution and research direction.** Davide Bellucci contributed the conceptual motivation of observer-dependent discernibility under changes in available generative operations, directed the investigation toward concrete physical models, and made the decision to pursue this Ising-ring result.
 

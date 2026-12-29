@@ -1,0 +1,484 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1.03in,headheight=14pt,headsep=17pt,footskip=24pt,a4paper]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Topological Obstructions to Reversible Quantum Interfaces},pdfauthor={},pdfsubject={AI-generated research note; version 1.1; CC BY 4.0}}
+\definecolor{NAVY}{RGB}{22,63,92}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\Delta}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calR}{\mathcal R}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\raggedbottom
+\title[Topological obstructions to reversible quantum interfaces]{\color{NAVY}Topological obstructions to reversible quantum interfaces}
+\date{Version 1.1, 29 December 2026 (first issued 28 December 2026)}
+\author[AI-generated research note]{AI-generated research note}
+\begin{document}
+\begin{abstract}
+How much classical information must accompany a qubit when its input and output subspaces move with an external field? We identify the least number of message values for continuous perfect recovery with the sectional category of the bundle of projective unitary comparisons. Even instruments whose outcome probabilities depend on the input obey a quantitative obstruction. When the alphabet covers at least half the required number of charts, we compute the exact minimax error with arbitrary fixed finite shared randomness. Without assistance we also give an exact formula on any compact metric base by minimizing a rank bound for real density matrices. On the four-sphere the relative second Chern number fixes the sharp minimum of simultaneous losses of two spin contrasts. We prove a spectral lower bound for shared quantum memory, realize eight transverse losses by a positive exchange model, and give a second model in which changing the spacing of physical closures reverses the selected charge twice.
+\end{abstract}
+\maketitle
+\noindent\small \textbf{Conceptual contribution and research direction.} Davide Bellucci initiated and directed the search for intrinsic higher-flow dualities in dynamically saturated landscapes of physical theories, emphasizing realistic physical models and the preservation of observable distinctions.
+\par\smallskip
+\noindent\textbf{Technical development and writing.} ChatGPT (OpenAI), an AI system, carried out the mathematical exploration, proof derivation, literature comparison, computational checks, experimental design and manuscript drafting and revision.
+\par\smallskip
+\noindent Bellucci has not independently verified the technical proofs and does not assume scholarly responsibility for their correctness. This is an AI-generated research note without an accountable scholarly author byline or independent peer review. Independent specialist scrutiny is invited. No hardware experiment, laboratory data or definitive priority certification is claimed.
+\par\normalsize\medskip
+
+\section{How many classical messages does a moving qubit need?}
+A sender holds an unknown state in a two-dimensional subspace selected by a field. A receiver must restore it after it passes through a second such subspace. At any one setting a basis change suffices. A single device working continuously across all settings may be impossible to calibrate. We ask how the geometry of the two subspaces controls the size of an additional classical message, and what is lost if the message is too short.
+
+Let $E,F$ be Hermitian complex two-plane bundles on a nonempty compact metrizable space $X$. Settings are physically marked and fixed in common. A comparison is a continuous family of quantum operations, in local frames, with arbitrary finite local ancillas and private processing. We study the full continuous channel model. On the four-sphere, Section~\ref{ops} derives this model as a uniform completion under specified controls. One use of $F$ and one classical label in $\{1,\ldots,m\}$ cross the cut. For each value $i$ of an optional, independent-of-setting common seed with fixed probabilities $p_1\ge\cdots\ge p_N>0$, the encoder is an instrument $(C_{ij})_{1\le j\le m}$ from $E$ to $F$. Its branches are completely positive and their sum preserves trace. For each label, $D_{ij}$ is a completely positive trace preserving decoder from $F$ to $E$. There is no other common resource in this section. Put
+\[
+ \Lambda=\sum_i p_i\sum_j D_{ij}C_{ij},\qquad
+ d(\Lambda)=\max_{x\in X}\tfrac12\|\Lambda_x-\id_{E_x}\|_\diamond .
+\]
+Thus error is assessed on the output with labels and seed forgotten, including entangled references. Write $e_m(p)$ for its infimum. The unassisted case has $p=(1)$.
+
+Write $g$ for the least size of an open cover on which $E$ and $F$ are locally identified by continuous projective unitaries, one identification on each member. This is the unnormalized sectional category of the isomorphism bundle of their matrix algebras. A projective unitary specifies conjugation without requiring a lift of its scalar phase. In particular $g=1$ means global projective equivalence. For $r\ge0$ put $P_r=\sum_{i\le\min(r,N)}p_i$.
+\begin{thm}[Classical communication]\label{cover}
+The minimum alphabet size for exact recovery is $g$, even allowing the fixed seed. With $r=\lfloor(g-1)/m\rfloor$ and $t=r+1$,
+\[
+ \boxed{\quad \tfrac12 P_r\ \le e_m(p)\ \le \min\{3/4,1-1/t\} P_r,\qquad
+ e_m(p)=\tfrac12 P_r\quad\text{if }g\le 2m .\quad}
+\]
+The upper bounds are realized by continuous procedures. In the exact range of the formula the infimum is attained.
+\end{thm}
+The lower bound holds for arbitrary input-dependent quantum instruments. The upper bounds need only a choice of chart independent of the unknown state. The proof uses a threshold for each individual branch and a redundant cover construction from dimension theory \cite{dran}. The code with an additional label gives a left inverse on encoded inputs. This is weaker than an isomorphism of the two full interfaces including the label.
+
+\subsection{From one good branch to a local frame}
+In each fibre write $\Phi$ for the trace-one Bell projector of the canonical unit vector in $E^*\otimes E$. For a branch $C$ and decoder $D$, set
+\[
+ J=(\id\otimes DC)(\Phi),\qquad s=\tr J,\qquad b=\tr(\Phi J).
+\]
+Here $s$ is the branch mass on the maximally mixed input. The open set $b>s/2$ admits a projective unitary comparison.
+
+Indeed, if $C$ is singular as a real map on Hermitian matrices, let $H\ne0$ be Hermitian in its kernel. If $H$ or $-H$ is positive, all Kraus operators kill its support, so the Choi matrix is supported on at most one input direction. Otherwise rotate the input basis and rescale the two input vectors so that the images of their rank-one projectors agree. In these coordinates the Choi matrix has block form
+\[
+ \begin{pmatrix}A&B\\B^*&A\end{pmatrix}.
+\]
+Partial transpose on the input is conjugation by the block swap in this form. Positivity under partial transpose survives undoing the local invertible filter and applying $D$ \cite{peres}. This is also a consequence of the planar channel criterion of \cite{ruskai} by normalizing the input effect when it is invertible. Since the partial transpose of $\Phi$ has largest eigenvalue $1/2$, we get $b\le s/2$.
+
+On the strict superlevel set, $C$ is therefore invertible. With $a=C(I/2)$, define on traceless Hermitians
+\[
+ v\longmapsto C(v)-a\,\tr(C(v))/\tr(a).
+\]
+The kernel is zero since $C$ is invertible and $v$ is traceless. Take the orthogonal polar factor in the Hilbert--Schmidt metrics, multiplying by $-1$ on orientation-reversing components. This gives a continuous oriented isometry of real three-planes, hence a projective unitary on the qubits by $PU(2)\simeq SO(3)$ in Pauli frames. No global choice of singular vectors was used.
+
+For each seed take the union of its $m$ good sets. Any $r$ seeds together have at most $rm<g$ good sets. There is a common setting where all branches of the heaviest $\min(r,N)$ seeds have $b\le s/2$. Since their masses sum to one per seed, the Bell test on the averaged channel has infidelity at least $P_r/2$. This bounds $d$ from below. When $r=0$ the lower bound is automatic.
+
+\subsection{From a cover to a protocol}
+We recall the cover argument \cite[Theorem 3.3]{dran}. Starting with $g$ open sets admitting comparisons, extend to any finite number $L\ge g$ such that any $g$ cover $X$. To adjoin a set, for each group of $g-1$ old indices take the complement of the union of their sets. These closed sets are pairwise disjoint, since two different groups have union of size at least $g$. Each complement lies inside every remaining old open set. Enlarge the nonempty complements to disjoint open neighborhoods inside corresponding remaining sets. Their union has a comparison by disjoint pasting. It supplies the next set. For the finite final family, shrink to closed cores still covered in the sense that any $g$ cores cover, by shrinking each $g$-subcover separately and taking finite unions for each index.
+
+Use $Nm$ of the resulting sets, arranged in blocks of $m$ per seed. Take $L$ large enough to have another $(t-1)m$ sets available per seed. At every point at most $r$ blocks miss it with all their primary cores. On each primary set a continuous unitary channel and its inverse are available. For a block, choose a continuous cutoff supported in the union of its open sets and equal to one on the union of its cores. Split the cutoff among its labels by a subordinate partition with closed supports inside their sets. For label $j$ encode by its weighted channel, assigning the remaining probability to label one with completely mixed output. Use the inverse on each closed support and extend the decoder by interpolating to a depolarizer before leaving the open set. The residual output stays maximally mixed since these decoders are unital. The return is identity on the primary cores and a mixture of identity and full depolarization elsewhere. The latter has half diamond distance $3/4$ from identity by its uniform Pauli decomposition and the Bell test. Averaging proves the first upper bound.
+
+For the second bound use $t-1$ more blocks of $m$ sets for each seed. The $t$ blocks together cover every point since $tm\ge g$. For one seed take a subordinate partition of unity $(a_{ju})$ with closed supports in the sets, where $j$ is the label and $1\le u\le t$ the block. Make all backup weights ($u>1$) vanish on the union of the primary cores of this seed by removing that closed union from every backup open set first. To keep even the unused decoders continuous put
+\[
+ s_j=\sum_u a_{ju},\qquad
+ w_j=\frac{(s_j-1/(2m))_+}{\sum_l(s_l-1/(2m))_+},
+ \qquad z_{ju}=\frac{a_{ju}}{\max(s_j,1/(2m))}.
+\]
+The denominator in $w_j$ is positive. Add any missing mass $1-\sum_u z_{ju}$ to $z_{j1}$. Choose label $j$ with probability $w_j$. Given it, encode by the conjugations for that label with probabilities $z_{ju}$. The decoder independently mixes the inverses with those same probabilities. Use global depolarizing extensions as before. On used labels the ratios are exact, so only valid chart channels occur. The return is identity on the primary cores. Elsewhere each used label gives at least $\sum_u z_{ju}^2\ge1/t$ of identity. The worst error is therefore at most $(1-1/t)P_r$. When $m\ge g$ the primary cores of each block already cover, proving exactness. This proves Theorem~\ref{cover}.
+
+\subsection{How large can the alphabet be?}
+On $\mathbb H P^l$ take the tautological quaternionic line as $E$ and the trivial complex doublet as $F$. Then $g=l+1$. The coordinate charts give the upper bound. On a domain of projective equivalence the adjoint bundles agree. Their first Pontryagin difference is $-4c_2(E)$, by the calculation below. The $l$th power of this class is nonzero for $l>0$ by the projective space cohomology ring. A cover by $l$ such open sets would force it to vanish, by lifting each factor to cohomology relative to one set and taking the relative cup product. Thus even a two-dimensional quantum wire can require arbitrarily many distinct labels. For instance on $\mathbb H P^2$, two labels and a uniform seed of size $N$ have exact error $1/(2N)$, while three labels give zero. This argument uses the ordinary genus of labeled local comparisons. A probability measure of finite support with no consistent labels, as in distributional versions of motion planning \cite{dist}, represents different data.
+
+\subsection{An exact unassisted formula on any base}
+There is another invariant for a single wire with no seed and one label. In local Pauli frames, parameterize the rotations from input to output by unit quaternions $q\in S^3$, modulo sign. Associate to $qq^t$ the rotation $R(q)$ induced by $v\mapsto qv\bar q$ on imaginary quaternions. A change of input and output frames acts on $q$ by left and right multiplication by unit quaternions. The independent ambiguities of sign disappear on real symmetric matrices $A$ transformed by orthogonal conjugation. This defines a bundle of real positive semidefinite four-by-four matrices of trace one. There is no assumption that the projective frame transitions lift globally.
+
+Let $k$ be the least integer for which this bundle has a continuous section of rank at most $k$ everywhere. The scalar section $I/4$ shows that $1\le k\le4$. Rank one is equivalent to a global projective unitary. A partition of unity over $g$ charts gives $k\le g$. The higher rank condition allows the supporting subspaces to change dimension.
+
+\begin{thm}
+On every base as above, the optimum with one transmitted qubit, no classical side message and no shared seed is
+\[
+ e_1((1))=1-\frac1k .
+\]
+This value is attained, and is also the least worst-setting Bell infidelity.
+\end{thm}
+\begin{proof}
+The classical spectrahedral description of the convex hull of rotations \cite[Proposition 4.1]{orb} works fibrewise here. The homogeneous quadratic rotation formula extends linearly to a map $A\mapsto T_A$ on real symmetric matrices. For unit quaternions $q,r$, the trace of the relative rotation is $4(q^tr)^2-1$. Since the rank-one matrices span, this gives
+\[
+ \operatorname{tr}(T_A^tT_B)=4\operatorname{tr}(AB)
+      -\operatorname{tr}(A)\operatorname{tr}(B).
+\]
+In particular the map is injective on the trace-one hyperplane. Its image on positive matrices of trace one is the convex hull of rotations by spectral decomposition. This is precisely the set of linear Bloch blocks of qubit channels. Indeed proper rotations diagonalize any block by a signed singular-value decomposition. Pauli twirling in those frames preserves the diagonal and removes the translation. A unital diagonal channel is a Pauli mixture by its four nonnegative Bell probabilities. Conversely the convex combinations of rotations are realized by unital channels. The inverse on this compact convex set is continuous and respects frame changes.
+
+Write $T_A$ for the encoder block and $T_B^t$ for the decoder block, using that rotations are closed under transposition. Expanding the Bell projector in transposed Pauli matrices gives the return fidelity
+\[
+ \tfrac14(1+\operatorname{tr}(T_B^tT_A))
+   =\operatorname{tr}(AB)\le\lambda_{\max}(A).
+\]
+If that fidelity were everywhere greater than $1/k$, the normalized positive part of $A-I/k$ would be a continuous section of rank at most $k-1$, a contradiction. This proves the lower bound. Conversely use a minimizing section $A$ for the unital encoder and its transpose block for the unital decoder. The return has symmetric block $T_A^tT_A$. A common rotation diagonalizes it. The resulting Pauli channel has identity weight $\operatorname{tr}(A^2)$. Its half diamond distance to identity equals one minus this weight, by the Bell test and convexity. Since $\operatorname{tr}(A^2)\ge1/k$, this gives the matching upper bound.
+\end{proof}
+
+The same reduction for a fixed seed gives
+\[
+ e_1(p)=1-\sup_{(H_i)}\min_{x\in X}\sum_i p_i\tr(H_i(x)^2)
+\]
+over continuous sections of the same real density bundle. Indeed $H_i=(A_i+B_i)/2$ satisfies $\tr(H_i^2)-\tr(A_iB_i)=\tr((A_i-B_i)^2)/4\ge0$. Conversely use each unital block and its transpose. The average is still symmetric and unital, so its Bell test is sharp. This variational formula assumes trace preservation in each seed and does not apply to separate instrument outcomes.
+
+\section{Recovery and simultaneous contrast loss on the four-sphere}
+Now set $X=S^4$ with an orientation. Write $T$ for the linear Bloch part of a single unflagged encoder between the oriented three-planes $A=\operatorname{Herm}_0(E)$ and $B=\operatorname{Herm}_0(F)$. The Euclidean metrics are given by half the trace pairing. A transverse comparison misses the zero matrix and meets the rank-one stratum transversely. At such a point a plane of contrasts is erased.
+\begin{thm}\label{main}
+Put $\D=\langle c_2(E)-c_2(F),[S^4]\rangle$. There is a continuous reversible comparison precisely when $\D=0$, and
+\[
+ \boxed{\quad e_1(p)=\tfrac12 p_1\mathbf 1_{\D\ne0},\qquad
+ \min_{T\ {\rm transverse}}\#\{x:\operatorname{rank}T_x=1\}=4|\D|.\quad}
+\]
+The second minimum ranges over single encoders. With nonzero $\D$ the unassisted optimum can be approached with this minimum number of losses, but no smooth transverse encoder attains both. One forward classical bit suffices for exact recovery. If $\D\ne0$, exact recovery with one transmitted qubit and no side message is impossible even with a prior shared resource as in Theorem~\ref{memory}. The resource is independent of the input and its reference, varies continuously with the setting and has a receiver marginal of constant finite rank.
+\end{thm}
+The memory assertion is proved separately in Theorem~\ref{memory}. The minimum alphabet follows from Theorem~\ref{cover} and clutching. Complex two-planes here are classified by $c_2$, since the determinant is trivial, $\pi_3(SU(2))=\mathbb Z$, and the unit quaternion generator has Euler number of absolute value one by the obstruction to extending its first column. Equal charge gives a unitary comparison by polar decomposition. Conversely the complexification of $A$ is $\End_0(E)$, so $p_1(A)=-4c_2(E)$ by the Chern roots, and similarly for $B$. A projective unitary identifies $A,B$. Thus $g=1$ or $2$ according as $\D=0$ or not, since two enlarged hemispheres always suffice. With $\D\ne0$, even a continuous linear Bloch map is singular somewhere. Its kernel gives two orthogonal pure states with identical outputs.
+
+For future use, on a qubit the Bell success of an affine channel with linear part $L$ is $(1+\tr L)/4$, by expanding the Bell projector in transposed Pauli matrices. In particular with decoder linear part $S$, the return has Bell success $(1+\tr(ST))/4$ and $\|S\|\le1$ by trace distance contraction. We use these facts and the usual Pauli channel conditions \cite{braun,nielsen} below.
+
+\subsection{Multiplicity and optimality}
+\begin{lem}\label{count}
+For a transverse real bundle map $T:A\to B$ between oriented three-planes on a closed oriented four-manifold, the signed number of rank-one points, with the sign convention below, is $\int (p_1(B)-p_1(A))$.
+\end{lem}
+\begin{proof}
+Over the sphere bundle of $A$ take the oriented perpendicular two-plane $Q$ to the tautological unit vector. The restriction of $T$ to $Q$ is a section of $\operatorname{Hom}(Q,B)$. Each rank-one point lifts twice. Vertical variations fill $\operatorname{Hom}(Q,\operatorname{im}T)$ and the four normal derivatives fill $\operatorname{Hom}(Q,\operatorname{coker}T)$, so both zeros are regular. Opposite unit vectors reverse the fibre orientation and the orientation of the rank-six bundle together. Count with the sign for which its Euler class is $e(Q)(p_1(B)-e(Q)^2)$. Indeed after splitting $B$ into a line and plane of Euler root $b$, the real Hom splits into three two-planes with roots up to signs $e(Q), b+e(Q), b-e(Q)$. This rational splitting suffices for the integral. Now $e(Q)^2=p_1(A)$ after pullback and the fibre integral of $e(Q)$ is two by the tangent bundle of the two-sphere. Divide by two.
+\end{proof}
+This is the classical real degeneracy-locus mechanism. Transversality is generic for unrestricted smooth sections by local perturbations. For channels first mix in a little complete depolarization, then perturb the linear block inside the strictly positive Choi cone. This density argument does not assert transversality for every microscopic interaction.
+
+\begin{lem}\label{ball}
+On a four-ball with fixed boundary clutching generator, there is a smooth unital channel with precisely four transverse losses, arbitrarily close to a mixture of two unitaries with independent inverse mixture recovery.
+\end{lem}
+\begin{proof}
+Use quaternion coordinates $q$ and denote by $R(q)v=qv\bar q$ the action on imaginary quaternions. For $u=|q|^2>0$ put $O=R(q)/u$. Let $D=\operatorname{diag}(1-\delta,1-2\delta,1-3\delta)$ with $0<\delta<1/4$. This is a unital channel with Pauli probabilities $(1-3\delta/2,\delta,\delta/2,0)$. Take
+\[
+ T(q)=\frac{R(q)+b(u)D}{u+b(u)}
+\]
+where $b$ equals one up to $u=2$, then falls smoothly to zero before the boundary. Beyond $u=2$ the first summand dominates. At $\delta=0$ the two terms are rotations with mixture weights $u/(u+b),b/(u+b)$. The transposed matrix gives the inverse mixture. At $\delta=0$, with $w=u/(u+b)$, the matched probability $w^2+(1-w)^2$ is at least $1/2$, so the return error is at most $1/2$. These families are smooth at the origin and converge uniformly as $\delta\to0$, also in diamond norm by finite dimension. More explicitly the half diamond change for either channel is bounded by the nonidentity Pauli weight $3\delta/2$, so the return error is at most $1/2+3\delta$.
+
+In the core rank one requires the restriction of $D^2-u^2I$ as a bilinear form on the kernel plane to vanish, since $Dv=-uOv$ there. Its middle entry must be zero, and this plane contains the middle axis. Equivalently $u=d_2$, $Oe_2=-e_2$, and the remaining block is a reflection
+$\left(\begin{smallmatrix}c&s\\s&-c\end{smallmatrix}\right)$.
+The remaining determinant gives $c=(u^2-d_1d_3)/(u(d_3-d_1))\in(-1,1)$. Two signs of $s$ and the double cover give four solutions.
+
+For transversality suppose the variation is tangent to rank one. The kernel plane then varies to first order, as seen by eliminating a nonzero pivot. Differentiating the restricted form on the middle axis forces $\dot u=0$. Modulo the kernel, variation of that axis vanishes by pairing with the other kernel vector, whose image under $D^2-u^2I$ is nonzero normal to the kernel. Pairing this other vector with itself kills its variation modulo the kernel too. Thus $\dot O$ kills the kernel, forcing $\dot O=0$. The quaternion cover is locally invertible away from zero.
+\end{proof}
+To finish the count, trivialize the determinant-one comparison problem off $|\D|$ disjoint balls, inserting one generator of the required sign at each boundary. Explicitly one may modify $E$ by gluing trivial balls with degree $\pm1$ changes of its frames. The degree changes add by the pinch map, giving a bundle isomorphic to $F$ by clutching classification. Use this isomorphism to identify the construction with the prescribed target. Apply Lemma~\ref{ball} on each ball, replacing $q$ by $\bar q$ for the opposite orientation. Outside use the unitary identification. Lemma~\ref{count} proves sharpness.
+
+At an unassisted optimum with a rank-one point the surviving singular value has to be one, by the Bell test above. In fixed oriented coordinates with $T_{33}=1$ there, positivity of the Pauli-twirled channels after rotations about the third axis gives
+\[
+ \sqrt{(T_{11}-T_{22})^2+(T_{12}+T_{21})^2}\ \le\ 1-T_{33}.
+\]
+Indeed maximize the diagonal difference under an output rotation. The right side has zero first derivative at this maximum of $T_{33}$. Two normal derivatives thus vanish as linear functionals, ruling out transversality. This proves Theorem~\ref{main}.
+
+
+\section{Quantum assistance on the sphere}\label{ent}
+We now allow an entangled source in advance of the transmission, with no side message. Its state can vary continuously with the setting. The receiver's marginal has constant finite rank $k$, with smallest positive eigenvalue at least $\lambda>0$. By compactness such a bound exists for each fixed continuous constant-rank resource. We allow all local channels on the enlarged laboratories. The question concerns the actual one-qubit communication, even if a large finite state is already shared.
+\begin{thm}\label{memory}
+With $\D\ne0$, one qubit transmitted and a prior resource as above, the worst Bell infidelity, hence also the worst half diamond error, is at least $\lambda/3$. With a fixed maximally entangled seed of rank $k$ the infimal half diamond error lies in $[1/(3k),1/(2k)]$.
+\end{thm}
+The prior resource is independent of the unknown input and its reference. The source can be purified continuously by its positive square root using a conjugate copy of its ambient system. Giving the purifier to the sender can only help. A continuous isometric dilation of any channel used below exists with a sufficiently large auxiliary bundle. Embed into fixed finite spaces by a partition of unity, project to the input subbundle and reset its complement. Take the columns of the continuous square root of the Choi matrix as Kraus operators. On the input subbundle their ranges lie in the prescribed target since their positive output contributions sum to a state supported there.
+
+\subsection{The obstruction at zero error}
+Write $Q$ for the receiver support bundle. The sender support identifies with $Q^*$ by the Schmidt pairing. A continuous isometric dilation of the encoder gives
+\[
+ V:E\otimes Q^*\longrightarrow F\otimes Z
+\]
+with a sufficiently large environment. 
+
+On a maximally entangled input with reference $R=E^*$, the state on $RFQZ$ is pure. No signalling gives $\rho_{RQ}=I_R/2\otimes\sigma_Q$. Perfect recovery requires $I(R:FQ)=2$ bits by data processing. Thus
+\[
+ 2=S(F|Q)-S(F|RQ),\qquad S(F|Q)\le1,\quad S(F|RQ)=-S(F|Z)\ge-1 .
+\]
+Equality forces $\rho_{FQ}=I_F/2\otimes\sigma_Q$ and $\rho_{FZ}=I_F/2\otimes\tau_Z$ by subadditivity with equality. Complementary Schmidt ranks for $RQ$ and $FZ$ give a continuous rank $k$ support $K$ of $\tau_Z$. The full input support of $V$ and then the pure pairing across $FQ$ and $RZ$ give isomorphisms
+\[
+ E\otimes Q^*\simeq F\otimes K,\qquad
+ F\otimes Q\simeq E\otimes K^* .
+\]
+On $S^4$ the two second-Chern identities imply
+$k(c_2(E)-c_2(F))=2(c_2(K)-c_2(Q))=k(c_2(F)-c_2(E))$.
+This proves impossibility at zero error. Resource states whose rank changes can supply the two chart labels in advance. With unbounded fixed shared randomness the infimum error is zero. No uniform positive lower bound survives that enlargement.
+
+\subsection{Quantitative stability of both factorizations}
+\begin{proof}[Proof of Theorem~\ref{memory}]
+Use a purification on the sender's side. Write $Q$ for the receiver support of rank $k$, $R=E^*$ for the reference, and
+\[
+ V:E\otimes Q^*\longrightarrow F\otimes Z,\qquad
+ U:F\otimes Q\longrightarrow E'\otimes D
+\]
+for continuous encoding and decoding isometries, with $E'=E$. The sender support is identified with $Q^*$ by the Schmidt pairing. Use the canonical Bell input and denote the pure tensors before and after decoding by $\Psi$ and $\Psi'$. The state on $RQ$ is $I_R/2\otimes\sigma_Q$ by no signalling. Thus $\rho_{FZ}$ has support the image of $V$ and has $2k$ positive eigenvalues, all at least $\lambda/2$.
+
+Suppose the Bell infidelity is everywhere below $\lambda/3$. Work pointwise, writing $\eta$ for this infidelity. Project $\Psi'$ onto the Bell ray in $RE'$ without normalizing, obtaining $\Psi_0=|\Phi\rangle_{RE'}\otimes\chi_{ZD}$. Then
+\[
+ \|\Psi'-\Psi_0\|^2=\eta,\qquad
+ \tau=\operatorname{tr}_D|\chi\rangle\langle\chi|
+ \le \rho_Z,\qquad \operatorname{tr}\tau=1-\eta .
+\]
+Every projection of rank $k-1$ on $Z$ captures at most $1-\lambda$ of $\rho_Z$, since its amplification by $F$ misses at least two positive eigenvalues of $\rho_{FZ}$ in the variational bound.
+
+Regard the tensors as matrices $M,M_0$ from $(R\otimes Z)^*$ to $E'\otimes D$, with Hilbert--Schmidt distance $\sqrt\eta$. The first factors through $F\otimes Q$ and has rank at most $2k$. Write $\tau_j$ for the decreasing eigenvalues of $\tau$, padded by zeros. The squared singular values of $M_0$ are $\tau_j/2$ each repeated twice. Thus by best rank approximation
+\[
+ h=\sum_{j>k}\tau_j\le\eta,\qquad
+ \tau_k\ge\lambda-\eta-h>\eta\ge\tau_{k+1}.
+\]
+The leading $k$-plane $K$ of $\tau$ is therefore a continuous bundle.
+
+First, $M$ is injective on $(R\otimes K)^*$. Otherwise its row support would miss at least one unit direction of this $2k$-plane. The squared error is bounded below by the squared mass of $M_0$ outside that row support. At most $2k-1$ leading directions and one tail direction count in the maximal captured mass, since the rank is at most $2k$. Consequently
+\[
+ \eta\ge h+\tfrac12(\tau_k-\tau_{k+1})
+       \ge\tfrac12(\lambda-\eta),
+\]
+a contradiction. The contraction of $\Psi$ therefore gives $E\otimes K^*\simeq F\otimes Q$.
+
+Second, put $L=\operatorname{tr}((I-P_K)\rho_Z)$. We show $L<\lambda/2$. Suppose the reverse. Split domain and range according to the first $k$ Schmidt modes of $\chi$ on both sides. Write
+\[
+ M=\begin{pmatrix}A&B\\ C&G\end{pmatrix},\qquad
+ M_0=\begin{pmatrix}A_0&0\\0&G_0\end{pmatrix},
+ \qquad \alpha=\sigma_{\min}(A_0)=\sqrt{\tau_k/2}.
+\]
+Use $\|\cdot\|_2$ for the Hilbert--Schmidt norm and set
+$x=\|A-A_0\|_2$, $y=\|C\|_2$, $z=\|B\|_2$, $t=x^2+y^2$.
+The Bell projection acts only on $RE'$ and commutes with the two Schmidt cuts on $Z,D$. Hence
+\[
+ L=\|B\|_2^2+\|G\|_2^2
+   =h+\eta-t,\qquad
+ t\le h+\eta-\lambda/2<\lambda/6<\alpha^2 .
+\]
+In particular $A$ is invertible and $h>0$.
+
+We need a little more than the triangle inequality for $A$. In Schmidt coordinates, $A_0$ is identity on the qubit tensored with a diagonal matrix whose entries are at least $\alpha$. Every qubit block of $A-A_0$ is traceless by Bell projection. Identify leading input and output Schmidt coordinates. For a unit vector $w$ there, the squared Hilbert--Schmidt norm of the projection of $ww^*$ onto scalar qubit blocks is
+$\tfrac12\tr(\rho_w^2)\ge1/4$, where $\rho_w$ is the reduced qubit density. This follows by summing the squared traces of the blocks and using equality of the two marginal purities of a pure state. Thus
+\[
+ \|Aw\|\ge\operatorname{Re}\langle w,Aw\rangle
+ \ge \alpha-\tfrac{\sqrt3}{2}x .
+\]
+The rank bound gives $G=CA^{-1}B$. With $\|\cdot\|_1$ denoting trace norm, Bell projection and the doubled singular values give
+\[
+ h=\langle G_0,G\rangle
+ \le\sqrt{h/2}\,\|G\|_1
+ \le\sqrt{h/2}\,yz/(\alpha-\sqrt3\,x/2).
+\]
+Here the first inequality uses the operator norm of $G_0$. Thus by Cauchy--Schwarz,
+\[
+ \alpha^2\le t\left(\tfrac34+\frac{z^2}{2h}\right),
+\]
+\[
+ (\lambda-\eta-h)h\le 2\alpha^2h\le t(3h/2+\eta-t)
+ \le(h+\eta-\lambda/2)(h/2+\lambda/2).
+\]
+The last step uses monotonicity on $0\le t\le h+\eta-\lambda/2$, and the preceding one uses $z^2\le\eta-t$. Rearrangement yields
+\[
+ \lambda^2/4\le 3h^2/2+(3\eta/2-3\lambda/4)h+\lambda\eta/2 .
+\]
+The convex right side is largest at $h=0$ or $h=\eta$. At these endpoints its values are $\lambda\eta/2$ and $3\eta^2-\lambda\eta/4$. Both are strictly below $\lambda^2/4$ for $0\le\eta<\lambda/3$. This proves $L<\lambda/2$.
+
+Thus projection to $F\otimes K$ is injective on the image of $V$, since a unit vector lost there would cost at least $\lambda/2$ of weight. Equal ranks give $E\otimes Q^*\simeq F\otimes K$. Together with the first isomorphism this yields
+\[
+ k(c_2(E)-c_2(F))=2(c_2(K)-c_2(Q))=k(c_2(F)-c_2(E)),
+\]
+contradicting the charge difference. The Bell projection tests half diamond distance. With fixed maximally entangled memory, measure the seed in paired fixed bases for the classical upper bound.
+\end{proof}
+
+The proof needs the two Schmidt cuts on the same tensor. Applying a local recovery statement independently at each setting would lose the vector bundles used in the contradiction. A resource with changing support can carry the two correlated chart labels with subordinate weights before transmission. This explains the constant-rank assumption. The optimal coefficient for coherent assistance remains open. This comparison varies the encoder and decoder together across a base. The pointwise optimal-recovery problem for a prescribed noise channel \cite{beny} is different.
+\section{Two coarse observations of an exchange system}
+For the physical realization we use the Yang doublet geometry \cite{yang,s,yan}. Write $S^4=\mathbb H P^1$. Use $u=|q|^2$ in this section. In a north chart choose the usual orthonormal quaternionic columns in their two-column complex representation
+\[
+ e=\binom{1}{q}/\sqrt{1+u},\qquad f=\binom{-\bar q}{1}/\sqrt{1+u},
+ \qquad X=ee^*-ff^* .
+\]
+In the south chart $z=q^{-1}$ take $(z,1)^t$ and $(-1,\bar z)^t$ with the corresponding normalization. On the equator the frames change by $\bar q$ and $q$ respectively. Quaternion units act as $-i$ times the three Pauli matrices. The two bundles have charges $+1,-1$ with a choice of orientation. Compare $e$ to $f$ in either chart. In north coordinates the south comparison is $q^2$. Multiplication adds degrees in $\pi_3(SU(2))$, hence the family of return rotations has absolute class two in $\pi_3(SO(3))$. Changing comparisons over either ball adds an extendible map and cannot change the class. Nothing prevents inserting a compensating rotation licensed only on the equator.
+
+On two four-level sites let $W$ exchange the sites and absorb inverse temperature into the couplings. Put
+\[
+ H=-a(X\otimes I-I\otimes X)+gW,\qquad
+ s=\sqrt{4a^2+g^2},
+\]
+\[
+ C=\cosh g-\tfrac12\sinh g+\cosh s,\quad
+ h=(2a/s)\sinh s .
+\]
+Use continuous values at zero. In either equal-sign sector the exponential is $\cosh g-W\sinh g$. In opposite-sign pairs, after identifying by exchange, the generator is $-2a\sigma_z+g\sigma_x$ and squares to $s^2I$. Consequently $Z=8C$. Tracing the second or first site gives $(I+(h/C)X)/4$ or $(I-(h/C)X)/4$ respectively. For instance the equal-sign partial trace on a doublet contributes $2\cosh g-\sinh g$, and the opposite contributes $2(\cosh s\pm h)$. Thus $a>0$ selects the two columns above. The normalized preparations inside the leading bands agree. Both success and failure branches have the same probabilities on either side. The gap closes at $a=0$. Varying $g$, even to zero, does not remove this geometry.
+
+\subsection{An exactly soluble bulk correlation}
+Let $U_j,L_j$ be Pauli matrices supported on the upper and lower fixed doublet, respectively. Define a fixed bond tensor and a positive two-site state by
+\[
+\begin{split}
+ K&=\sum_{j=1}^3[U_j\otimes U_j+\eps j(U_j\otimes L_j+L_j\otimes U_j)],\\
+ \rho&=(1-p)e^{-H}/Z+p(I+\kappa K)/16,
+\end{split}
+\]
+where $0<p<1$, $0<\eps<1/6$ and $0<\kappa<1/(3+12\eps)$. The norm bound follows by the triangle inequality. These are positive transfer weights, equivalently a Gibbs operator with generator $-\log\rho$. Both one-site polarizations are multiplied by $1-p$. In the selected joint block the success probability is
+\[
+ P=(1-p)(\cosh s+h)/(2C)+p/4.
+\]
+Let $M_{ji}=\tr[\rho(e\sigma_i e^*\otimes f\sigma_j f^*)]$. The thermal summand is scalar on this block. The compressed upper and lower Pauli triples in the first frame have coefficient matrices $I,R(q)^t$ divided by $1+u$, and in the second $R(q),I$ divided by $1+u$. Thus with $D=\operatorname{diag}(1,2,3)$,
+\[
+ M=\frac{p\kappa}{4(1+u)^2}
+       [R(q)+\eps D+\eps R(q)D R(q)] . \tag{1}
+\]
+The same formula holds in the south coordinate, since the two cross terms are exchanged. The band-supported Pauli measurements score zero outside the selected doublet. The two spin readings commute, so each product is obtained in a single trial. Conditional single-site states in the block are maximally mixed. A Bell singlet test on an input doublet and the first site, with both bands selected, succeeds with probability $P/4$. The normalized remote channel has linear part $-M/P$ by the singlet Pauli expansion. On failure reset the remote state to the maximally mixed state. Forgetting the flag gives $-M/4$. This construction uses the actual joint state. Its completely positive map and its success flag are distinct observations.
+
+\begin{thm}\label{eight}
+For every allowed coupling with $a>0$, there are exactly eight settings at which two independent contrasts of (1) disappear. All eight are transverse. In the interior of each unit chart ball the four settings have
+\[
+ u=2\eps(1+u^2),\qquad 1-4c-16\eps^2(1-c^2)=0,\qquad
+ q=\sqrt u\,(0,\ \pm\sqrt{(1+c)/2},\ 0,\ \pm\sqrt{(1-c)/2}),
+\]
+using independent signs, $0<u<1$, $-1<c<1$ and the local quaternion coordinate.
+\end{thm}
+\begin{proof}
+At zero the numerator is invertible. At $u=1$ the perturbation has norm at most $6\eps<1$. For $0<u<1$ multiply the numerator by $O^t$ on the left. The result is
+\[
+ N=uI+\eps(B+u^2B^t),\qquad B=O^tD .
+\]
+If $N$ were symmetric, $B$ would be symmetric with square $D^2$, hence diagonal with entries $\pm1,\pm2,\pm3$ in the corresponding positions. At most one entry of $N$ could vanish. Thus at rank at most one $N=xy^t$ with independent $x,y$. A unit normal $v$ to both satisfies
+$Bv=B^tv=-u v/(\eps(1+u^2))$ by solving the two equations. Hence $D^2v=i^2 v$ for $i=u/(\eps(1+u^2))$ one of $1,2,3$, and $O e_i=-e_i$ in coordinate axes.
+
+On the other two axes $j<k$ the rotation acts by a reflection with diagonal $c,-c$ and off-diagonal entries $s$ with $s^2=1-c^2$. The remaining determinant divided by $\eps^2(1+u^2)^2$ is
+\[
+ i^2-jk+(j-k)i c-(j-k)^2\frac{u^2}{(1+u^2)^2}(1-c^2).
+\]
+Here $i,j,k$ denote the numerical diagonal entries of $D$. It is negative for $i=1$ and positive for $i=3$. For $i=2$ this gives the displayed strictly decreasing polynomial, with a unique root in the interval. Each reflection has two quaternion lifts. The converse follows by the same determinant and the nonzero off-diagonal entries.
+
+For transversality take a variation tangent to rank one. Factor $N=xy^t$ to first order using any nonzero pivot. The normal to $x,y$ varies smoothly, so the common eigenvector equations hold to first order. Simplicity of the spectrum of $D^2$ fixes $v$ and $i$ to first order. Strict positivity of the derivative of $u/(1+u^2)$ fixes $u$. Thus the remaining variation is along the reflection circle. The simple root with $s\ne0$ fixes the reflection to first order. This leaves zero tangent kernel in four dimensions, as required.
+\end{proof}
+There is a direct quantitative check. At $\eps=0.12$, $p=0.5$, $\kappa=0.21$, the nonzero singular value at each loss is $0.008513514$ to the shown precision. It belongs to the unconditional Pauli product matrix, where a failed local band measurement is scored zero. Transversality preserves the isolated losses under sufficiently small $C^1$ perturbations. Their precise positions move. The fixed anisotropy makes the losses isolated. The relative charge is already present without it.
+
+\section{Exchange and the spacing of physical boundaries}
+The previous example starts with opposite polarizations. Here they emerge on a finite range of block lengths under a change in the gluing rule. Take instead
+\[
+ H_0=-aX\otimes I-bI\otimes X+gW,\qquad
+ 0<b<a,\qquad g>a+b .
+\]
+Write $u=a+b$, $v=a-b$, $s=\sqrt{v^2+g^2}$ and $D_t=\cosh(gt)-\frac12\sinh(gt)$. Let $B_t=\tr_A e^{-tH_0}$. Tracing the equal-sign and opposite-sign sectors as above gives
+\[
+ B_t=2(C_t I+f_t X),\qquad C_t=D_t\cosh(ut)+\cosh(st),\qquad
+ f_t=D_t\sinh(ut)-(v/s)\sinh(st).
+\]
+For total time two, retaining the first spin at all internal cuts gives $B_2$. Closing it separately on each of $k$ blocks gives $B_{2/k}^k$ up to scalar normalization. The normalized latter state has polarization $\tanh(k\operatorname{arctanh}(f_{2/k}/C_{2/k}))$.
+
+\begin{prop}\label{cross}
+At $g=1$ and either $(a,b)=(0.2,0.008)$ or $(0.35,0.028)$ the leading band of $B_t$ switches exactly twice at positive lengths. It is $E$ at $t=1/8$, $F$ at $t=1$, and $E$ at $t=2$. In particular the middle and final retained experiments differ by two units of relative charge on the same total interval. These signs persist on open sets of couplings.
+\end{prop}
+\begin{proof}
+Expanding the hyperbolic functions gives
+\[
+ 8f_t=e^{(g+u)t}-e^{(g-u)t}+3e^{(u-g)t}-3e^{-(g+u)t}
+       -(4v/s)(e^{st}-e^{-st}).
+\]
+Since $g-u<s<g+u$, in increasing exponent order the signs are $-,+,+,-,-,+$. There are at most three real zeros counting multiplicity. Indeed put $y=e^t$, divide by the smallest power and differentiate. The derivative loses the first sign. When the first two signs agree and a root exists, there is an extra derivative zero before the first root since the function moves initially away from zero. Induction and Rolle's theorem give the bound. The function $f$ vanishes at zero with derivative $2b$. Direct interval evaluation at the three lengths gives signs $+,-,+$. For reproducibility, sum the first 36 terms of $\cosh x$ and $\sinh x/x$ in $x^2$, majorizing the remainder by its first term divided by $1-x^2/(74\cdot73)$ or $1-x^2/(75\cdot74)$ respectively. The two positive roots lie in $(0.17406487,0.17406489)$ and $(1.54227693,1.54227695)$ for the first example, and $(0.40791856,0.40791858)$ and $(1.21428620,1.21428622)$ for the second. This proves simplicity and the assertion.
+\end{proof}
+The normalized averages in these comparisons differ. The relevant comparison concerns unknown states in the selected band. Keeping both probabilities as protected data gives a further elementary distinction. A continuous change of the boundary itself is obtained by replacing $B_2$ with $(1-r)B_2+r B_1^2/4$ before normalization. The $X$ coefficient is $2[(1-r)f_2+rC_1 f_1]$, so the band changes at $r=f_2/(f_2-C_1 f_1)$. At $g=0$ the polarization of a block is $\tanh(bt)$ and the effect disappears. Subdividing any block with all internal indices contracted leaves it exactly unchanged. The two histories represent distinct physical closures, not a failure of associativity or a scheme dependence of the same unaltered integral.
+
+
+\section{Observable signatures and their stability}
+\enlargethispage{5pt}
+
+Two measurements serve different purposes. A sign reversal detects a change in the leading subspace under a change of physical closure. Rank loss tests a correlation between two such subspaces. Neither finite experiment certifies an optimum over all continuous encoders.
+
+\subsection{An exchange witness and a choice of couplings}
+In the same-sign system write $m_t=f_t/C_t$ for the polarization of the second site and $w_t$ for the mean swap. The trace derivative of the partition function $8C_t$ gives
+\[
+ w_t=\frac{(\frac12\cosh(gt)-\sinh(gt))\cosh(ut)
+        -(g/s)\sinh(st)}{C_t}.
+\]
+A negative value witnesses entanglement across the sites. Indeed the swap expectation on a product state is the trace of the product of two positive matrices, and the inequality extends by convexity. A polarization measurement alone could be reproduced by dephasing the state in the measurement basis.
+
+To compare one long block with two short blocks on a fixed interval, maximize $\min(-m_1,m_2)$ on a calibration grid of step $0.01$ with
+\[
+ 0.10\le a\le1,\quad 0.02\le b\le0.10,\quad
+ 0.80\le g\le1.20,\quad b<a,\quad g-a-b\ge0.05.
+\]
+These dimensionless ranges keep the fields comparable with or smaller than the exchange scale and keep the ordering of exponents strict. The best grid point is $(0.90,0.02,0.97)$. There
+\[
+ m_1=-0.04702405,\qquad m_2=0.08414013,\qquad w_1=-0.54099196
+\]
+to eight decimals. The calculation enumerates 29,044 points using interval arithmetic. For $0\le x\le10$ the series for $\cosh\sqrt{x}$ and $\sinh(\sqrt{x})/\sqrt{x}$ through index 32 have tails smaller than the last retained term by the ratio test. The winning margin exceeds the next by more than $10^{-5}$. No continuous optimum is assumed.
+
+With two independently prepared unit blocks the probability that the observed band labels agree is $(1+m_1^2)/2=0.501106$ to six decimals. Conditional on agreement, the retained polarization $2m_1/(1+m_1^2)$ is about $-0.09384$. Equal degeneracies make this conditioning reproduce the normalized squared end weight on the retained site. For the sign alone use all single-block trials. The controls are an intact length-two transfer, whose exact subdivision has no effect, and zero exchange, giving $m_t=\tanh(bt)>0$.
+
+\subsection{Preparation and precision}
+At a fixed pole, encode the two four-level systems in four qubits. In the product basis each unordered pair of unequal labels gives a real symmetric two-dimensional block on the two orderings. Draw a full Hamiltonian eigenstate with its Boltzmann probability. Each state is a basis string or a superposition of two strings. One rotation on a differing bit followed by at most three controlled flips and fixed bit flips prepares it. Other directions require the same calibrated basis rotation on both sites. Measure the polarization and, on fresh copies, the swap by multiplying the two corresponding pairwise swap outcomes obtained in Bell bases. This gives a small digital simulation with a quantum correlation check. The thermal weights are supplied by calculation. Independent thermalization would require separate evidence.
+
+The component operations have experimental precedents.\footnote{S.~Sugawa et al., \emph{Science} \textbf{360} (2018), 1429--1434, used one four-level manifold. For an all-to-all digital architecture see arXiv:2511.05465, Table~2 and Sec.~III.2.4. For experiments on a different Gibbs preparation protocol see arXiv:2603.03801.} Benchmark infidelities cannot substitute for measured biases of the three observables. For independent trials with values in $[-1,1]$ and systematic error at most $0.015$ per mean, the model predicts all three empirical signs correctly with joint probability at least $0.95$ using respectively $7{,}987$, $1{,}713$ and $30$ trials. This follows by the one-sided Hoeffding bound with error $0.05/3$ per test. To demand simultaneous two-sided $95\%$ intervals that still exclude zero after allowing bias, sufficient design sizes are $132{,}215$, $13{,}067$ and $147$. Indeed for theoretical magnitude $m$ and bias bound $b_0$ it suffices that $2\sqrt{2\log(120)/N}<m-2b_0$. These counts exclude calibration trials.
+
+\subsection{Stability under changes of the generator}
+Let $\rho$ and $\rho'$ be normalized Gibbs states of dimensionless Hermitian generators differing by at most $\eta$ in operator norm. Quantum Pinsker's inequality with natural logarithms gives
+\[
+ \|\rho-\rho'\|_1^2\le
+ D(\rho\Vert\rho')+D(\rho'\Vert\rho)
+ \le\eta\|\rho-\rho'\|_1 .
+\]
+Thus every norm-one mean changes by at most $\eta$. A marginal with polarization magnitude $m$ has gap $m/2$ between its two pairs of eigenvalues. The perturbation of that marginal has operator norm at most $\eta/2$ by trace preservation. For $\eta<m/2$ the leading pair therefore remains isolated along the interpolation, so its charge persists. This applies to both lengths above with $\eta\le0.008$.
+
+There is also a quantitative local test for the eight defects. Fix the opposite-field example at $(a,g,p,\kappa,\varepsilon)=(0.6,0.35,0.5,0.21,0.12)$. In each chart write $G(q)=R(q)+\varepsilon D+\varepsilon R(q)D R(q)$, where $D=\operatorname{diag}(1,2,3)$. For every continuous perturbation of $-\log\rho$ by at most $2\cdot10^{-6}$ in uniform operator norm, each chart ball of radius $0.025$ about an ideal defect still contains a rank-one point of the correlation matrix computed in the perturbed leading pairs. Extra roots are possible.
+
+To see this, at a root the symmetric positive rank-one numerator has nonzero eigenvalue greater than $0.51$. The derivative $J$ of its compression to the kernel, with Frobenius norm on the four entries, has least singular value greater than $0.35$. Here are details for verifying the numerical inequalities. Put $(A,0,B)^t$ equal to the normalized last column of $G$ at the root and take $P$ with rows $(0,1,0)$ and $(B,0,-A)$. The columns of $J$ are the four flattened matrices
+\[
+ P(Y_j+\varepsilon Y_j D R+\varepsilon R D Y_j)P^t,\qquad
+ Y_j=(R(q+e_j)-R(q-e_j))/2 .
+\]
+Substitution of the root radicals in these expressions gives leading principal minors of $J^t J-0.35^2 I$ greater than $1.33,0.56,0.0021,0.000028$, respectively, for either sign of each coordinate. The accompanying calculation rounds each operation outwards on a grid of mesh $10^{-24}$.
+
+On each ball $|q|\le0.531$. Differentiating the quadratic quaternion action gives first and second derivative norm bounds $L=1.28$ and $K=3.22$ for $G$. In a fixed orthogonal basis with the nonzero pivot first, eliminate that pivot. At radius $r=0.025$ the pivot is at least $d=0.51-Lr$. The Schur complement differs from the linear term in Frobenius norm by at most $Kr^2/\sqrt{2}+L^2r^2/d<0.35r$. Its boundary degree is thus a unit. The block elimination factors have norm at most $1+Lr/d$ and the complement has norm below the pivot. It follows that the second singular value of the physical matrix on the boundary exceeds
+\[
+ \frac{p\kappa}{4(1+0.531^2)^2}
+ \frac{0.35r-Kr^2/\sqrt2-L^2r^2/d}{\sqrt2(1+Lr/d)^2}
+ >5\cdot10^{-5}.
+\]
+For the chosen state $m>0.277$. The sine of the largest angle between the old and new leading pairs is at most $\eta/(m-\eta)$ by projecting the perturbed eigenvalue equations onto the old scalar lower block. Polar alignment changes each frame by at most $\sqrt2$ times that bound. The resulting correlation matrix changes in operator norm by at most $\eta+4\sqrt2\,\eta/(m-\eta)$, by testing pairs of unit Pauli directions. This is smaller than the boundary margin. The pivot stays nonzero throughout the balls, so homotopy invariance of the degree proves the assertion. This sufficient tolerance is stringent. A test of selected contrasts is more accessible than a certified scan of the degree.
+
+\section{Control, coherence and scope}\label{ops}
+On the four-sphere the idealized laboratory supplies fixed finite-dimensional unitary control, preparation, measurement, local memory and queries to the five continuous setting coordinates as bounded Hamiltonian multipliers. It also supplies the physical band instruments. With switchable signed field coupling $X=\sum_j n_j\Gamma_j$ one can isolate $n_j\Gamma_j$ by averaging even Clifford sign changes fixing $j$ in a product-formula limit. Products of an even number of generators implement exactly the even flips by conjugation. Conjugation by fixed unitaries spans the traceless generators because the span is a nonzero invariant subspace of the simple adjoint representation. Conditional coupling is an input to the coherent version of this model \cite{control}. Every finite circuit has continuous subnormalized branches on the common input. For almost surely terminating finite-branching feedback the uncompleted mass after $n$ steps tends monotonically to zero on the compact bundle of input states including a reference of input dimension. Dini's theorem gives uniform convergence for the finite retained output. A pointwise limit of protocols with unbounded precision and no uniform guarantee needs separate justification.
+
+Conversely, universal control of continuous channel families holds in the uniform completion. Extend a desired bundle channel to fixed ambient spaces by projecting to the input band and resetting its complement. For instance the reset output is the normalized target projector. Take a continuous square-root Choi dilation $V$. Between orthogonal copies of its source and target the self-adjoint block $V+V^*$ exponentiated for time $\pi/2$ implements $V$ up to a known phase on the source. Approximate the entries of this Hamiltonian uniformly by real coordinate polynomials in a Hermitian basis. Following the ensemble-control method of \cite{li}, product and commutator formulas synthesize the traceless polynomial terms, since each basis direction in the special unitary Lie algebra is a sum of brackets. A scalar on a controlled subspace can be balanced on an unused level. All estimates are uniform by boundedness on the sphere. Reset leakage by the target band test. Discarding private dilation registers produces the desired channel. This proves an approximation theorem, with no bound on compilation cost or claim that all continuous controls are finite words.
+
+The local comparisons also have a geometric implementation. Project between adjacent settings of the same band. The squared overlap on its source is $(1+n\cdot n')I/2$ for the unit five-vector coordinates, by the Clifford relations for $X$. Along a radial meridian the displayed frames have positive scalar overlap. The normalized product therefore transports the pole frames. For $m$ equal steps through angle $\theta$, failure is $1-\cos^{2m}(\theta/(2m))\le\theta^2/(4m)$. Pole identification and reversed transport on the other band produce the two comparisons. Actual finite trials carry their failure flags. Direct unitary extensions of the frame maps give the same ideal comparison without a postselection claim.
+
+Conjugation transports preparations, all branch maps and effects, tensored with identity on every reference. Inverses on adjacent wires cancel, also inside conditioned compositions. For coherent controls choose the displayed unitary lifts and transport dilations as well. This gives reversible local comparisons of the selected experiments. The resulting equatorial map has a nonzero homotopy class relative to cap-wise recalibration. It is not a nontrivial associator of matrix multiplication. The obstruction is lost if the retained band is released into the full unmarked four-level space or if an antipodal relabelling of the source is permitted. A global duality of unrestricted field theories does not follow.
+
+
+\subsection{Stabilization and changes of setting}
+Consider a common finite spectator with protected classical sectors and quantum fibres $W_j$ of ranks $w_j>0$. The full input is the direct sum of matrix algebras on $E\otimes W_j$ and similarly for $F$. For a single unflagged transmission of this whole algebra with no outside assistance, even allowing processing that mixes sectors, the optimal worst-setting recovery error on all states and references is still $\tfrac12\mathbf 1_{\D\ne0}$.
+
+Indeed on $S^4$ the tensor and endomorphism formulas are
+\[
+ c_2(L\otimes W)=\operatorname{rk}(W)c_2(L)+\operatorname{rk}(L)c_2(W),
+ \qquad c_2(\End L)=2\operatorname{rk}(L)c_2(L).
+\]
+Thus the two total algebra bundles have second Chern numbers differing by $4\D\sum_j w_j^2$. A channel with recovery strictly better than $1/2$ everywhere has no Hermitian kernel. Otherwise the normalized positive and negative parts of a kernel element give orthogonal states with equal image. Complexification gives an isomorphism of the two algebra bundles as vector bundles, impossible at unequal charge. Tensoring the original optimal code with identity on the spectator gives the upper bound. An exact two-sided comparison has to permute matching matrix blocks, since inverse unital completely positive maps on observables are algebra isomorphisms by the Schwarz inequality in both directions. The permutation is constant by connectedness. If the defining modules and their operational markings are forgotten, $\operatorname{Hom}(E,F)$ instead gives a Morita equivalence of the two endomorphism algebras.
+
+Free initialization changes the problem. Two transmitted copies of $F$ suffice for coding. By clutching ($\pi_3(U(2))\to\pi_3(U(4))$ is an isomorphism by the sphere fibrations), $F\otimes F$ is isomorphic to $E$ plus a rank-two complement of the required charge. Projecting onto the image and resetting elsewhere gives a continuous decoder.
+
+If contractions through noninvertible operations count as higher comparisons, convex interpolation to the depolarizing map contracts the equatorial family of channels. A conditional inverse must be reported with its success instrument. One chart can be used with a continuous success cutoff, but it may vanish elsewhere. For a single transmitted branch with positive success at every setting and exact conditional recovery on all inputs, linearity forces a scalar success probability independent of input, by testing convex combinations. Its Bell weight equals its positive mass and the branch test gives a global comparison. Sending an additional outcome record can invalidate the single-branch premise.
+
+A finite collection of settings permits disjoint local calibrations. An exact label of the setting with a discontinuous frame command can even choose a chart on the whole base. A finite list of observations alone cannot certify the worst-case minimum for all continuous devices. Conversely a continuous control on a fixed compact setting space has to respect the comparison bundle. Composition with a common homeomorphism of the base preserves the cover number. On the sphere, independent reversal of one marking can change the relative number.
+
+\section*{Relation to earlier work}
+The topological data in the sphere example have established precedents. Relative band topology has already been read from overlap zeros \cite{paiva}. The real corank-two count in Lemma~\ref{count} uses the classical Pontryagin calculation, compare Stingley's formula for differentials in \cite[Theorem 2.5]{ekholm}. The question here concerns arbitrary quantum instruments, exact sizes of labeled alphabets and whether the signed minimum can be achieved close to the optimal operational error. Shared entanglement enters through the compatibility of two Schmidt cuts. This differs from certifying the structure of a pointwise superdense coding protocol \cite{nayak}. Our conclusions are relative to the specified devices. The two exchange realizations are finite quantum systems with a physically controlled external parameter. No duality of unrestricted field theories follows.
+\section*{Reproducibility and licence}
+The accompanying release contains the standalone LaTeX source, computational cross-checks and their outputs, including the finite design-grid certificate. The computational checks supplement, rather than replace, the mathematical proofs. All proposed device tests are prospective; no measurements on physical hardware are reported. The manuscript (PDF and LaTeX source) is distributed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+
+\begin{thebibliography}{99}
+\bibitem{yang} C.~N.~Yang, Generalization of Dirac's monopole to SU(2) gauge fields, J. Math. Phys. \textbf{19} (1978), 320--328.
+\bibitem{s} S.~Sugawa et al., Second Chern number of a quantum-simulated non-Abelian Yang monopole, Science \textbf{360} (2018), 1429--1434.
+\bibitem{paiva} C.~Paiva et al., Topological (in)equivalence encoded in zeros of wavefunction overlaps, arXiv:2611.25037.
+\bibitem{nielsen} M.~A.~Nielsen, A simple formula for the average gate fidelity of a quantum dynamical operation, Phys. Lett. A \textbf{303} (2002), 249--252.
+\bibitem{ekholm} T.~Ekholm and M.~Takase, Singular Seifert surfaces and Smale invariants for a family of 3-sphere immersions, arXiv:0903.0238, Theorem 2.5.
+\bibitem{braun} D.~Braun et al., A universal set of qubit quantum channels, arXiv:1306.0495.
+\bibitem{li} N.~Khaneja and J.-S.~Li, Noncommuting vector fields, polynomial approximations and control of inhomogeneous quantum ensembles, arXiv:quant-ph/0510012.
+\bibitem{dran} A.~Dranishnikov, On topological complexity and LS-category, arXiv:1207.7309.
+\bibitem{dist} A.~Dranishnikov and E.~Jauhari, Distributional topological complexity and LS-category, arXiv:2401.04272.
+\bibitem{yan} Y.~Yan and Q.~Zhou, Yang monopoles and emergent three-dimensional topological defects in interacting bosons, arXiv:1710.06903.
+\bibitem{peres} A.~Peres, Separability criterion for density matrices, Phys. Rev. Lett. \textbf{77} (1996), 1413--1415.
+\bibitem{control} M.~Ara\'ujo et al., Quantum circuits cannot control unknown operations, arXiv:1309.7976.
+\bibitem{nayak} A.~Nayak and H.~Yuen, Rigidity of superdense coding, arXiv:2012.01672.
+\bibitem{ruskai} M.~B.~Ruskai, Qubit entanglement breaking channels, arXiv:quant-ph/0302032.
+\bibitem{orb} R.~Sanyal, F.~Sottile and B.~Sturmfels, Orbitopes, arXiv:0911.5436, Proposition 4.1.
+\bibitem{beny} C.~B\'eny and O.~Oreshkov, General conditions for approximate quantum error correction and near-optimal recovery channels, arXiv:0907.5391.
+\end{thebibliography}
+\end{document}

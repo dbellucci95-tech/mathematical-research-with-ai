@@ -1,3 +1,16 @@
+# Manuscript revisions and corrections · 29 December 2026
+
+- [Extension preservation](docs/graphs/) · v1.3. The revised proof focuses on the two width bounds. The fixed-rank procedure and the discussion of induced restrictions remain available in version 1.2.
+- [One-relator monoids](docs/monoids/) · v1.3. The proof now derives the comparison by differentiating words and treats the two cases for the outer ideals separately. Version 1.2 contains the longer discussion of identities, the periodic example and the quiver appendix.
+- [Higher local systems](docs/galois/) · v1.3. The proof of Theorem B now specifies the pointed profinite space used to compute positive homotopy groups. The guide clarifies where to choose the frame.
+- [Recognition](docs/recognition/) · v1.3. Lemma 2.1 now states the existence assumption for the limit. The example distinguishes the two points in the initial model from the set in a general model.
+- [Relative realizations](docs/realizations/) · v1.3. The abstract now makes the hypothesis of Theorem A explicit. The test assumes at least one finite realization. Existence of an unrestricted realization alone is insufficient.
+- [Ising rings](docs/ising/) · v1.3. A new argument on page 7 bounds the length of the histories at each fixed ring size. The bound gives no guarantee of statistical precision.
+- [Quantum interfaces](docs/quantum/) · v1.1. The final sentence of Theorem 3 in version 1.0 omitted two qualifications. The obstruction requires a nonzero relative second Chern number and a shared resource satisfying Theorem 6. At equal charge, a unitary comparison gives exact recovery without a side message.
+- [Quantum-walk calibration](docs/calibration/) · v1.0 package r1. The revised package adds the dependencies needed to run the verification scripts. The paper and its results are unchanged.
+
+The holographic tomography paper remains at v1.2. The [previous snapshot](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/c5530494412448d71fc57649e55c483f4157a678) preserves all nine prior editions. These revisions retain the existing attribution and licence terms. Independent review remains outstanding.
+
 # Hidden quantum calibration — 28 December 2026
 
 Added the first public issue (v1.0) of *The Cost of Local Calibration in Quantum Walks with Dark Momenta*, following the archive’s established title-first AI-generated-note convention. The eight previous notes are unchanged. The new note is not independently peer reviewed and has no accountable scholarly byline.
