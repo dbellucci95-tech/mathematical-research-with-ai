@@ -1,0 +1,628 @@
+GraphPaper.Defs	SC.F.edge.inj		724058313
+GraphPaper.Defs	SC.F.disj.injEq	propext	1034112179
+GraphPaper.Defs	SC.F.eq.sizeOf_spec		2631175011
+GraphPaper.Defs	SC.host._proof_5		1177194897
+GraphPaper.Defs	SC.Emb.mem		2488179822
+GraphPaper.Defs	SC.F.imp.sizeOf_spec		3866866709
+GraphPaper.Defs	SC.F.all.inj		2625087163
+GraphPaper.Defs	SC.F.edge.injEq	propext	1626015341
+GraphPaper.Defs	SC.Emb.adj		3069458626
+GraphPaper.Defs	SC.Emb.mk.inj		1930892925
+GraphPaper.Defs	SC.F.all.sizeOf_spec		2690774565
+GraphPaper.Defs	SC.F.imp.inj		178973281
+GraphPaper.Defs	SC.Graph.loop		2399282630
+GraphPaper.Defs	SC.F.all.injEq	propext	845258706
+GraphPaper.Defs	SC.Emb.inj		3619039769
+GraphPaper.Defs	SC.F.ex.injEq	propext	4166436034
+GraphPaper.Defs	SC.Graph.symm		2318678890
+GraphPaper.Defs	SC.Emb.mk.injEq	propext	187930182
+GraphPaper.Defs	SC.F.edge.sizeOf_spec		3881957556
+GraphPaper.Defs	SC.F.imp.injEq	propext	261935734
+GraphPaper.Defs	SC.F.ex.inj		3997614231
+GraphPaper.Defs	SC.F.eq.injEq	propext	3602363962
+GraphPaper.Defs	SC.F.disj.sizeOf_spec		2161400704
+GraphPaper.Defs	SC.host._proof_6		2323710034
+GraphPaper.Defs	SC.Route.brecOn		50367553
+GraphPaper.Defs	SC.F.neg.injEq	propext	2000889603
+GraphPaper.Defs	SC.F.neg.sizeOf_spec		2471017269
+GraphPaper.Defs	SC.Graph.mk.sizeOf_spec		1614644185
+GraphPaper.Defs	SC.F.iff.injEq	propext	221330212
+GraphPaper.Defs	SC.F.conj.injEq	propext	2827647841
+GraphPaper.Defs	SC.F.eq.inj		515383157
+GraphPaper.Defs	SC.Graph.bounded		3894939527
+GraphPaper.Defs	SC.host._proof_4		144526793
+GraphPaper.Defs	SC.restrict._proof_2		4206576016
+GraphPaper.Defs	SC.restrict._proof_3		2145408453
+GraphPaper.Defs	SC.F.neg.inj		3556716540
+GraphPaper.Defs	SC.F.top.sizeOf_spec		385281024
+GraphPaper.Defs	SC.Graph.mk.inj		1458258413
+GraphPaper.Defs	SC.F.iff.inj		2723855810
+GraphPaper.Defs	SC.F.conj.inj		3693945539
+GraphPaper.Defs	SC.Emb.mk.sizeOf_spec		381631832
+GraphPaper.Defs	SC.F.ex.sizeOf_spec		932506075
+GraphPaper.Defs	SC.F.disj.inj		3759219657
+GraphPaper.Defs	SC.Graph.mk.injEq	propext	47261637
+GraphPaper.Defs	SC.F.iff.sizeOf_spec		2502382947
+GraphPaper.Defs	SC.F.conj.sizeOf_spec		2344482510
+GraphPaper.Defs	SC.restrict._proof_1		4161899656
+GraphPaper.Normalize	SC.Width.Effective.change		3569506651
+GraphPaper.Normalize	SC.Width.cw_normal	Classical.choice,propext,Quot.sound	1127311376
+GraphPaper.Normalize	SC.Width.Builds.normalize	Classical.choice,propext,Quot.sound	4186117672
+GraphPaper.Normalize	SC.Width.tw_normal._proof_1	propext,Classical.choice,Quot.sound	2913832477
+GraphPaper.Normalize	SC.Width.StrictBuild.original	Classical.choice,propext,Quot.sound	1260119641
+GraphPaper.Normalize	SC.Width.relab.eq_1		1653840223
+GraphPaper.Normalize	SC.Width.tw_normal	propext,Classical.choice,Quot.sound	3416796887
+GraphPaper.Expressions	SC.Width.Term.join.injEq	propext	1834699249
+GraphPaper.Expressions	SC.Width.StrictBuild.single	Classical.choice,propext,Quot.sound	1114858534
+GraphPaper.Expressions	SC.Width.Term.vertex.inj		813283629
+GraphPaper.Expressions	SC.Width.Term.union.inj		2672581475
+GraphPaper.Expressions	SC.Width.Term.vertex.sizeOf_spec		2838961536
+GraphPaper.Expressions	SC.Width.Term.vertex.injEq	propext	2549560318
+GraphPaper.Expressions	SC.Width.Term.rename.sizeOf_spec		3580646830
+GraphPaper.Expressions	SC.Width.Term.union.injEq	propext	4222166491
+GraphPaper.Expressions	SC.Width.StrictBuild.term	Classical.choice,propext,Quot.sound	1073114505
+GraphPaper.Expressions	SC.Width.StrictBuild.valid	Classical.choice,propext,Quot.sound	2271010545
+GraphPaper.Expressions	SC.Width.Term.join.sizeOf_spec		1811055207
+GraphPaper.Expressions	SC.Width.cw_expression_iff	Classical.choice,propext,Quot.sound	2790935518
+GraphPaper.Expressions	SC.Width.Produces.strict	Classical.choice,propext,Quot.sound	375777797
+GraphPaper.Expressions	SC.Width.Term.rename.injEq	propext	3641117595
+GraphPaper.Expressions	SC.Width.Term.union.sizeOf_spec		2801370733
+GraphPaper.Expressions	SC.Width.Term.join.inj		370624024
+GraphPaper.Expressions	SC.Width.Term.rename.inj		1396919138
+GraphPaper.Partitions	SC.Width.names_merge	propext,Classical.choice,Quot.sound	3669488602
+GraphPaper.Partitions	SC.Width.red_iff		418885309
+GraphPaper.Partitions	SC.Width.names_merge._proof_2	Classical.choice,propext,Quot.sound	2811098140
+GraphPaper.Partitions	SC.Width.names_merge._proof_3	Classical.choice,propext,Quot.sound	1811568957
+GraphPaper.Partitions	SC.Width.Contractions.label	Classical.choice,propext,Quot.sound	824330867
+GraphPaper.Partitions	SC.Width.names_merge._proof_4	Classical.choice,propext,Quot.sound	3199330816
+GraphPaper.Partitions	SC.Width.names_merge._proof_1	Classical.choice,propext,Quot.sound	2404520551
+GraphPaper.Partitions	SC.Width.Effective.unlabel	Classical.choice,propext,Quot.sound	2741135452
+GraphPaper.Partitions	SC.Width.red_bound_iff	Classical.choice,propext,Quot.sound	3682161638
+GraphPaper.Partitions	SC.Width.tw_partition_iff	propext,Classical.choice,Quot.sound	342824555
+GraphPaper.Clique	_private.GraphPaper.Clique.0.SC.Width.phase._proof_11	propext,Quot.sound	3901922919
+GraphPaper.Clique	_private.GraphPaper.Clique.0.SC.Width.ones		4143082483
+GraphPaper.Clique	_private.GraphPaper.Clique.0.SC.Width.phase._proof_12	Classical.choice,propext,Quot.sound	835413873
+GraphPaper.Clique	_private.GraphPaper.Clique.0.SC.Width.add._proof_4	propext,Quot.sound	3797349230
+GraphPaper.Clique	_private.GraphPaper.Clique.0.SC.Width.add._proof_1	propext,Quot.sound	423649706
+GraphPaper.Clique	SC.Width.host_cw._proof_3	propext,Quot.sound	1624932452
+GraphPaper.Clique	SC.Width.Join.eq_1		662890922
+GraphPaper.Clique	_private.GraphPaper.Clique.0.SC.Width.add	Classical.choice,propext,Quot.sound	1507386786
+GraphPaper.Clique	SC.Width.host_cw._proof_2	propext,Quot.sound	1252163209
+GraphPaper.Clique	_private.GraphPaper.Clique.0.SC.Width.add._proof_5	propext,Quot.sound	3570444503
+GraphPaper.Clique	_private.GraphPaper.Clique.0.SC.Width.start._proof_2	Classical.choice,propext,Quot.sound	2410707417
+GraphPaper.Clique	_private.GraphPaper.Clique.0.SC.Width.start._proof_3	Classical.choice,propext,Quot.sound	4025716277
+GraphPaper.Clique	_private.GraphPaper.Clique.0.SC.Width.phase._proof_5	propext,Quot.sound	4232422187
+GraphPaper.Clique	SC.Width.host_cw._proof_8	Classical.choice,propext,Quot.sound	2493093918
+GraphPaper.Clique	_private.GraphPaper.Clique.0.SC.Width.start._proof_6	Classical.choice,propext,Quot.sound	2563559316
+GraphPaper.Clique	_private.GraphPaper.Clique.0.SC.Width.one.eq_1		3819874983
+GraphPaper.Clique	SC.Width.pull	Classical.choice,propext,Quot.sound	414849151
+GraphPaper.Clique	_private.GraphPaper.Clique.0.SC.Width.phase._proof_2	propext,Quot.sound	2263702472
+GraphPaper.Clique	_private.GraphPaper.Clique.0.SC.Width.phase._proof_3	propext,Quot.sound	1393040642
+GraphPaper.Clique	SC.Width.host_cw._proof_6	Classical.choice,propext,Quot.sound	2679751484
+GraphPaper.Clique	_private.GraphPaper.Clique.0.SC.Width.phase._proof_7	propext,Quot.sound	4265165124
+GraphPaper.Clique	SC.Width.host_cw._proof_4	Classical.choice,propext,Quot.sound	974763992
+GraphPaper.Clique	SC.Width.host_cw._proof_1	propext,Quot.sound	1368212291
+GraphPaper.Clique	SC.Width.hered_cw	Classical.choice,propext,Quot.sound	1908913415
+GraphPaper.Clique	_private.GraphPaper.Clique.0.SC.Width.add._proof_3	propext,Quot.sound	2187574467
+GraphPaper.Clique	_private.GraphPaper.Clique.0.SC.Width.add._proof_2	propext,Quot.sound	7808915
+GraphPaper.Clique	_private.GraphPaper.Clique.0.SC.Width.add._proof_6	propext,Quot.sound	3471426962
+GraphPaper.Clique	_private.GraphPaper.Clique.0.SC.Width.start._proof_8	propext,Quot.sound	142038095
+GraphPaper.Clique	_private.GraphPaper.Clique.0.SC.Width.start._proof_9	Classical.choice,propext,Quot.sound	922024784
+GraphPaper.Clique	_private.GraphPaper.Clique.0.SC.Width.phase._proof_1	propext,Quot.sound	3931733956
+GraphPaper.Clique	_private.GraphPaper.Clique.0.SC.Width.phase._proof_4	propext,Quot.sound	952890586
+GraphPaper.Clique	_private.GraphPaper.Clique.0.SC.Width.phase	Classical.choice,propext,Quot.sound	1317914450
+GraphPaper.Clique	_private.GraphPaper.Clique.0.SC.Width.start._proof_7	propext,Quot.sound	3406410185
+GraphPaper.Clique	SC.host.eq_1		2454110779
+GraphPaper.Clique	_private.GraphPaper.Clique.0.SC.Width.start	Classical.choice,propext,Quot.sound	2992367583
+GraphPaper.Clique	SC.Width.host_cw._proof_7	propext,Quot.sound	1322319374
+GraphPaper.Clique	_private.GraphPaper.Clique.0.SC.Width.phase._proof_6	propext,Quot.sound	3541773312
+GraphPaper.Clique	SC.Width.relab.eq_1		1653840223
+GraphPaper.Clique	_private.GraphPaper.Clique.0.SC.Width.start._proof_5	Classical.choice,propext,Quot.sound	1866499868
+GraphPaper.Clique	_private.GraphPaper.Clique.0.SC.Width.phase._proof_10	Classical.choice,propext,Quot.sound	4138343269
+GraphPaper.Clique	_private.GraphPaper.Clique.0.SC.Width.start._proof_1	propext,Quot.sound	1865277296
+GraphPaper.Clique	SC.edges.eq_1		3411576524
+GraphPaper.Clique	_private.GraphPaper.Clique.0.SC.Width.start._proof_4	Classical.choice,propext,Quot.sound	3415136717
+GraphPaper.Clique	_private.GraphPaper.Clique.0.SC.Width.phase._proof_8	Classical.choice,propext,Quot.sound	2610248342
+GraphPaper.Clique	_private.GraphPaper.Clique.0.SC.Width.phase._proof_9	propext,Quot.sound	3078228804
+GraphPaper.Clique	SC.Width.host_cw._proof_5	Classical.choice,propext,Quot.sound	1985115450
+GraphPaper.Clique	SC.Width.host_cw	Classical.choice,propext,Quot.sound	2092584154
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.outside._proof_7	propext,Quot.sound,Classical.choice	758125533
+GraphPaper.Twin	SC.Width.host_tw._proof_15	Classical.choice,propext,Quot.sound	3854083231
+GraphPaper.Twin	SC.Width.host_tw._proof_21	Classical.choice,propext,Quot.sound	2202144637
+GraphPaper.Twin	SC.Width.host_tw._proof_30	propext,Quot.sound,Classical.choice	835574664
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.outside._proof_8	propext,Quot.sound,Classical.choice	110626202
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.outside._proof_9	Classical.choice,propext,Quot.sound	2031065151
+GraphPaper.Twin	SC.Width.host_tw	propext,Quot.sound,Classical.choice	2140713037
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.late._proof_9	Classical.choice,propext,Quot.sound	1242736960
+GraphPaper.Twin	SC.Width.pull_tw		290952476
+GraphPaper.Twin	SC.Width.host_tw._proof_16	propext,Quot.sound	4218513717
+GraphPaper.Twin	SC.Width.host_tw._proof_14	propext,Quot.sound	3919475775
+GraphPaper.Twin	SC.Width.host_tw._proof_11	propext,Quot.sound	320542195
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.late._proof_8	propext,Quot.sound	3474535576
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.twins._proof_2	propext,Quot.sound	3187778495
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.twins._proof_3	propext,Quot.sound	2496941392
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.late._proof_21	Classical.choice,propext,Quot.sound	2643691907
+GraphPaper.Twin	SC.Width.host_tw._proof_31	propext,Quot.sound	2039549706
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.late._proof_10	Classical.choice,propext,Quot.sound	1133024846
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.ok	propext,Classical.choice,Quot.sound	1947950991
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.outside._proof_5	propext,Quot.sound	2059300888
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.late._proof_23	propext,Quot.sound	663830675
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.late._proof_13	propext,Quot.sound	1126199963
+GraphPaper.Twin	SC.Width.host_tw._proof_27	propext,Quot.sound	305818632
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.ok._proof_1	propext,Quot.sound	1751148171
+GraphPaper.Twin	SC.Width.host_tw._proof_18	Classical.choice,propext,Quot.sound	2621810553
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.same._proof_5	Classical.choice,propext,Quot.sound	441167311
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.outside	Classical.choice,propext,Quot.sound	1820693861
+GraphPaper.Twin	SC.Width.host_tw._proof_2	propext,Quot.sound	114671933
+GraphPaper.Twin	SC.Width.host_tw._proof_3	propext,Quot.sound	3365300065
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.part.eq_1		695886821
+GraphPaper.Twin	SC.Width.host_tw._proof_6	propext,Quot.sound	1381215696
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.same._proof_8	Classical.choice,propext,Quot.sound	3648716250
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.same._proof_9	Classical.choice,propext,Quot.sound	2591253168
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.late._proof_2	propext,Quot.sound	1836727078
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.late._proof_3	propext,Quot.sound	1309536338
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.late._proof_4	propext,Quot.sound	1445324787
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.late._proof_1	Classical.choice,propext,Quot.sound	4197631480
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.late._proof_19	propext,Quot.sound	1865215135
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.same._proof_7	Classical.choice,propext,Quot.sound	3435494652
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.late	propext,Classical.choice,Quot.sound	333392266
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.late._proof_5	propext,Quot.sound,Classical.choice	4001635620
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.outside._proof_10	propext,Quot.sound,Classical.choice	3167089971
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.zero._proof_3	Classical.choice,propext,Quot.sound	3938611753
+GraphPaper.Twin	SC.Width.host_tw._proof_17	Classical.choice,propext,Quot.sound	899899138
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.zero._proof_2	Classical.choice,propext,Quot.sound	1057897577
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.outside._proof_13	Classical.choice,propext,Quot.sound	2786545072
+GraphPaper.Twin	SC.Width.host_tw._proof_1	propext,Quot.sound	2449940708
+GraphPaper.Twin	SC.Width.host_tw._proof_4	propext,Quot.sound	2541354410
+GraphPaper.Twin	SC.Width.host_tw._proof_19	propext,Quot.sound	806607733
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.outside._proof_14	Classical.choice,propext,Quot.sound	530111438
+GraphPaper.Twin	SC.Width.host_tw._proof_28	propext,Quot.sound	735373571
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.outside._proof_11	Classical.choice,propext,Quot.sound	3585647763
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.same._proof_2	propext,Quot.sound	936558007
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.same._proof_3	Classical.choice,propext,Quot.sound	3944079647
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.same._proof_4	propext,Quot.sound	3850824547
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.same._proof_1	Classical.choice,propext,Quot.sound	3564268102
+GraphPaper.Twin	SC.Width.host_tw._proof_12	propext,Quot.sound	3252522456
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.late._proof_22	propext,Quot.sound	878475320
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.late._proof_7	propext,Quot.sound	3804470274
+GraphPaper.Twin	SC.Width.host_tw._proof_20	propext,Quot.sound	749087096
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.late._proof_24	Classical.choice,propext,Quot.sound	3325898625
+GraphPaper.Twin	SC.Width.host_tw._proof_26	Classical.choice,propext,Quot.sound	4180850917
+GraphPaper.Twin	SC.Width.host_tw._proof_25	Classical.choice,propext,Quot.sound	4207381156
+GraphPaper.Twin	SC.Width.hered_tw		930216640
+GraphPaper.Twin	SC.Width.host_tw._proof_22	propext,Quot.sound,Classical.choice	4074759757
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.late._proof_12	propext,Quot.sound	1946095431
+GraphPaper.Twin	SC.Width.host_tw._proof_7	propext,Quot.sound	3174714264
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.zero._proof_1	Classical.choice,propext,Quot.sound	636250332
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.outside._proof_6	Classical.choice,propext,Quot.sound	2462409225
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.zero	Classical.choice,propext,Quot.sound	3712734051
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.same._proof_6	Classical.choice,propext,Quot.sound	1038551669
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.uniform	Classical.choice,propext,Quot.sound	1882172367
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.late._proof_11	propext,Quot.sound	1892839229
+GraphPaper.Twin	SC.Width.host_tw._proof_8	Classical.choice,propext,Quot.sound	2134584132
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.late._proof_16	propext,Quot.sound,Classical.choice	2985090042
+GraphPaper.Twin	SC.Width.host_tw._proof_9	Classical.choice,propext,Quot.sound	3689620308
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.late._proof_14	propext,Quot.sound	3464789442
+GraphPaper.Twin	SC.Width.host_tw._proof_10	propext,Quot.sound	3143635177
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.late._proof_27	propext,Quot.sound	2208651484
+GraphPaper.Twin	SC.Width.host_tw._proof_13	Classical.choice,propext,Quot.sound	3700621128
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.late._proof_18	Classical.choice,propext,Quot.sound	1602718212
+GraphPaper.Twin	SC.Width.host_tw._proof_23	Classical.choice,propext,Quot.sound	407855249
+GraphPaper.Twin	SC.Width.host_tw._proof_5	Classical.choice,propext,Quot.sound	2071136196
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.advance	propext,Classical.choice,Quot.sound	805688012
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.same	Classical.choice,propext,Quot.sound	3280825077
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.late._proof_17	propext,Quot.sound	200511674
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.outside._proof_1	propext,Quot.sound	1478835241
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.outside._proof_4	propext,Quot.sound	868051470
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.flip		1647980882
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.outside._proof_2	propext,Quot.sound	3903612992
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.outside._proof_3	propext,Quot.sound	963386816
+GraphPaper.Twin	SC.Width.relab.eq_1		1653840223
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.ok._proof_2	propext,Quot.sound	1105398187
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.late._proof_6	Classical.choice,propext,Quot.sound	530935300
+GraphPaper.Twin	SC.Width.host_tw._proof_29	Classical.choice,propext,Quot.sound	2062910886
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.outside._proof_12	Classical.choice,propext,Quot.sound	2585736542
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.twins._proof_1	propext,Quot.sound	765257032
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.late._proof_15	Classical.choice,propext,Quot.sound	2048003957
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.twins	Classical.choice,propext,Quot.sound	2891567732
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.late._proof_25	propext,Quot.sound,Classical.choice	1081948410
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.late._proof_20	Classical.choice,propext,Quot.sound	2218845585
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.same._proof_10	Classical.choice,propext,Quot.sound	460199090
+GraphPaper.Twin	SC.Width.host_tw._proof_24	propext,Quot.sound	2285082394
+GraphPaper.Twin	_private.GraphPaper.Twin.0.SC.Width.late._proof_26	propext,Quot.sound	520087970
+GraphPaper.Co	SC.Width.co_cw	Classical.choice,propext,Quot.sound	3278278346
+GraphPaper.Co	SC.Width.Join.eq_1		662890922
+GraphPaper.Co	SC.Width.co_cw._proof_1	propext,Quot.sound	3011448095
+GraphPaper.Co	SC.Width.Co.combine	Classical.choice,propext,Quot.sound	3444998806
+GraphPaper.Co	SC.Width.co_tw	Classical.choice,propext,Quot.sound	2224087631
+GraphPaper.Co	SC.Width.host_path	propext,Classical.choice,Quot.sound	1421210161
+GraphPaper.Co	SC.Width.host_path._proof_1	Classical.choice,propext,Quot.sound	3157050587
+GraphPaper.Co	SC.Width.Co.free	Classical.choice,propext,Quot.sound	651013300
+GraphPaper.Co	SC.Width.co_tw._proof_1	propext,Quot.sound	1359656701
+GraphPaper.Co	SC.host.eq_1		2454110779
+GraphPaper.Co	SC.Width.tw_zero	Classical.choice,propext,Quot.sound	2279438844
+GraphPaper.Co	SC.Width.relab.eq_1		1653840223
+GraphPaper.Co	SC.Width.Co.restrict	Classical.choice,propext,Quot.sound	2653091079
+GraphPaper.Co	SC.edges.eq_1		3411576524
+GraphPaper.Witness	SC.F.eval.eq_6		556966030
+GraphPaper.Witness	_private.GraphPaper.Witness.0.SC.F.eval.match_1.eq_7		2435121225
+GraphPaper.Witness	_private.GraphPaper.Witness.0.SC.F.eval.match_1.eq_9		3338677289
+GraphPaper.Witness	SC.qf_same._proof_1	propext,Quot.sound	2027643441
+GraphPaper.Witness	SC.qf_same	propext,Quot.sound	2680186509
+GraphPaper.Witness	_private.GraphPaper.Witness.0.SC.F.eval.match_1.eq_3		490810789
+GraphPaper.Witness	SC.F.rank.eq_1		3633405363
+GraphPaper.Witness	SC.F.rank.eq_5		237741700
+GraphPaper.Witness	_private.GraphPaper.Witness.0.SC.F.eval.match_1.eq_5		2889798238
+GraphPaper.Witness	SC.F.eval.eq_10		3626164983
+GraphPaper.Witness	SC.F.rank.eq_10		2930067199
+GraphPaper.Witness	SC.F.rank.eq_3		1056280817
+GraphPaper.Witness	SC.count_le	propext,Classical.choice,Quot.sound	1034706812
+GraphPaper.Witness	SC.F.eval.eq_3		3470646721
+GraphPaper.Witness	SC.bounded_of_ex	propext,Quot.sound,Classical.choice	3465256713
+GraphPaper.Witness	SC.witnesses	propext,Quot.sound	1073999182
+GraphPaper.Witness	SC.qf_same._proof_2	propext,Quot.sound	1512596225
+GraphPaper.Witness	SC.F.rank.eq_7		39215107
+GraphPaper.Witness	SC.F.rank.eq_9		394615790
+GraphPaper.Witness	_private.GraphPaper.Witness.0.SC.F.eval.match_1.eq_10		1494969773
+GraphPaper.Witness	SC.F.eval.eq_5		2217730347
+GraphPaper.Witness	SC.count_le._proof_1	propext,Quot.sound	2818976666
+GraphPaper.Witness	SC.F.eval.eq_7		2237998987
+GraphPaper.Witness	SC.F.eval.eq_9		1212351902
+GraphPaper.Witness	SC.F.rank.eq_4		3985179898
+GraphPaper.Witness	SC.F.rank.eq_8		1221340202
+GraphPaper.Witness	SC.F.rank.eq_6		1155297746
+GraphPaper.Witness	_private.GraphPaper.Witness.0.SC.F.eval.match_1.eq_1		1688471249
+GraphPaper.Witness	SC.F.eval.eq_4		2615137283
+GraphPaper.Witness	SC.F.eval.eq_8		2734540009
+GraphPaper.Witness	_private.GraphPaper.Witness.0.SC.F.eval.match_1.eq_2		1305781244
+GraphPaper.Witness	SC.F.rank.eq_2		1039099416
+GraphPaper.Witness	SC.F.eval.eq_2		2187038136
+GraphPaper.Witness	_private.GraphPaper.Witness.0.SC.F.eval.match_1.eq_6		880861986
+GraphPaper.Witness	_private.GraphPaper.Witness.0.SC.F.eval.match_1.eq_4		3746512968
+GraphPaper.Witness	_private.GraphPaper.Witness.0.SC.F.eval.match_1.eq_8		1767765
+GraphPaper.Witness	SC.F.eval.eq_1		433549032
+GraphPaper.Path	SC.losses	propext,Classical.choice,Quot.sound	2412218090
+GraphPaper.Path	SC.pullA	propext	3137327959
+GraphPaper.Path	SC.inc._proof_2		4022654198
+GraphPaper.Path	SC.mapY		687269766
+GraphPaper.Path	SC.losses._proof_4	propext	997207568
+GraphPaper.Path	SC.on_route	propext,Quot.sound,Classical.choice	1598032489
+GraphPaper.Path	SC.simple_route	propext,Classical.choice,Quot.sound	1968512682
+GraphPaper.Path	SC.mapD		2157065309
+GraphPaper.Path	SC.old_adj	propext,Classical.choice,Quot.sound	1672184416
+GraphPaper.Path	SC.mapP		2966347407
+GraphPaper.Path	SC.route_build._proof_3	propext,Quot.sound	586865906
+GraphPaper.Path	SC.route_image		1980986164
+GraphPaper.Path	SC.exactLoss	propext,Classical.choice,Quot.sound	1737986929
+GraphPaper.Path	SC.route_build	Classical.choice,propext,Quot.sound	880371423
+GraphPaper.Path	SC.inc._proof_1		1430583045
+GraphPaper.Path	SC.path_lemma	Classical.choice,propext,Quot.sound	1247137376
+GraphPaper.Path	SC.mapX		91654752
+GraphPaper.Path	SC.preservation	propext,Classical.choice,Quot.sound	118471614
+GraphPaper.Path	SC.losses._proof_3	propext	2938267554
+GraphPaper.Path	SC.route_entry	propext	1814989536
+GraphPaper.Order	SC.uniq_order	Classical.choice,propext,Quot.sound	521314267
+GraphPaper.Order	SC.identity._proof_1		3944154006
+GraphPaper.Order	SC.Emb.thenE._proof_3		276896032
+GraphPaper.Order	SC.strict	Classical.choice,propext,Quot.sound	4069499550
+GraphPaper.Order	SC.order_exists._proof_7	propext,Quot.sound	3706964957
+GraphPaper.Order	SC.min_bound	Classical.choice,propext,Quot.sound	621201565
+GraphPaper.Order	SC.order	Classical.choice,propext,Quot.sound	3087413705
+GraphPaper.Order	SC.Emb.thenE._proof_5		3876219420
+GraphPaper.Order	SC.order_exists._proof_6	propext	2303927082
+GraphPaper.Order	SC.order_exists	Classical.choice,propext,Quot.sound	1314649386
+GraphPaper.Order	SC.min_sub	Classical.choice,propext,Quot.sound	2895648353
+GraphPaper.Order	SC.identity._proof_2		1831605807
+GraphPaper.Order	SC.Emb.thenE._proof_4		462601015
+GraphPaper.Sequence	SC.Width.child._proof_1	propext,Quot.sound	1641008682
+GraphPaper.Sequence	SC.Width.child._proof_4	propext,Quot.sound	1142372103
+GraphPaper.Sequence	SC.Width.child._proof_2	propext,Quot.sound	3953399566
+GraphPaper.Sequence	SC.Width.child._proof_3	propext,Quot.sound	909206180
+GraphPaper.Sequence	SC.Width.Inc.le._proof_2	propext,Quot.sound	388363822
+GraphPaper.Sequence	SC.Width.Inc.le._proof_3	propext,Quot.sound	927557376
+GraphPaper.Sequence	SC.Width.chain	Classical.choice,propext,Quot.sound	2739824489
+GraphPaper.Sequence	SC.Width.propagate	Classical.choice,propext,Quot.sound	3096205794
+GraphPaper.Sequence	SC.Width.chain._proof_2	propext,Quot.sound	1117171807
+GraphPaper.Sequence	SC.Width.chain._proof_3	Classical.choice,propext,Quot.sound	435909970
+GraphPaper.Sequence	SC.Width.chain._proof_1	propext,Quot.sound	4260179296
+GraphPaper.Sequence	SC.Width.chain._proof_4	propext,Quot.sound	942470620
+GraphPaper.Sequence	SC.Width.Inc.le._proof_1	propext,Quot.sound	424877289
+GraphPaper.Sequence	SC.Width.Inc.le	propext,Quot.sound	992505573
+GraphPaper.Sequence	SC.Width.child	Classical.choice,propext,Quot.sound	2590911849
+GraphPaper.Sequence	SC.Width.chain._proof_5	propext,Quot.sound	3500288174
+GraphPaper.Sequence	SC.Width.min_bad._proof_2	propext,Quot.sound	1938861224
+GraphPaper.Sequence	SC.Width.min_bad._proof_3	propext,Quot.sound	2316730789
+GraphPaper.Sequence	SC.Width.propagate._proof_1	propext,Quot.sound	3976009834
+GraphPaper.Sequence	SC.Width.propagate._proof_2	propext,Quot.sound	1938861224
+GraphPaper.Sequence	SC.Width.min_bad	Classical.choice,propext,Quot.sound	3446797350
+GraphPaper.Sequence	SC.Width.min_bad._proof_1	propext,Quot.sound	3976009834
+GraphPaper.Sequence	SC.Width.min_bad._proof_4	propext,Quot.sound	942470620
+GraphPaper.Sequence	SC.Width.least	Classical.choice,propext,Quot.sound	2624675516
+GraphPaper.Sequence	SC.Width.Inc.comp		3025143440
+GraphPaper.Sequence	SC.Width.below_trans		3768534196
+GraphPaper.Sequence	SC.Width.child._proof_5	propext	1459452821
+GraphPaper.Diagram	SC.F.scope.eq_10		2418194751
+GraphPaper.Diagram	SC.atoms_ok._proof_1	propext	1456001520
+GraphPaper.Diagram	SC.covered	Classical.choice,propext,Quot.sound	4189458346
+GraphPaper.Diagram	_private.GraphPaper.Diagram.0.SC.F.eval.match_1.eq_10		1494969773
+GraphPaper.Diagram	SC.unpack._proof_2	propext	3136223388
+GraphPaper.Diagram	SC.Closed.eq_1		1680829989
+GraphPaper.Diagram	SC.Matches.eq_1		2792970389
+GraphPaper.Diagram	_private.GraphPaper.Diagram.0.SC.F.eval.match_1.eq_1		1688471249
+GraphPaper.Diagram	SC.pack	Quot.sound,propext	4029632111
+GraphPaper.Diagram	SC.atoms_ok	propext,Quot.sound	2841933776
+GraphPaper.Diagram	SC.F.scope.eq_6		22156676
+GraphPaper.Diagram	SC.exs.eq_1		3640732407
+GraphPaper.Diagram	SC.F.scope.eq_1		3299278625
+GraphPaper.Diagram	SC.criterion	propext,Quot.sound,Classical.choice	2898566902
+GraphPaper.Diagram	SC.diagram	Classical.choice,propext,Quot.sound	4077122540
+GraphPaper.Diagram	SC.F.scope.eq_2		276017763
+GraphPaper.Diagram	SC.covered._proof_1	Classical.choice,propext,Quot.sound	2016003700
+GraphPaper.Diagram	_private.GraphPaper.Diagram.0.SC.F.eval.match_1.eq_4		3746512968
+GraphPaper.Diagram	_private.GraphPaper.Diagram.0.SC.F.eval.match_1.eq_8		1767765
+GraphPaper.Diagram	SC.realize	Classical.choice,propext,Quot.sound	2209119120
+GraphPaper.Diagram	SC.F.scope.eq_4		1828902700
+GraphPaper.Diagram	SC.F.scope.eq_8		1427772398
+GraphPaper.Diagram	SC.atoms.eq_1		1698025295
+GraphPaper.Diagram	_private.GraphPaper.Diagram.0.SC.F.eval.match_1.eq_2		1305781244
+GraphPaper.Diagram	SC.close_ex	propext	2693364053
+GraphPaper.Diagram	SC.F.scope.eq_7		517365550
+GraphPaper.Diagram	SC.F.scope.eq_9		794919724
+GraphPaper.Diagram	SC.F.scope.eq_5		1006806178
+GraphPaper.Diagram	_private.GraphPaper.Diagram.0.SC.F.eval.match_1.eq_3		490810789
+GraphPaper.Diagram	_private.GraphPaper.Diagram.0.SC.F.eval.match_1.eq_6		880861986
+GraphPaper.Diagram	SC.F.scope.eq_3		4035599015
+GraphPaper.Diagram	_private.GraphPaper.Diagram.0.SC.F.eval.match_1.eq_5		2889798238
+GraphPaper.Diagram	SC.unpack._proof_1	propext	997207568
+GraphPaper.Diagram	_private.GraphPaper.Diagram.0.SC.F.eval.match_1.eq_9		3338677289
+GraphPaper.Diagram	_private.GraphPaper.Diagram.0.SC.F.eval.match_1.eq_7		2435121225
+GraphPaper.Diagram	SC.unpack	Quot.sound,propext	3627259480
+GraphPaper.Diagram	SC.put.eq_1		3678597046
+GraphPaper.Wqo	SC.Width.thresholds._proof_1	propext,Quot.sound	1402411302
+GraphPaper.Wqo	SC.Width.Slice.right	Classical.choice,propext,Quot.sound	774184067
+GraphPaper.Wqo	SC.Width.split_bad	Classical.choice,propext,Quot.sound	1832744255
+GraphPaper.Wqo	SC.Width.glue	Classical.choice,propext,Quot.sound	11377851
+GraphPaper.Wqo	SC.Width.split_bad._proof_2	propext,Quot.sound	4255408710
+GraphPaper.Wqo	SC.Width.cograph_wqo	Classical.choice,propext,Quot.sound	2024938666
+GraphPaper.Wqo	SC.Width.cograph_EP	propext,Quot.sound,Classical.choice	1515066997
+GraphPaper.Wqo	SC.Width.split_bad._proof_1	propext,Quot.sound	403417082
+GraphPaper.Wqo	SC.Width.Slice.smaller	Classical.choice,propext,Quot.sound	807528398
+GraphPaper.Wqo	SC.Width.Slice.mk.sizeOf_spec	Classical.choice,propext,Quot.sound	2846600857
+GraphPaper.Wqo	SC.Width.thresholds	Classical.choice,propext,Quot.sound	1076427193
+GraphPaper.Wqo	SC.Width.Slice.cross	Classical.choice,propext,Quot.sound	589345170
+GraphPaper.Wqo	SC.Width.Slice.mk.inj	Classical.choice,propext,Quot.sound	1390551753
+GraphPaper.Wqo	SC.Width.Slice.smaller'	Classical.choice,propext,Quot.sound	2427002349
+GraphPaper.Wqo	SC.Width.Slice.left	Classical.choice,propext,Quot.sound	3996739309
+GraphPaper.Wqo	SC.Width.Slice.mk.injEq	Classical.choice,propext,Quot.sound	4255176306
+GraphPaper.P4	_private.GraphPaper.P4.0.SC.Width.obstruction	Classical.choice,propext,Quot.sound	1059763221
+GraphPaper.P4	_private.GraphPaper.P4.0.SC.Width.differ	Classical.choice,propext,Quot.sound	717342088
+GraphPaper.P4	SC.Width.p4free_co	Classical.choice,propext,Quot.sound	2596461604
+GraphPaper.P4	SC.Width.p4free_wqo	Classical.choice,propext,Quot.sound	3937272335
+GraphPaper.P4	_private.GraphPaper.P4.0.SC.Width.symm		2550743158
+GraphPaper.P4	SC.Width.p4free_EP	propext,Quot.sound,Classical.choice	1704223464
+GraphPaper.P4	_private.GraphPaper.P4.0.SC.Width.no_cut_false	Classical.choice,propext,Quot.sound	1872082978
+GraphPaper.Logic	SC.semPhi	Quot.sound,propext,Classical.choice	3870038490
+GraphPaper.Logic	SC.logic	Quot.sound,propext,Classical.choice	602274682
+GraphPaper.Logic	SC.F.eval.eq_6		556966030
+GraphPaper.Logic	SC.rawD		1990492447
+GraphPaper.Logic	SC.aF.eq_1		473701842
+GraphPaper.Logic	SC.clawF.eq_1		2768844933
+GraphPaper.Logic	_private.GraphPaper.Logic.0.SC.F.eval.match_1.eq_10		1494969773
+GraphPaper.Logic	SC.bF.eq_1		3976007184
+GraphPaper.Logic	SC.semP._proof_2	propext	1471142150
+GraphPaper.Logic	SC.blocks		4019039261
+GraphPaper.Logic	_private.GraphPaper.Logic.0.SC.F.eval.match_1.eq_1		1688471249
+GraphPaper.Logic	SC.mark.eq_1		2399418006
+GraphPaper.Logic	SC.P.eq_1		4135197813
+GraphPaper.Logic	SC.hit.eq_1		722567707
+GraphPaper.Logic	SC.global_phi	Quot.sound,propext,Classical.choice	357364638
+GraphPaper.Logic	SC.exs.eq_1		3640732407
+GraphPaper.Logic	SC.F.eval.eq_10		3626164983
+GraphPaper.Logic	SC.diffF.eq_1		1784209227
+GraphPaper.Logic	SC.pF.eq_1		158004899
+GraphPaper.Logic	SC.semA	Quot.sound,propext,Classical.choice	36976520
+GraphPaper.Logic	SC.phi.eq_1		1051912062
+GraphPaper.Logic	_private.GraphPaper.Logic.0.SC.F.eval.match_1.eq_8		1767765
+GraphPaper.Logic	SC.squareF.eq_1		2357157943
+GraphPaper.Logic	SC.F.eval.eq_3		3470646721
+GraphPaper.Logic	_private.GraphPaper.Logic.0.SC.F.eval.match_1.eq_4		3746512968
+GraphPaper.Logic	SC.small._proof_1		423133831
+GraphPaper.Logic	SC.semB	Quot.sound,propext	132783650
+GraphPaper.Logic	SC.F.eval.eq_5		2217730347
+GraphPaper.Logic	SC.Sat.eq_1		3972056210
+GraphPaper.Logic	SC.alls.eq_1		2359545396
+GraphPaper.Logic	SC.F.eval.eq_9		1212351902
+GraphPaper.Logic	SC.F.eval.eq_7		2237998987
+GraphPaper.Logic	_private.GraphPaper.Logic.0.SC.F.eval.match_1.eq_2		1305781244
+GraphPaper.Logic	SC.mkD		3347207452
+GraphPaper.Logic	_private.GraphPaper.Logic.0.SC.F.eval.match_1.eq_3		490810789
+GraphPaper.Logic	SC.F.eval.eq_4		2615137283
+GraphPaper.Logic	SC.F.eval.eq_8		2734540009
+GraphPaper.Logic	_private.GraphPaper.Logic.0.SC.F.eval.match_1.eq_6		880861986
+GraphPaper.Logic	SC.blocks._proof_1		3020872834
+GraphPaper.Logic	SC.blocks._proof_2		2740911306
+GraphPaper.Logic	SC.neq.eq_1		1448407004
+GraphPaper.Logic	_private.GraphPaper.Logic.0.SC.F.eval.match_1.eq_5		2889798238
+GraphPaper.Logic	SC.F.eval.eq_2		2187038136
+GraphPaper.Logic	SC.semP._proof_1	propext	1281053606
+GraphPaper.Logic	SC.semP	Quot.sound,propext	1560639960
+GraphPaper.Logic	_private.GraphPaper.Logic.0.SC.F.eval.match_1.eq_7		2435121225
+GraphPaper.Logic	_private.GraphPaper.Logic.0.SC.F.eval.match_1.eq_9		3338677289
+GraphPaper.Logic	SC.small		1797371995
+GraphPaper.Logic	SC.F.eval.eq_1		433549032
+GraphPaper.Logic	SC.put.eq_1		3678597046
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.clique._proof_2	propext,Quot.sound	2542575287
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.strip._proof_2	propext,Quot.sound	1618975489
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.clique._proof_3	propext,Quot.sound	178824542
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.strip._proof_3	propext,Quot.sound	179850899
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.clique._proof_4	propext,Quot.sound	3710543395
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.strip._proof_1	Classical.choice,propext,Quot.sound	3217947961
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.clique._proof_1	propext,Quot.sound	2095320087
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.strip._proof_4	propext,Quot.sound	4197352445
+GraphPaper.Pins	SC.Pins.square	propext,Quot.sound,Classical.choice	2168439886
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.isp._proof_2	propext,Quot.sound	3766528698
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.opp._proof_1	Classical.choice,propext,Quot.sound	3626132048
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.opp	propext,Quot.sound,Classical.choice	201952171
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.toMarker	propext,Quot.sound	1494221081
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.last._proof_1	propext,Quot.sound	2777405810
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.clique._proof_6	propext,Quot.sound	647000640
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.strip._proof_6	propext,Quot.sound	2107764098
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.pinEnd._proof_1	propext,Quot.sound	1612144918
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.pinEnd._proof_4	propext,Quot.sound	1083564239
+GraphPaper.Pins	SC.Pins.square._proof_2	Classical.choice,propext,Quot.sound	3100641014
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.pinEnd._proof_5	propext,Quot.sound	235112232
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.pinEnd._proof_10	propext,Quot.sound	4162247822
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.strip	propext,Quot.sound,Classical.choice	209630229
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.clique	propext,Quot.sound	792756364
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.pinStart._proof_5	Classical.choice,propext,Quot.sound	2723155256
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.leaf	propext,Quot.sound	232968523
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.ea	propext,Quot.sound	244471421
+GraphPaper.Pins	SC.Pins.pin._proof_2	propext,Quot.sound	2165904346
+GraphPaper.Pins	SC.Pins.pin._proof_1	propext,Quot.sound	718594845
+GraphPaper.Pins	SC.Pins.pin	propext,Quot.sound,Classical.choice	1589547645
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.sym		8680071
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.pinEnd._proof_7	propext,Quot.sound	1713858369
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.pinEnd._proof_2	propext,Quot.sound	370684440
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.pinEnd._proof_3	propext,Quot.sound	3129904178
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.toMarker._proof_1	propext,Quot.sound	2842694601
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.toMarker._proof_4	propext,Quot.sound	3241788616
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.toMarker._proof_2	propext,Quot.sound	1101074381
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.toMarker._proof_3	propext,Quot.sound	714128327
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.isp._proof_1	propext,Quot.sound	3065941204
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.pinStart	propext,Quot.sound,Classical.choice	48417077
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.pinEnd._proof_11	propext,Quot.sound	2351030432
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.leaf._proof_1	propext,Quot.sound	3436702760
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.clique._proof_5	propext,Quot.sound	3563927260
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.ea._proof_1	propext,Quot.sound	2272996572
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.strip._proof_5	propext,Quot.sound	1836857205
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.interior	propext,Quot.sound	996974390
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.pinStart._proof_2	propext,Quot.sound	1761849269
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.pinStart._proof_3	propext,Quot.sound	2308409634
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.pinEnd._proof_6	propext,Quot.sound	2200834535
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.clique._proof_8	propext,Quot.sound	3414461425
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.strip._proof_8	Classical.choice,propext,Quot.sound	1913651596
+GraphPaper.Pins	SC.Pins.square._proof_1	Classical.choice,propext,Quot.sound	230036647
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.last	propext,Quot.sound	4183514679
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.clique._proof_7	propext,Quot.sound	3041404970
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.strip._proof_7	propext,Quot.sound	4223329031
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.up		255124540
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.isp	propext,Quot.sound	3848268508
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.pinStart._proof_1	propext,Quot.sound	2023442670
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.pinStart._proof_4	Classical.choice,propext,Quot.sound	3957442216
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.pinEnd	propext,Quot.sound	1932463019
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.interior._proof_1	propext,Quot.sound	901905580
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.pinEnd._proof_9	propext,Quot.sound	1374529615
+GraphPaper.Pins	_private.GraphPaper.Pins.0.SC.Pins.pinEnd._proof_8	propext,Quot.sound	2333869363
+GraphPaper.Family	SC.syntactic_minimal	propext,Quot.sound,Classical.choice	2805294914
+GraphPaper.Family	SC.host_minimal._proof_5	propext,Quot.sound	590238972
+GraphPaper.Family	SC.Pins.hostB._proof_1	propext,Quot.sound	3842714182
+GraphPaper.Family	SC.Pins.hostB._proof_4	propext,Quot.sound	2308238597
+GraphPaper.Family	SC.Pins.loss._proof_7	Classical.choice,propext,Quot.sound	2725103332
+GraphPaper.Family	SC.Pins.hostP._proof_27	propext,Quot.sound	4218804867
+GraphPaper.Family	SC.Pins.hostB._proof_3	propext,Quot.sound	3396351236
+GraphPaper.Family	SC.Pins.hostA	propext,Quot.sound,Classical.choice	3645350353
+GraphPaper.Family	SC.Pins.hostB._proof_2	propext,Quot.sound	1484595688
+GraphPaper.Family	SC.Pins.hostP._proof_18	Classical.choice,propext,Quot.sound	1491577940
+GraphPaper.Family	SC.Pins.hostP._proof_1	propext,Quot.sound	2756900374
+GraphPaper.Family	SC.Pins.hostP._proof_19	propext,Quot.sound	717736908
+GraphPaper.Family	SC.host_order	propext,Classical.choice,Quot.sound	2862614063
+GraphPaper.Family	SC.Pins.hostP._proof_4	propext,Quot.sound	38408045
+GraphPaper.Family	SC.Pins.loss._proof_8	propext,Quot.sound	3924154370
+GraphPaper.Family	SC.Pins.hostP._proof_13	propext,Quot.sound	2852052750
+GraphPaper.Family	SC.Pins.hostP._proof_10	propext,Quot.sound	497351610
+GraphPaper.Family	SC.Pins.markers	propext,Classical.choice,Quot.sound	364542017
+GraphPaper.Family	SC.Pins.hostP._proof_23	Classical.choice,propext,Quot.sound	1823957661
+GraphPaper.Family	SC.Pins.loss._proof_5	propext,Quot.sound	3803311085
+GraphPaper.Family	SC.Pins.hostP._proof_21	propext,Quot.sound	2550298762
+GraphPaper.Family	SC.host_minimal._proof_7	propext,Quot.sound	2462520046
+GraphPaper.Family	SC.Pins.loss	propext,Classical.choice,Quot.sound	1394939097
+GraphPaper.Family	SC.Pins.outside	propext,Classical.choice,Quot.sound	1262154473
+GraphPaper.Family	SC.host_minimal._proof_8	propext,Quot.sound	2081013440
+GraphPaper.Family	SC.host_minimal._proof_9	propext,Quot.sound	160282107
+GraphPaper.Family	SC.Pins.hostA._proof_3	Classical.choice,propext,Quot.sound	2898375271
+GraphPaper.Family	SC.Pins.hostP._proof_22	propext,Quot.sound	3243924461
+GraphPaper.Family	SC.Pins.hostA._proof_2	propext,Quot.sound	639824090
+GraphPaper.Family	SC.Pins.hostP._proof_7	propext,Quot.sound	766709211
+GraphPaper.Family	SC.host_minimal._proof_11	propext,Quot.sound	320459017
+GraphPaper.Family	SC.Pins.hostP._proof_28	Classical.choice,propext,Quot.sound	1120073125
+GraphPaper.Family	SC.X.eq_1		383522342
+GraphPaper.Family	SC.Pins.hostP._proof_5	propext,Quot.sound	274050602
+GraphPaper.Family	SC.Pins.hostP	propext,Quot.sound,Classical.choice	2425686769
+GraphPaper.Family	SC.Pins.outside._proof_1	Classical.choice,propext,Quot.sound	2438405330
+GraphPaper.Family	SC.Pins.parameter_iff	propext,Quot.sound,Classical.choice	2217932287
+GraphPaper.Family	SC.Pins.markers._proof_1	Classical.choice,propext,Quot.sound	3290384487
+GraphPaper.Family	SC.Pins.hostP._proof_17	propext,Quot.sound	2927957345
+GraphPaper.Family	SC.host_minimal._proof_6	propext,Quot.sound	2266119487
+GraphPaper.Family	SC.Y.eq_1		4134838703
+GraphPaper.Family	SC.D.eq_1		966591847
+GraphPaper.Family	SC.host_minimal._proof_10	propext,Quot.sound	745806431
+GraphPaper.Family	SC.Pins.hostP._proof_3	propext,Quot.sound	1587887654
+GraphPaper.Family	SC.Pins.cross	Classical.choice,propext,Quot.sound	2333463753
+GraphPaper.Family	SC.Pins.cross._proof_1	Classical.choice,propext,Quot.sound	436937370
+GraphPaper.Family	SC.Pins.hostP._proof_2	propext,Quot.sound	2115056094
+GraphPaper.Family	SC.Pins.hostB	propext,Classical.choice,Quot.sound	1650542752
+GraphPaper.Family	SC.Pins.loss._proof_6	propext,Quot.sound	2553245614
+GraphPaper.Family	SC.Pins.hostP._proof_12	propext,Quot.sound	1360589152
+GraphPaper.Family	SC.host_minimal._proof_2	propext,Quot.sound	4202455698
+GraphPaper.Family	SC.host_minimal._proof_3	propext,Quot.sound	2885989947
+GraphPaper.Family	SC.host_minimal	propext,Quot.sound,Classical.choice	2294101383
+GraphPaper.Family	SC.Pins.hostP._proof_14	propext,Quot.sound	3764547294
+GraphPaper.Family	SC.host.eq_1		2454110779
+GraphPaper.Family	SC.Pins.hostP._proof_11	propext,Quot.sound	506703915
+GraphPaper.Family	SC.Pins.hostP._proof_16	propext,Quot.sound	3847815128
+GraphPaper.Family	SC.Pins.hostA._proof_1	propext,Quot.sound	3990704374
+GraphPaper.Family	SC.Pins.hostA._proof_4	propext,Quot.sound	993906071
+GraphPaper.Family	SC.Pins.loss._proof_1	Classical.choice,propext,Quot.sound	1342946556
+GraphPaper.Family	SC.Pins.loss._proof_4	propext,Quot.sound	2985792651
+GraphPaper.Family	SC.Pins.hostP._proof_9	propext,Quot.sound	3398299119
+GraphPaper.Family	SC.Pins.hostP._proof_8	propext,Quot.sound	2024803928
+GraphPaper.Family	SC.Pins.loss._proof_2	propext,Quot.sound	2277610714
+GraphPaper.Family	SC.Pins.loss._proof_3	propext,Quot.sound	3216978850
+GraphPaper.Family	SC.Pins.hostP._proof_24	Classical.choice,propext,Quot.sound	398494407
+GraphPaper.Family	SC.edges.eq_1		3411576524
+GraphPaper.Family	SC.Pins.hostP._proof_15	propext,Quot.sound	4185628794
+GraphPaper.Family	SC.Pins.hostP._proof_6	propext,Quot.sound	1168152075
+GraphPaper.Family	SC.Pins.hostP._proof_20	propext,Quot.sound	2543546028
+GraphPaper.Family	SC.Pins.hostP._proof_25	propext,Quot.sound	3359240152
+GraphPaper.Family	SC.Pins.hostP._proof_26	propext,Quot.sound	2977241817
+GraphPaper.Family	SC.host_minimal._proof_1	propext,Quot.sound	3765606674
+GraphPaper.Family	SC.host_minimal._proof_4	propext,Quot.sound	3406755463
+GraphPaper.Main	SC.fails._proof_1	propext,Quot.sound	1642189463
+GraphPaper.Main	SC.fails._proof_2	propext,Quot.sound	2717015291
+GraphPaper.Main	SC.no_existential._proof_1	propext,Quot.sound	2500819928
+GraphPaper.Main	SC.no_existential	propext,Quot.sound,Classical.choice	2339011950
+GraphPaper.Main	SC.fails	propext,Quot.sound,Classical.choice	2371338463
+GraphPaper.Main	SC.widths	Classical.choice,propext,Quot.sound	2014528397
+GraphPaper.Main	SC.graph_main	Classical.choice,propext,Quot.sound	1779204450
+GraphPaper.Main	SC.failures	Classical.choice,propext,Quot.sound	3036736868
+GraphPaper.Prenex	SC.matrix.eq_1		3568480978
+GraphPaper.Prenex	SC.prenex_iff	propext,Quot.sound,Classical.choice	1531413041
+GraphPaper.Prenex	SC.prenex_spec	propext,Quot.sound,Classical.choice	1701122468
+GraphPaper.Bridge	SC.scope_transport._proof_1	propext	1456001520
+GraphPaper.Bridge	SC.exact_widths._proof_1	propext,Quot.sound	148616991
+GraphPaper.Bridge	SC.empty_rejected	propext,Quot.sound,Classical.choice	3568071057
+GraphPaper.Bridge	SC.scope_transport	propext,Quot.sound	2471976474
+GraphPaper.Bridge	SC.sentence_iso	propext,Quot.sound	2576135196
+GraphPaper.Bridge	SC.exact_widths._proof_2	propext,Quot.sound	3069017077
+GraphPaper.Bridge	SC.exact_widths	Classical.choice,propext,Quot.sound	1571724333
+GraphPaper.Paper	SC.finite_presentation	Classical.choice	2421665756
+GraphPaper.Paper	SC.partition_class	Quot.sound,propext,Classical.choice	22397455
+GraphPaper.Paper	SC.paper_main	Classical.choice,propext,Quot.sound	3609658249
+GraphPaper.Paper	SC.width_zero_empty	Classical.choice,propext,Quot.sound	2209045194
+GraphPaper.Paper	SC.paper_thresholds	Classical.choice,propext,Quot.sound	4016224550
+GraphPaper.Paper	SC.expression_class	Classical.choice,propext,Quot.sound	1060516000
+GraphPaper.Paper	SC.no_zero_label	Classical.choice,propext,Quot.sound	89853647
+GraphPaper.Lower	SC.Width.path_four_connected	propext,Quot.sound	1733535547
+GraphPaper.Lower	SC.Width.fourPath._proof_2		88470412
+GraphPaper.Lower	SC.Width.fourPath._proof_3		934793416
+GraphPaper.Lower	SC.Width.fourPath.eq_1	propext,Quot.sound	483078019
+GraphPaper.Lower	SC.Width.two_complement	Classical.choice,propext,Quot.sound	1651687185
+GraphPaper.Lower	SC.Width.fourPath._proof_1	propext,Quot.sound	2384141822
+GraphPaper.Lower	SC.Width.path_four_connected._proof_4	propext,Quot.sound	3925294611
+GraphPaper.Lower	SC.Width.path_four_no_twins	propext,Quot.sound,Classical.choice	982377241
+GraphPaper.Lower	SC.Width.path_four_no_twins._proof_4	Classical.choice,propext,Quot.sound	1828835894
+GraphPaper.Lower	SC.Width.first_merger_twins._proof_1	propext,Quot.sound	2417821843
+GraphPaper.Lower	SC.Width.first_merger_twins	propext,Quot.sound,Classical.choice	2287207884
+GraphPaper.Lower	SC.Width.mergeParts.eq_1		744432628
+GraphPaper	SC.embedded_minimal	Quot.sound,propext,Classical.choice	381564644
+GraphPaper	SC.explicit_family	Quot.sound,propext,Classical.choice	2255739843

@@ -1,0 +1,170 @@
+SC.Pins.cross {n u m : Nat} (hn : 3 ≤ n) (hu : u < n + 5) (hm : n + 5 ≤ m) :
+  (SC.host n).E u m ↔ u ≤ 2 ∨ 5 ≤ u ∧ u + n ≤ m
+SC.Pins.hostA {n a : Nat} (hn : 3 ≤ n) (ha : a ≤ 1) : SC.A (SC.host n) 5 a (n + 4)
+SC.Pins.hostB {n a : Nat} (hn : 3 ≤ n) (ha : a ≤ 1) : SC.B (SC.host n) 5 a (n + 4)
+SC.Pins.hostP {n a : Nat} (hn : 3 ≤ n) (ha : a ≤ 1) : SC.P (SC.host n) 5 a (n + 4)
+SC.Pins.loss {n a u v m : Nat} (hn : 3 ≤ n) (ha : a ≤ 1) :
+  SC.D (SC.host n) 5 a u v m ↔ 5 ≤ u ∧ u < n + 4 ∧ v = u + 1 ∧ m = u + n
+SC.Pins.markers {n a m : Nat} (hn : 3 ≤ n) (ha : a ≤ 1) : SC.Y (SC.host n) 5 a m ↔ n + 5 ≤ m ∧ m < 2 * n + 4
+SC.Pins.outside {n a u : Nat} (hn : 3 ≤ n) (ha : a ≤ 1) : SC.X (SC.host n) 5 a u ↔ u < n + 5
+SC.Pins.parameter_iff {n s a t : Nat} (hn : 3 ≤ n) : SC.P (SC.host n) s a t ↔ s = 5 ∧ a ≤ 1 ∧ t = n + 4
+SC.Pins.pin {n : Nat} {G : SC.Graph} (hn : 3 ≤ n) (sub : ∀ (q : Nat), G.V q → q < 2 * n + 4) (eq : G.E = (SC.host n).E)
+  {s a t : Nat} (p : SC.P G s a t) : s = 5 ∧ a ≤ 1 ∧ t = n + 4 ∧ (∀ (q : Nat), q ≤ 5 → G.V q) ∧ G.V 6
+SC.Pins.square {n s a r b : Nat} (hn : 3 ≤ n) (hs : s < 2 * n + 4) (ha : a < 2 * n + 4) (hr : r < 2 * n + 4)
+  (hb : b < 2 * n + 4) (sr : s ≠ r) (ab : a ≠ b) (sa : SC.Pins.Adj✝ n s a) (ar : SC.Pins.Adj✝ n a r)
+  (rb : SC.Pins.Adj✝ n r b) (bs : SC.Pins.Adj✝ n b s) (nsr : ¬SC.Pins.Adj✝ n s r) (nab : ¬SC.Pins.Adj✝ n a b) :
+  s ≤ 1 ∧ r ≤ 1 ∧ (a = 2 ∨ a = 5) ∧ (b = 2 ∨ b = 5) ∨ (s = 2 ∨ s = 5) ∧ (r = 2 ∨ r = 5) ∧ a ≤ 1 ∧ b ≤ 1
+SC.Width.Co.free {V : SC.Width.Vert} {E : SC.Width.Edge} (h : SC.Width.Co V E) : ¬SC.Width.P4 V E
+SC.Width.Produces.strict {k : Nat} {lin : Bool} {V : SC.Width.Vert} {l : SC.Width.Lab} {E : SC.Width.Edge}
+  {x : SC.Width.Term} (h : SC.Width.Produces k lin x V l E) :
+  SC.Width.StrictBuild k lin V l E ∧ (x.leaf → SC.Width.Small V)
+SC.Width.StrictBuild.term {k : Nat} {lin : Bool} {V : SC.Width.Vert} {l : SC.Width.Lab} {E : SC.Width.Edge}
+  (h : SC.Width.StrictBuild k lin V l E) : ∃ x, SC.Width.Produces k lin x V l E
+SC.Width.co_cw {k : Nat} {lin : Bool} {V : SC.Width.Vert} {l : SC.Width.Lab} {E : SC.Width.Edge}
+  (h : SC.Width.Builds k lin V l E) (hk : k ≤ 2) : SC.Width.Co V E ∧ ∀ (i : Nat), V i → l i < k
+SC.Width.cograph_EP {C : SC.Graph → Prop} (hc : SC.Hered C) (h : ∀ (G : SC.Graph), C G → SC.Width.Cog G) : SC.EP C
+SC.Width.cograph_wqo (s : Nat → SC.Graph) (h : ∀ (i : Nat), SC.Width.Cog (s i)) :
+  ∃ i j, i < j ∧ SC.Width.Below (s i) (s j)
+SC.Width.cw_expression_iff {k : Nat} {lin : Bool} {G : SC.Graph} :
+  SC.Width.CW k lin G ↔ SC.Width.ExpressionWidth k lin G
+SC.Width.cw_normal {k : Nat} {lin : Bool} {G : SC.Graph} (ne : ∃ i, G.V i) :
+  SC.Width.CW k lin G ↔ ∃ l, SC.Width.StrictBuild k lin G.V l G.E
+SC.Width.first_merger_twins {G : SC.Graph} {a b : Nat} (ha : G.V a) (hb : G.V b)
+  (m : SC.Width.Contractions G 0 (SC.Width.mergeParts Eq a b)) : SC.Width.Twins G a b
+SC.Width.hered_cw (k : Nat) (lin : Bool) : SC.Hered (SC.Width.CW k lin)
+SC.Width.hered_tw (k : Nat) : SC.Hered (SC.Width.TW k)
+SC.Width.host_cw {n : Nat} {lin : Bool} (hn : 3 ≤ n) : SC.Width.CW 3 lin (SC.host n)
+SC.Width.host_path {n : Nat} (hn : 3 ≤ n) : SC.Width.P4 (SC.host n).V (SC.host n).E
+SC.Width.host_tw {n : Nat} (hn : 3 ≤ n) : SC.Width.TW 1 (SC.host n)
+SC.Width.names_merge {G : SC.Graph} {R : SC.Width.Edge} {p : SC.Width.Lab} (h : SC.Width.Names G R p) {u v : Nat}
+  (hu : G.V u) (hv : G.V v) : SC.Width.Names G (SC.Width.mergeParts R u v) (SC.Width.relab p (p u) (p v))
+SC.Width.p4free_EP {C : SC.Graph → Prop} (hc : SC.Hered C) (h : ∀ (G : SC.Graph), C G → ¬SC.Width.P4 G.V G.E) : SC.EP C
+SC.Width.p4free_co {G : SC.Graph} (free : ¬SC.Width.P4 G.V G.E) : SC.Width.Cog G
+SC.Width.p4free_wqo (s : Nat → SC.Graph) (h : ∀ (i : Nat), ¬SC.Width.P4 (s i).V (s i).E) :
+  ∃ i j, i < j ∧ Nonempty (SC.Emb (s i) (s j))
+SC.Width.path_four_connected :
+  SC.Width.Connected SC.Width.fourPath.V SC.Width.fourPath.E ∧
+    SC.Width.Connected SC.Width.fourPath.V fun i j => i ≠ j ∧ ¬SC.Width.fourPath.E i j
+SC.Width.path_four_no_twins {a b : Nat} (ha : SC.Width.fourPath.V a) (hb : SC.Width.fourPath.V b) (hne : a ≠ b) :
+  ¬SC.Width.Twins SC.Width.fourPath a b
+SC.Width.red_bound_iff {G : SC.Graph} {k : Nat} {R : SC.Width.Edge} {p : SC.Width.Lab} (h : SC.Width.Names G R p) :
+  SC.Width.RedBound G k R ↔ SC.Width.Good G k p
+SC.Width.red_iff {G : SC.Graph} {R : SC.Width.Edge} {p : SC.Width.Lab} (h : SC.Width.Names G R p) {i j : Nat}
+  (hi : G.V i) (hj : G.V j) : SC.Width.Red G R i j ↔ SC.Width.Mixed G p (p i) (p j)
+SC.Width.thresholds : (∀ (k : Nat), k < 3 → ∀ (lin : Bool), SC.EP (SC.Width.CW k lin)) ∧ SC.EP (SC.Width.TW 0)
+SC.Width.tw_normal {k : Nat} {G : SC.Graph} (e : SC.Width.TW k G) :
+  ∃ p, (∀ (i j : Nat), G.V i → G.V j → p i = p j → i = j) ∧ SC.Width.Effective G k p
+SC.Width.tw_partition_iff {G : SC.Graph} {k : Nat} : SC.Width.TW k G ↔ SC.Width.Contractions G k Eq
+SC.Width.tw_zero {G : SC.Graph} (h : SC.Width.TW 0 G) : SC.Width.Co G.V G.E
+SC.Width.two_complement {G : SC.Graph} {lin : Bool} (h : SC.Width.ExpressionWidth 2 lin G) (d : ¬SC.Width.Small G.V)
+  (c : SC.Width.Connected G.V G.E) : ¬SC.Width.Connected G.V fun i j => i ≠ j ∧ ¬G.E i j
+SC.blocks : SC.Three SC.prenex
+SC.bounded_of_ex {C : SC.Graph → Prop} (hc : SC.Hered C) {p : SC.F}
+  (h : ∃ q, SC.ExistsFO q ∧ ∀ (G : SC.Graph), C G → (SC.Sat G p ↔ SC.Sat G q)) :
+  ∃ b, ∀ (G : SC.Graph) (n : Nat), C G → SC.SMinimal G p → SC.HasOrder G n → n ≤ b
+SC.covered {b : Nat} (G : SC.Graph) (h : SC.size G ≤ b) (t : ∃ v, G.V v) :
+  ∃ r, (∀ (i : Nat), i < b → G.V (r i)) ∧ ∀ (x : Nat), G.V x → ∃ i, i < b ∧ r i = x
+SC.criterion {p : SC.F} {C : SC.Graph → Prop} (hc : SC.Hered C) (hm : SC.Maintains C p) :
+  (∃ q, SC.ExistsFO q ∧ ∀ (G : SC.Graph), C G → (SC.Sat G p ↔ SC.Sat G q)) ↔
+    ∃ b, ∀ (G : SC.Graph) (n : Nat), C G → SC.SMinimal G p → SC.HasOrder G n → n ≤ b
+SC.diagram (A : List SC.F) (L : List Nat) (h : ∀ (a : SC.F), a ∈ A → a.rank = 0 ∧ SC.F.scope L a = true)
+  (P : SC.Graph → SC.Env → Prop) :
+  ∃ q,
+    q.rank = 0 ∧
+      SC.F.scope L q = true ∧ ∀ (G : SC.Graph) (r : SC.Env), SC.F.eval G r q ↔ ∃ H w, P H w ∧ SC.Matches A G r H w
+SC.embedded_minimal {G : SC.Graph} {n : Nat} (hn : 3 ≤ n) (e : SC.Emb G (SC.host n)) (h : SC.Sat G SC.phi) (i : Nat) :
+  (SC.host n).V i → ∃ j, G.V j ∧ e.f j = i
+SC.empty_rejected {G : SC.Graph} (h : ¬∃ i, G.V i) : ¬SC.Sat G SC.phi ∧ ¬SC.Sat G SC.prenex
+SC.exactLoss {G : SC.Graph} {s a t u v y m : Nat} (h : SC.A G s a t) (e : SC.D G s a u v y) (q : SC.Y G s a m) :
+  G.E u m ↔ m = y ∨ G.E v m
+SC.exact_widths {n : Nat} (hn : 3 ≤ n) :
+  (∀ (lin : Bool), SC.Width.CW 3 lin (SC.host n) ∧ ∀ (k : Nat), k < 3 → ¬SC.Width.CW k lin (SC.host n)) ∧
+    SC.Width.TW 1 (SC.host n) ∧ ∀ (k : Nat), k < 1 → ¬SC.Width.TW k (SC.host n)
+SC.failures :
+  ¬SC.EP (SC.Width.CW 3 true) ∧
+    ¬SC.EP (SC.Width.CW 3 false) ∧ ¬SC.EP (SC.Width.TW 1) ∧ ¬SC.EP fun G => SC.Width.CW 3 true G ∧ SC.Width.TW 1 G
+SC.finite_presentation.{u} {α : Type u} (L : List α) (all : ∀ (a : α), a ∈ L) (E : α → α → Prop)
+  (sym : ∀ (x y : α), E x y → E y x) (loop : ∀ (x : α), ¬E x x) :
+  ∃ G f, (∀ (x y : α), f x = f y → x = y) ∧ (∀ (i : Nat), G.V i ↔ ∃ x, f x = i) ∧ ∀ (x y : α), G.E (f x) (f y) ↔ E x y
+SC.global_phi : SC.Global SC.phi
+SC.graph_main :
+  ∃ p,
+    SC.Closed p ∧
+      p.rank ≤ 7 ∧
+        SC.Global p ∧
+          ∀ (n : Nat),
+            3 ≤ n →
+              ∃ G,
+                SC.HasOrder G (2 * n + 4) ∧
+                  SC.SMinimal G p ∧
+                    SC.Width.CW 3 true G ∧
+                      SC.Width.CW 3 false G ∧
+                        SC.Width.TW 1 G ∧ ¬SC.Width.CW 2 true G ∧ ¬SC.Width.CW 2 false G ∧ ¬SC.Width.TW 0 G
+SC.host_minimal {n : Nat} (hn : 3 ≤ n) : SC.Minimal (SC.host n)
+SC.host_order (n : Nat) : SC.HasOrder (SC.host n) (2 * n + 4)
+SC.logic : SC.LogicSpec
+SC.losses {G : SC.Graph} {s a t u : Nat} {l : List (Nat × Nat)} (h : SC.A G s a t) (r : SC.Route G s a t u l)
+  (m : Nat) : m ∈ List.map Prod.fst l ↔ SC.Y G s a m ∧ G.E u m
+SC.mapD {G H : SC.Graph} {s a u v y : Nat} (f : SC.Emb G H) (hs : G.V s) (ha : G.V a) (d : SC.D G s a u v y) :
+  SC.D H (f.f s) (f.f a) (f.f u) (f.f v) (f.f y)
+SC.mapP {G H : SC.Graph} {s a t : Nat} (f : SC.Emb G H) (p : SC.P G s a t) : SC.P H (f.f s) (f.f a) (f.f t)
+SC.mapX {G H : SC.Graph} {s a u : Nat} (f : SC.Emb G H) (hs : G.V s) (ha : G.V a) (m : SC.X G s a u) :
+  SC.X H (f.f s) (f.f a) (f.f u)
+SC.mapY {G H : SC.Graph} {s a y : Nat} (f : SC.Emb G H) (hs : G.V s) (ha : G.V a) (m : SC.Y G s a y) :
+  SC.Y H (f.f s) (f.f a) (f.f y)
+SC.min_sub {p : SC.F} (G : SC.Graph) (h : SC.Sat G p) : ∃ H, SC.SMinimal H p ∧ Nonempty (SC.Emb H G)
+SC.no_existential : SC.Negative
+SC.no_zero_label {G : SC.Graph} {lin : Bool} (h : SC.Width.ExpressionWidth 0 lin G) : ¬∃ i, G.V i
+SC.on_route {G : SC.Graph} {s a t u v y : Nat} {l : List (Nat × Nat)} (h : SC.A G s a t) (r : SC.Route G s a t s l)
+  (d : SC.D G s a u v y) : (y, v) ∈ l
+SC.paper_main :
+  SC.Closed SC.phi ∧
+    SC.phi.rank ≤ 7 ∧
+      SC.Global SC.phi ∧
+        ∀ (n : Nat),
+          3 ≤ n →
+            SC.HasOrder (SC.host n) (2 * n + 4) ∧
+              SC.SMinimal (SC.host n) SC.phi ∧
+                (∀ (lin : Bool),
+                    SC.Width.ExpressionWidth 3 lin (SC.host n) ∧
+                      ∀ (k : Nat), k < 3 → ¬SC.Width.ExpressionWidth k lin (SC.host n)) ∧
+                  SC.Width.Contractions (SC.host n) 1 Eq ∧ ∀ (k : Nat), k < 1 → ¬SC.Width.Contractions (SC.host n) k Eq
+SC.paper_thresholds :
+  (∀ (k : Nat), k < 3 → ∀ (lin : Bool), SC.EP (SC.Width.ExpressionWidth k lin)) ∧
+    (SC.EP fun G => SC.Width.Contractions G 0 Eq) ∧
+      ¬SC.EP (SC.Width.ExpressionWidth 3 true) ∧
+        ¬SC.EP (SC.Width.ExpressionWidth 3 false) ∧
+          (¬SC.EP fun G => SC.Width.Contractions G 1 Eq) ∧
+            ¬SC.EP fun G => SC.Width.ExpressionWidth 3 true G ∧ SC.Width.Contractions G 1 Eq
+SC.path_lemma : SC.PathSpec
+SC.prenex_spec : SC.PrenexSpec
+SC.preservation : SC.PresSpec
+SC.pullA {G H : SC.Graph} {s a t : Nat} (f : SC.Emb G H) (hs : G.V s) (ha : G.V a) (ht : G.V t)
+  (h : SC.A H (f.f s) (f.f a) (f.f t)) : SC.A G s a t
+SC.realize {G H : SC.Graph} {p : SC.F} {C : SC.Graph → Prop} {b : Nat} {r w : SC.Env} (s : SC.Sample C p b H w)
+  (a : ∀ (i : Nat), i < b → G.V (r i)) (h : SC.Matches (SC.atoms b) G r H w) : Nonempty (SC.Emb H G)
+SC.route_build {G : SC.Graph} {s a t u : Nat} (h : SC.A G s a t) (b : SC.B G s a t)
+  (out : u ≠ t → ∃ w, SC.Step G s a u w) (L : List Nat) (pool : ∀ (m : Nat), SC.Y G s a m → G.E u m → m ∈ L) :
+  ∃ l, SC.Route G s a t u l
+SC.route_entry {G : SC.Graph} {s a t u v m : Nat} {l : List (Nat × Nat)} (r : SC.Route G s a t u l) (w : (m, v) ∈ l) :
+  (∃ i, SC.D G s a i v m) ∧ (v ≠ t → ∃ j, SC.Step G s a v j)
+SC.route_image {G H : SC.Graph} {s a t u : Nat} {l : List (Nat × Nat)} (f : SC.Emb G H) (p : SC.P G s a t)
+  (r : SC.Route G s a t u l) : SC.Route H (f.f s) (f.f a) (f.f t) (f.f u) (List.map (fun q => (f.f q.fst, f.f q.snd)) l)
+SC.scope_transport {G H : SC.Graph} (e : SC.Emb G H) (onto : ∀ (j : Nat), H.V j → ∃ i, G.V i ∧ e.f i = j) (p : SC.F)
+  (L : List Nat) (r w : SC.Env) (c : SC.F.scope L p = true) (a : ∀ (i : Nat), i ∈ L → G.V (r i) ∧ e.f (r i) = w i) :
+  SC.F.eval G r p ↔ SC.F.eval H w p
+SC.semA (G : SC.Graph) (e : SC.Env) : SC.F.eval G e SC.aF ↔ SC.A G (e 0) (e 1) (e 2)
+SC.semB {G : SC.Graph} {e : SC.Env} (hs : G.V (e 0)) : SC.F.eval G e SC.bF ↔ SC.B G (e 0) (e 1) (e 2)
+SC.semP {G : SC.Graph} {e : SC.Env} (hs : G.V (e 0)) (ha : G.V (e 1)) (ht : G.V (e 2)) :
+  SC.F.eval G e SC.pF ↔ SC.P G (e 0) (e 1) (e 2)
+SC.semPhi (G : SC.Graph) : SC.Sat G SC.phi ↔ SC.Holds G
+SC.sentence_iso {G H : SC.Graph} {p : SC.F} (e : SC.Emb G H) (onto : ∀ (j : Nat), H.V j → ∃ i, G.V i ∧ e.f i = j)
+  (c : SC.Closed p) : SC.Sat G p ↔ SC.Sat H p
+SC.simple_route {G : SC.Graph} {s a t u : Nat} {l : List (Nat × Nat)} (h : SC.A G s a t) (r : SC.Route G s a t u l) :
+  (u :: List.map Prod.snd l).Nodup ∧ (List.map Prod.fst l).Nodup
+SC.small : SC.pF.rank ≤ 3 ∧ SC.aF.rank ≤ 4 ∧ SC.bF.rank ≤ 3 ∧ SC.Closed SC.phi ∧ SC.phi.rank ≤ 7
+SC.syntactic_minimal {n : Nat} (hn : 3 ≤ n) : SC.SMinimal (SC.host n) SC.phi
+SC.width_zero_empty {G : SC.Graph} (e : ¬∃ i, G.V i) :
+  (∀ (lin : Bool), SC.Width.ExpressionWidth 0 lin G) ∧ SC.Width.Contractions G 0 Eq
+SC.witnesses (G : SC.Graph) (l : List Nat) (q : SC.F) (r : SC.Env) (hq : q.rank = 0) (t : SC.F.eval G r (SC.exs l q)) :
+  ∃ k, k.length = l.length ∧ ∀ (S : Nat → Prop), (∀ (v : Nat), v ∈ k → S v) → SC.F.eval (SC.restrict G S) r (SC.exs l q)

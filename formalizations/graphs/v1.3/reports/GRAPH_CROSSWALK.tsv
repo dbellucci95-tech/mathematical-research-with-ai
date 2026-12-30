@@ -1,0 +1,89 @@
+paper	obligation	TeX_lines_v1.3	mathematical_scope	declaration	module	axioms	Lean_type_hash	status
+Graph	G1	40–46	Arbitrary enumerated finite simple graph, induced embedding, closed semantics	SC.finite_presentation	GraphPaper.Paper	Classical.choice	2421665756	VERIFIED
+Graph	G1	40–46	Arbitrary enumerated finite simple graph, induced embedding, closed semantics	SC.sentence_iso	GraphPaper.Bridge	propext,Quot.sound	2576135196	VERIFIED
+Graph	G1	40–46	Arbitrary enumerated finite simple graph, induced embedding, closed semantics	SC.scope_transport	GraphPaper.Bridge	propext,Quot.sound	2471976474	VERIFIED
+Graph	G1	117–154	Independent square and claw witnesses, singleton loss, heads and continuation	SC.semP	GraphPaper.Logic	Quot.sound,propext	1560639960	VERIFIED
+Graph	G1	117–154	Independent square and claw witnesses, singleton loss, heads and continuation	SC.semA	GraphPaper.Logic	Quot.sound,propext,Classical.choice	36976520	VERIFIED
+Graph	G1	117–154	Independent square and claw witnesses, singleton loss, heads and continuation	SC.semB	GraphPaper.Logic	Quot.sound,propext	132783650	VERIFIED
+Graph	G1	117–154	Independent square and claw witnesses, singleton loss, heads and continuation	SC.semPhi	GraphPaper.Logic	Quot.sound,propext,Classical.choice	3870038490	VERIFIED
+Graph	G1	159–165	Rank 3, 4 and 3 subformulas, rank at most seven after parameters	SC.small	GraphPaper.Logic		1797371995	VERIFIED
+Graph	G1	159–165	Rank 3, 4 and 3 subformulas, rank at most seven after parameters	SC.logic	GraphPaper.Logic	Quot.sound,propext,Classical.choice	602274682	VERIFIED
+Graph	G2	167–173	Prenex equivalence, 21 existential then 3 universal then 2 existential, empty-domain case	SC.blocks	GraphPaper.Logic		4019039261	VERIFIED
+Graph	G2	167–173	Prenex equivalence, 21 existential then 3 universal then 2 existential, empty-domain case	SC.prenex_spec	GraphPaper.Prenex	propext,Quot.sound,Classical.choice	1701122468	VERIFIED
+Graph	G2	167–173	Prenex equivalence, 21 existential then 3 universal then 2 existential, empty-domain case	SC.empty_rejected	GraphPaper.Bridge	propext,Quot.sound,Classical.choice	3568071057	VERIFIED
+Graph	G3	177–189	Lemma 2, exact single loss and termination	SC.exactLoss	GraphPaper.Path	propext,Classical.choice,Quot.sound	1737986929	VERIFIED
+Graph	G3	177–189	Lemma 2, exact single loss and termination	SC.route_build	GraphPaper.Path	Classical.choice,propext,Quot.sound	880371423	VERIFIED
+Graph	G3	177–189	Lemma 2, exact single loss and termination	SC.losses	GraphPaper.Path	propext,Classical.choice,Quot.sound	2412218090	VERIFIED
+Graph	G3	177–189	No repeated vertex or marker and exactly the required heads	SC.simple_route	GraphPaper.Path	propext,Classical.choice,Quot.sound	1968512682	VERIFIED
+Graph	G3	177–189	No repeated vertex or marker and exactly the required heads	SC.on_route	GraphPaper.Path	propext,Quot.sound,Classical.choice	1598032489	VERIFIED
+Graph	G3	177–189	No repeated vertex or marker and exactly the required heads	SC.path_lemma	GraphPaper.Path	Classical.choice,propext,Quot.sound	1247137376	VERIFIED
+Graph	G4	155–158,191–201	Proposition 3, induced preservation of all witnesses and descent of A	SC.mapP	GraphPaper.Path		2966347407	VERIFIED
+Graph	G4	155–158,191–201	Proposition 3, induced preservation of all witnesses and descent of A	SC.mapX	GraphPaper.Path		91654752	VERIFIED
+Graph	G4	155–158,191–201	Proposition 3, induced preservation of all witnesses and descent of A	SC.mapY	GraphPaper.Path		687269766	VERIFIED
+Graph	G4	155–158,191–201	Proposition 3, induced preservation of all witnesses and descent of A	SC.mapD	GraphPaper.Path		2157065309	VERIFIED
+Graph	G4	155–158,191–201	Proposition 3, induced preservation of all witnesses and descent of A	SC.pullA	GraphPaper.Path	propext	3137327959	VERIFIED
+Graph	G4	202–208	All heads lie on the carried route, global extension preservation	SC.route_image	GraphPaper.Path		1980986164	VERIFIED
+Graph	G4	202–208	All heads lie on the carried route, global extension preservation	SC.route_entry	GraphPaper.Path	propext	1814989536	VERIFIED
+Graph	G4	202–208	All heads lie on the carried route, global extension preservation	SC.on_route	GraphPaper.Path	propext,Quot.sound,Classical.choice	1598032489	VERIFIED
+Graph	G4	202–208	All heads lie on the carried route, global extension preservation	SC.preservation	GraphPaper.Path	propext,Classical.choice,Quot.sound	118471614	VERIFIED
+Graph	G4	202–208	All heads lie on the carried route, global extension preservation	SC.global_phi	GraphPaper.Logic	Quot.sound,propext,Classical.choice	357364638	VERIFIED
+Graph	G5	82–92,230–234	Host, marker prefix, induced outside and exact ordered losses	SC.Pins.markers	GraphPaper.Family	propext,Classical.choice,Quot.sound	364542017	VERIFIED
+Graph	G5	82–92,230–234	Host, marker prefix, induced outside and exact ordered losses	SC.Pins.outside	GraphPaper.Family	propext,Classical.choice,Quot.sound	1262154473	VERIFIED
+Graph	G5	82–92,230–234	Host, marker prefix, induced outside and exact ordered losses	SC.Pins.cross	GraphPaper.Family	Classical.choice,propext,Quot.sound	2333463753	VERIFIED
+Graph	G5	82–92,230–234	Host, marker prefix, induced outside and exact ordered losses	SC.Pins.loss	GraphPaper.Family	propext,Classical.choice,Quot.sound	1394939097	VERIFIED
+Graph	G5	210–229	Proposition 4, unique square, two assignments and forced endpoints	SC.Pins.square	GraphPaper.Pins	propext,Quot.sound,Classical.choice	2168439886	VERIFIED
+Graph	G5	210–229	Proposition 4, unique square, two assignments and forced endpoints	SC.Pins.pin	GraphPaper.Pins	propext,Quot.sound,Classical.choice	1589547645	VERIFIED
+Graph	G5	210–229	Proposition 4, unique square, two assignments and forced endpoints	SC.Pins.parameter_iff	GraphPaper.Family	propext,Quot.sound,Classical.choice	2217932287	VERIFIED
+Graph	G5	230–234	Both parameter choices work including n=3	SC.Pins.hostP	GraphPaper.Family	propext,Quot.sound,Classical.choice	2425686769	VERIFIED
+Graph	G5	230–234	Both parameter choices work including n=3	SC.Pins.hostA	GraphPaper.Family	propext,Quot.sound,Classical.choice	3645350353	VERIFIED
+Graph	G5	230–234	Both parameter choices work including n=3	SC.Pins.hostB	GraphPaper.Family	propext,Classical.choice,Quot.sound	1650542752	VERIFIED
+Graph	G5	236–242	Every proper induced subgraph fails, including arbitrary embedded models	SC.host_minimal	GraphPaper.Family	propext,Quot.sound,Classical.choice	2294101383	VERIFIED
+Graph	G5	236–242	Every proper induced subgraph fails, including arbitrary embedded models	SC.syntactic_minimal	GraphPaper.Family	propext,Quot.sound,Classical.choice	2805294914	VERIFIED
+Graph	G5	236–242	Every proper induced subgraph fails, including arbitrary embedded models	SC.embedded_minimal	GraphPaper	Quot.sound,propext,Classical.choice	381564644	VERIFIED
+Graph	G5	58–62,287–289	Exact order for the whole family	SC.host_order	GraphPaper.Family	propext,Classical.choice,Quot.sound	2862614063	VERIFIED
+Graph	G6	245–254	Disjointness, expression normalization and literal linear singleton operand	SC.Width.cw_normal	GraphPaper.Normalize	Classical.choice,propext,Quot.sound	1127311376	VERIFIED
+Graph	G6	245–254	Disjointness, expression normalization and literal linear singleton operand	SC.Width.StrictBuild.term	GraphPaper.Expressions	Classical.choice,propext,Quot.sound	1073114505	VERIFIED
+Graph	G6	245–254	Disjointness, expression normalization and literal linear singleton operand	SC.Width.Produces.strict	GraphPaper.Expressions	Classical.choice,propext,Quot.sound	375777797	VERIFIED
+Graph	G6	245–254	Disjointness, expression normalization and literal linear singleton operand	SC.Width.cw_expression_iff	GraphPaper.Expressions	Classical.choice,propext,Quot.sound	2790935518	VERIFIED
+Graph	G6	248–254	Unlabelled partition mergers, mixed rectangles, representative-independent degree test	SC.Width.tw_normal	GraphPaper.Normalize	propext,Classical.choice,Quot.sound	3416796887	VERIFIED
+Graph	G6	248–254	Unlabelled partition mergers, mixed rectangles, representative-independent degree test	SC.Width.red_iff	GraphPaper.Partitions		418885309	VERIFIED
+Graph	G6	248–254	Unlabelled partition mergers, mixed rectangles, representative-independent degree test	SC.Width.red_bound_iff	GraphPaper.Partitions	Classical.choice,propext,Quot.sound	3682161638	VERIFIED
+Graph	G6	248–254	Unlabelled partition mergers, mixed rectangles, representative-independent degree test	SC.Width.names_merge	GraphPaper.Partitions	propext,Classical.choice,Quot.sound	3669488602	VERIFIED
+Graph	G6	248–254	Unlabelled partition mergers, mixed rectangles, representative-independent degree test	SC.Width.tw_partition_iff	GraphPaper.Partitions	propext,Classical.choice,Quot.sound	342824555	VERIFIED
+Graph	G6	251–254	All three widths hereditary, empty graph and no nonempty zero-label expression	SC.Width.hered_cw	GraphPaper.Clique	Classical.choice,propext,Quot.sound	1908913415	VERIFIED
+Graph	G6	251–254	All three widths hereditary, empty graph and no nonempty zero-label expression	SC.Width.hered_tw	GraphPaper.Twin		930216640	VERIFIED
+Graph	G6	251–254	All three widths hereditary, empty graph and no nonempty zero-label expression	SC.width_zero_empty	GraphPaper.Paper	Classical.choice,propext,Quot.sound	2209045194	VERIFIED
+Graph	G6	251–254	All three widths hereditary, empty graph and no nonempty zero-label expression	SC.no_zero_label	GraphPaper.Paper	Classical.choice,propext,Quot.sound	89853647	VERIFIED
+Graph	G6	256–267	Linear three-label construction and ordinary upper bound	SC.Width.host_cw	GraphPaper.Clique	Classical.choice,propext,Quot.sound	2092584154	VERIFIED
+Graph	G6	269–281	Width-one contraction sequence, with the printed third merger checked separately	SC.Width.host_tw	GraphPaper.Twin	propext,Quot.sound,Classical.choice	2140713037	VERIFIED
+Graph	G6	269–281	Width-one contraction sequence, with the printed third merger checked separately	SC.Width.tw_partition_iff	GraphPaper.Partitions	propext,Classical.choice,Quot.sound	342824555	VERIFIED
+Graph	G7	283–288	Host contains induced P4, path and complement connected, no path twins	SC.Width.host_path	GraphPaper.Co	propext,Classical.choice,Quot.sound	1421210161	VERIFIED
+Graph	G7	283–288	Host contains induced P4, path and complement connected, no path twins	SC.Width.path_four_connected	GraphPaper.Lower	propext,Quot.sound	1733535547	VERIFIED
+Graph	G7	283–288	Host contains induced P4, path and complement connected, no path twins	SC.Width.path_four_no_twins	GraphPaper.Lower	propext,Quot.sound,Classical.choice	982377241	VERIFIED
+Graph	G7	283–288	Two-label and zero-twin-width obstructions, connected complement cut, first merger	SC.Width.co_cw	GraphPaper.Co	Classical.choice,propext,Quot.sound	3278278346	VERIFIED
+Graph	G7	283–288	Two-label and zero-twin-width obstructions, connected complement cut, first merger	SC.Width.tw_zero	GraphPaper.Co	Classical.choice,propext,Quot.sound	2279438844	VERIFIED
+Graph	G7	283–288	Two-label and zero-twin-width obstructions, connected complement cut, first merger	SC.Width.Co.free	GraphPaper.Co	Classical.choice,propext,Quot.sound	651013300	VERIFIED
+Graph	G7	283–288	Two-label and zero-twin-width obstructions, connected complement cut, first merger	SC.Width.two_complement	GraphPaper.Lower	Classical.choice,propext,Quot.sound	1651687185	VERIFIED
+Graph	G7	283–288	Two-label and zero-twin-width obstructions, connected complement cut, first merger	SC.Width.first_merger_twins	GraphPaper.Lower	propext,Quot.sound,Classical.choice	2287207884	VERIFIED
+Graph	G7	55–63	Theorem 1, one fixed sentence then every index and every smaller width	SC.graph_main	GraphPaper.Main	Classical.choice,propext,Quot.sound	1779204450	VERIFIED
+Graph	G7	55–63	Theorem 1, one fixed sentence then every index and every smaller width	SC.exact_widths	GraphPaper.Bridge	Classical.choice,propext,Quot.sound	1571724333	VERIFIED
+Graph	G7	55–63	Theorem 1, one fixed sentence then every index and every smaller width	SC.paper_main	GraphPaper.Paper	Classical.choice,propext,Quot.sound	3609658249	VERIFIED
+Graph	G8	65–73	Existential witnesses and bound on minimal orders	SC.witnesses	GraphPaper.Witness	propext,Quot.sound	1073999182	VERIFIED
+Graph	G8	65–73	Existential witnesses and bound on minimal orders	SC.bounded_of_ex	GraphPaper.Witness	propext,Quot.sound,Classical.choice	3465256713	VERIFIED
+Graph	G8	65–73	Minimal subgraph, bounded diagrams, reconstruction and biconditional	SC.min_sub	GraphPaper.Order	Classical.choice,propext,Quot.sound	2895648353	VERIFIED
+Graph	G8	65–73	Minimal subgraph, bounded diagrams, reconstruction and biconditional	SC.diagram	GraphPaper.Diagram	Classical.choice,propext,Quot.sound	4077122540	VERIFIED
+Graph	G8	65–73	Minimal subgraph, bounded diagrams, reconstruction and biconditional	SC.realize	GraphPaper.Diagram	Classical.choice,propext,Quot.sound	2209119120	VERIFIED
+Graph	G8	65–73	Minimal subgraph, bounded diagrams, reconstruction and biconditional	SC.covered	GraphPaper.Diagram	Classical.choice,propext,Quot.sound	4189458346	VERIFIED
+Graph	G8	65–73	Minimal subgraph, bounded diagrams, reconstruction and biconditional	SC.criterion	GraphPaper.Diagram	propext,Quot.sound,Classical.choice	2898566902	VERIFIED
+Graph	G8	75–79	Any hereditary class containing arbitrarily large hosts and the intersection	SC.no_existential	GraphPaper.Main	propext,Quot.sound,Classical.choice	2339011950	VERIFIED
+Graph	G8	75–79	Any hereditary class containing arbitrarily large hosts and the intersection	SC.failures	GraphPaper.Main	Classical.choice,propext,Quot.sound	3036736868	VERIFIED
+Graph	G9	291–300	P4-free decomposition and induced well-quasi-order of all cographs	SC.Width.p4free_co	GraphPaper.P4	Classical.choice,propext,Quot.sound	2596461604	VERIFIED
+Graph	G9	291–300	P4-free decomposition and induced well-quasi-order of all cographs	SC.Width.cograph_wqo	GraphPaper.Wqo	Classical.choice,propext,Quot.sound	2024938666	VERIFIED
+Graph	G9	291–300	P4-free decomposition and induced well-quasi-order of all cographs	SC.Width.p4free_wqo	GraphPaper.P4	Classical.choice,propext,Quot.sound	3937272335	VERIFIED
+Graph	G9	291–300	Hereditary subclasses, all smaller bounds and the sharp corollary	SC.Width.cograph_EP	GraphPaper.Wqo	propext,Quot.sound,Classical.choice	1515066997	VERIFIED
+Graph	G9	291–300	Hereditary subclasses, all smaller bounds and the sharp corollary	SC.Width.p4free_EP	GraphPaper.P4	propext,Quot.sound,Classical.choice	1704223464	VERIFIED
+Graph	G9	291–300	Hereditary subclasses, all smaller bounds and the sharp corollary	SC.Width.thresholds	GraphPaper.Wqo	Classical.choice,propext,Quot.sound	1076427193	VERIFIED
+Graph	G9	291–300	Hereditary subclasses, all smaller bounds and the sharp corollary	SC.paper_thresholds	GraphPaper.Paper	Classical.choice,propext,Quot.sound	4016224550	VERIFIED
+Graph	G6	269–272	Printed third and fourth mergers, exact mixed pair and partner bound	SC.Width.square_part_mixed	Square	propext,Classical.choice,Quot.sound	2461568797	VERIFIED
+Graph	G6	269–272	Printed third and fourth mergers, exact mixed pair and partner bound	SC.Width.square_part_bound	Square	propext,Classical.choice,Quot.sound	3962128938	VERIFIED
+Graph	G6	269–272	Printed third and fourth mergers, exact mixed pair and partner bound	SC.Width.square_transitions	Square	Quot.sound,propext	2282225821	VERIFIED

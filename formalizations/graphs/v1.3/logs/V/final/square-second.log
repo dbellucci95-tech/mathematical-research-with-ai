@@ -1,0 +1,51 @@
+replaying Square
+adding thmDecl _private.Square.0.SC.Width.variation._proof_6
+adding thmDecl SC.Width.square_transitions._proof_16
+adding thmDecl SC.Width.square_transitions._proof_14
+adding thmDecl _private.Square.0.SC.Width.opposite._proof_2
+Square:thmDecl _private.Square.0.SC.Width.opposite._proof_2: lean4lean took 1115
+adding thmDecl SC.Width.square_transitions._proof_8
+adding thmDecl _private.Square.0.SC.Width.leaves._proof_1
+Square:thmDecl _private.Square.0.SC.Width.leaves._proof_1: lean4lean took 1509
+adding thmDecl _private.Square.0.SC.Width.variation._proof_16
+adding thmDecl SC.Width.square_transitions._proof_4
+adding thmDecl _private.Square.0.SC.Width.variation._proof_11
+adding thmDecl _private.Square.0.SC.Width.variation._proof_15
+adding defnDecl SC.Width.squarePart
+adding thmDecl _private.Square.0.SC.Width.first._proof_1
+Square:thmDecl _private.Square.0.SC.Width.first._proof_1: lean4lean took 1708
+adding thmDecl SC.Width.square_transitions._proof_3
+adding thmDecl _private.Square.0.SC.Width.leaves
+adding thmDecl SC.Width.squarePart.eq_1
+adding thmDecl SC.Width.square_transitions._proof_9
+adding thmDecl SC.Width.square_transitions._proof_10
+adding thmDecl SC.Width.square_transitions._proof_17
+adding thmDecl _private.Square.0.SC.Width.opposite._proof_1
+adding thmDecl _private.Square.0.SC.Width.opposite
+adding thmDecl _private.Square.0.SC.Width.variation._proof_9
+adding thmDecl _private.Square.0.SC.Width.variation._proof_8
+adding thmDecl _private.Square.0.SC.Width.variation._proof_2
+adding thmDecl _private.Square.0.SC.Width.variation._proof_3
+adding thmDecl _private.Square.0.SC.Width.variation._proof_10
+adding thmDecl _private.Square.0.SC.Width.variation._proof_1
+adding thmDecl _private.Square.0.SC.Width.variation._proof_5
+adding thmDecl _private.Square.0.SC.Width.variation._proof_4
+adding thmDecl _private.Square.0.SC.Width.variation._proof_14
+adding thmDecl _private.Square.0.SC.Width.variation._proof_13
+adding thmDecl _private.Square.0.SC.Width.variation._proof_7
+adding thmDecl _private.Square.0.SC.Width.variation._proof_12
+adding thmDecl _private.Square.0.SC.Width.first
+adding thmDecl _private.Square.0.SC.Width.variation
+adding thmDecl SC.Width.square_transitions._proof_15
+adding thmDecl SC.Width.square_transitions._proof_12
+adding thmDecl SC.Width.square_transitions._proof_11
+adding thmDecl SC.Width.square_transitions._proof_1
+adding thmDecl SC.Width.square_transitions._proof_2
+adding thmDecl SC.Width.square_transitions._proof_5
+adding thmDecl SC.Width.square_transitions._proof_13
+adding thmDecl SC.Width.square_transitions._proof_6
+adding thmDecl SC.Width.square_transitions._proof_7
+adding thmDecl SC.Width.square_transitions
+adding thmDecl SC.Width.square_part_mixed._proof_1
+adding thmDecl SC.Width.square_part_mixed
+adding thmDecl SC.Width.square_part_bound

@@ -1,0 +1,48 @@
+rejected incorrect
+Bad.lean:2:25: error: type mismatch
+  rfl
+has type
+  ?m.32 = ?m.32 : Prop
+but is expected to have type
+  0 = 1 : Prop
+rejected missing
+Missing.lean:2:7: error: unknown identifier 'SC.main_missing'
+rejected weakened
+Weak.lean:3:85: error: type mismatch
+  weak
+has type
+  6 ≤ 7 : Prop
+but is expected to have type
+  (∀ (k : Nat), k < 3 → ∀ (lin : Bool), SC.EP (SC.Width.CW k lin)) ∧ SC.EP (SC.Width.TW 0) : Prop
+rejected axiom
+uncaught exception: axiom: illicit
+rejected transitive
+uncaught exception: unapproved loophole: [illicit]
+rejected changed_empty
+BadEmpty.lean:3:66: error: type mismatch
+  (width_zero_empty h).right
+has type
+  Contractions G 0 Eq : Prop
+but is expected to have type
+  ¬Contractions G 0 Eq : Prop
+rejected changed_bound
+BadWidth.lean:3:54: error: type mismatch
+  tw_partition_iff
+has type
+  TW ?m.28 ?m.27 ↔ Contractions ?m.27 ?m.28 Eq : Prop
+but is expected to have type
+  TW 1 G ↔ Contractions G 0 Eq : Prop
+rejected changed_host_data
+BadOrder.lean:3:34: error: type mismatch
+  host_order 3
+has type
+  HasOrder (host 3) (2 * 3 + 4) : Prop
+but is expected to have type
+  HasOrder (host 3) 11 : Prop
+rejected changed_expression
+BadExpr.lean:3:45: error: type mismatch
+  ((paper_main.right.right.right 3 ?m.30).right.right.left true).left
+has type
+  ExpressionWidth 3 true (host 3) : Prop
+but is expected to have type
+  ExpressionWidth 2 true (host 3) : Prop

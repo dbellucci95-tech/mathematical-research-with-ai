@@ -1,0 +1,8 @@
+checked 9 targets and 628 distinct module/name/type/axiom records
+rejected omitted target number of claims
+rejected false completion flag false overall completion
+rejected missing theorem theorem set, types or axiom sets differ
+rejected changed type theorem set, types or axiom sets differ
+rejected wrong width invariant changed claim scope G6
+rejected missing twin-width converse status or evidence changed G6
+rejected weaker principal claim status or evidence changed G7

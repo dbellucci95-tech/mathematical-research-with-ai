@@ -1,3 +1,7 @@
+# Lean supplement to the graph paper · 30 December 2026
+
+[Extension preservation, v1.3](docs/graphs/) now has a [Lean companion](formalizations/graphs/v1.3/) and a [source archive](docs/graphs/Extension_preservation_v1.3_Lean.zip). The supplement includes a statement map, build instructions and reproducibility checks. The manuscript, citation, earlier downloads and licence terms are unchanged. Independent specialist review remains open.
+
 # Manuscript revisions and corrections · 29 December 2026
 
 - [Extension preservation](docs/graphs/) · v1.3. The revised proof focuses on the two width bounds. The fixed-rank procedure and the discussion of induced restrictions remain available in version 1.2.

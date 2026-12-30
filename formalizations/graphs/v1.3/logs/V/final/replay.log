@@ -1,0 +1,25 @@
+GraphPaper.Defs: replayed 159, repeated theorem types 0, unsafe/partial skipped 287
+GraphPaper.Widths: replayed 39, repeated theorem types 0, unsafe/partial skipped 2
+GraphPaper.Normalize: replayed 38, repeated theorem types 0, unsafe/partial skipped 0
+GraphPaper.Expressions: replayed 53, repeated theorem types 0, unsafe/partial skipped 1
+GraphPaper.Partitions: replayed 25, repeated theorem types 0, unsafe/partial skipped 0
+GraphPaper.Clique: replayed 48, repeated theorem types 1, unsafe/partial skipped 2
+GraphPaper.Twin: replayed 106, repeated theorem types 1, unsafe/partial skipped 2
+GraphPaper.Co: replayed 22, repeated theorem types 4, unsafe/partial skipped 0
+GraphPaper.Witness: replayed 38, repeated theorem types 0, unsafe/partial skipped 3
+GraphPaper.Path: replayed 21, repeated theorem types 0, unsafe/partial skipped 6
+GraphPaper.Order: replayed 17, repeated theorem types 0, unsafe/partial skipped 12
+GraphPaper.Sequence: replayed 31, repeated theorem types 0, unsafe/partial skipped 0
+GraphPaper.Diagram: replayed 42, repeated theorem types 0, unsafe/partial skipped 10
+GraphPaper.Wqo: replayed 29, repeated theorem types 0, unsafe/partial skipped 0
+GraphPaper.P4: replayed 8, repeated theorem types 0, unsafe/partial skipped 0
+GraphPaper.Logic: replayed 40, repeated theorem types 12, unsafe/partial skipped 3
+GraphPaper.Pins: replayed 63, repeated theorem types 0, unsafe/partial skipped 0
+GraphPaper.Family: replayed 72, repeated theorem types 2, unsafe/partial skipped 0
+GraphPaper.Main: replayed 10, repeated theorem types 0, unsafe/partial skipped 0
+GraphPaper.Prenex: replayed 3, repeated theorem types 0, unsafe/partial skipped 0
+GraphPaper.Bridge: replayed 9, repeated theorem types 0, unsafe/partial skipped 0
+GraphPaper.Paper: replayed 7, repeated theorem types 0, unsafe/partial skipped 0
+GraphPaper.Lower: replayed 15, repeated theorem types 0, unsafe/partial skipped 2
+GraphPaper: replayed 2, repeated theorem types 0, unsafe/partial skipped 0
+REPLAY OK 897

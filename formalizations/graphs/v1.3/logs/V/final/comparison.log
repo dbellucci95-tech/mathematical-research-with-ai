@@ -1,0 +1,39 @@
+'SC.graph_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SC.Width.thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SC.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+SC.finite_presentation.{u} {α : Type u} (L : List α) (all : ∀ (a : α), a ∈ L) (E : α → α → Prop)
+  (sym : ∀ (x y : α), E x y → E y x) (loop : ∀ (x : α), ¬E x x) :
+  ∃ G f, (∀ (x y : α), f x = f y → x = y) ∧ (∀ (i : Nat), G.V i ↔ ∃ x, f x = i) ∧ ∀ (x y : α), G.E (f x) (f y) ↔ E x y
+SC.paper_main :
+  Closed phi ∧
+    phi.rank ≤ 7 ∧
+      Global phi ∧
+        ∀ (n : Nat),
+          3 ≤ n →
+            HasOrder (host n) (2 * n + 4) ∧
+              SMinimal (host n) phi ∧
+                (∀ (lin : Bool),
+                    ExpressionWidth 3 lin (host n) ∧ ∀ (k : Nat), k < 3 → ¬ExpressionWidth k lin (host n)) ∧
+                  Contractions (host n) 1 Eq ∧ ∀ (k : Nat), k < 1 → ¬Contractions (host n) k Eq
+SC.paper_thresholds :
+  (∀ (k : Nat), k < 3 → ∀ (lin : Bool), EP (ExpressionWidth k lin)) ∧
+    (EP fun G => Contractions G 0 Eq) ∧
+      ¬EP (ExpressionWidth 3 true) ∧
+        ¬EP (ExpressionWidth 3 false) ∧
+          (¬EP fun G => Contractions G 1 Eq) ∧ ¬EP fun G => ExpressionWidth 3 true G ∧ Contractions G 1 Eq
+SC.Width.cw_expression_iff {k : Nat} {lin : Bool} {G : Graph} : CW k lin G ↔ ExpressionWidth k lin G
+SC.Width.tw_partition_iff {G : Graph} {k : Nat} : TW k G ↔ Contractions G k Eq
+'SC.no_existential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SC.failures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SC.Width.p4free_wqo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SC.Width.cw_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SC.Width.tw_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SC.Width.cw_expression_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SC.Width.tw_partition_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SC.paper_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SC.paper_thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SC.finite_presentation' depends on axioms: [Classical.choice]
+'SC.Width.two_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SC.Width.first_merger_twins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SC.Width.path_four_connected' depends on axioms: [propext, Quot.sound]
+'SC.Width.path_four_no_twins' depends on axioms: [propext, Classical.choice, Quot.sound]

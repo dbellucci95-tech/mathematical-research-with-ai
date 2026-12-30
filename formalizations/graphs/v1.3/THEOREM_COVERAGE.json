@@ -1,0 +1,143 @@
+{
+  "manuscript_commit": "d22489ec566f861c00d40597556319dca77fc9d4",
+  "statuses": {
+    "VERIFIED": "Checked at the stated scope with only the approved foundational axioms.",
+    "CONDITIONAL": "A checked implication still has a substantive open premise.",
+    "PARTIAL": "A proper subset of the target is proved.",
+    "BLOCKED": "A specific prerequisite is missing.",
+    "REFUTED": "A checked counterexample excludes the claim.",
+    "UNCHECKED": "No accepted verification.",
+    "COMPILED ONLY": "File accepted, significance or type unconfirmed.",
+    "STATEMENT ONLY": "A proposition is defined but unproved."
+  },
+  "all_substantive_claims_verified": true,
+  "claims": [
+    {
+      "id": "G1",
+      "scope": "Sentence, rank, interpretation and isomorphism",
+      "declarations": [
+        "SC.logic",
+        "SC.small",
+        "SC.semPhi",
+        "SC.sentence_iso",
+        "SC.finite_presentation"
+      ],
+      "status": "VERIFIED",
+      "remaining": ""
+    },
+    {
+      "id": "G2",
+      "scope": "Prenex form and empty graph",
+      "declarations": [
+        "SC.blocks",
+        "SC.prenex_spec",
+        "SC.empty_rejected"
+      ],
+      "status": "VERIFIED",
+      "remaining": ""
+    },
+    {
+      "id": "G3",
+      "scope": "Directed route and losses",
+      "declarations": [
+        "SC.exactLoss",
+        "SC.path_lemma",
+        "SC.on_route"
+      ],
+      "status": "VERIFIED",
+      "remaining": ""
+    },
+    {
+      "id": "G4",
+      "scope": "Global induced extension preservation",
+      "declarations": [
+        "SC.pullA",
+        "SC.route_image",
+        "SC.preservation",
+        "SC.global_phi"
+      ],
+      "status": "VERIFIED",
+      "remaining": ""
+    },
+    {
+      "id": "G5",
+      "scope": "Host parameters, order and arbitrary induced minimality",
+      "declarations": [
+        "SC.Pins.square",
+        "SC.Pins.parameter_iff",
+        "SC.Pins.loss",
+        "SC.host_minimal",
+        "SC.syntactic_minimal",
+        "SC.host_order",
+        "SC.embedded_minimal"
+      ],
+      "status": "VERIFIED",
+      "remaining": ""
+    },
+    {
+      "id": "G6",
+      "scope": "Clique-width and twin-width bounds, literal expressions, unlabelled partitions, empty operands and stutters",
+      "declarations": [
+        "SC.Width.host_cw",
+        "SC.Width.host_tw",
+        "SC.Width.hered_cw",
+        "SC.Width.hered_tw",
+        "SC.Width.cw_normal",
+        "SC.Width.tw_normal",
+        "SC.Width.red_bound_iff",
+        "SC.Width.cw_expression_iff",
+        "SC.Width.tw_partition_iff",
+        "SC.width_zero_empty",
+        "SC.no_zero_label"
+      ],
+      "status": "VERIFIED",
+      "remaining": ""
+    },
+    {
+      "id": "G7",
+      "scope": "Lower bounds and main theorem",
+      "declarations": [
+        "SC.Width.host_path",
+        "SC.Width.co_cw",
+        "SC.Width.tw_zero",
+        "SC.Width.Co.free",
+        "SC.widths",
+        "SC.exact_widths",
+        "SC.graph_main",
+        "SC.Width.two_complement",
+        "SC.Width.first_merger_twins",
+        "SC.Width.path_four_connected",
+        "SC.Width.path_four_no_twins",
+        "SC.paper_main"
+      ],
+      "status": "VERIFIED",
+      "remaining": ""
+    },
+    {
+      "id": "G8",
+      "scope": "Criterion and failures",
+      "declarations": [
+        "SC.bounded_of_ex",
+        "SC.criterion",
+        "SC.no_existential",
+        "SC.failures"
+      ],
+      "status": "VERIFIED",
+      "remaining": ""
+    },
+    {
+      "id": "G9",
+      "scope": "Positive thresholds and hereditary subclasses of cographs",
+      "declarations": [
+        "SC.Width.cograph_wqo",
+        "SC.Width.p4free_co",
+        "SC.Width.p4free_wqo",
+        "SC.Width.p4free_EP",
+        "SC.Width.thresholds",
+        "SC.paper_thresholds"
+      ],
+      "status": "VERIFIED",
+      "remaining": ""
+    }
+  ]
+}

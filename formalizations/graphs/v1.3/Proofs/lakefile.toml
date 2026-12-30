@@ -1,0 +1,5 @@
+name = "CredibilityIII"
+version = "0.1.0"
+defaultTargets = ["GraphPaper"]
+[[lean_lib]]
+name = "GraphPaper"
