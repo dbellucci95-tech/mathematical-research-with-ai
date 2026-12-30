@@ -1,0 +1,1646 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=1.04in,headheight=14pt,headsep=17pt]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Generation and invisibility of finite gauge field translations},pdfauthor={}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\imj}{\operatorname{im}}
+\newcommand{\Fib}{\operatorname{fib}}
+\newcommand{\Cof}{\operatorname{cofib}}
+\newcommand{\Qfld}{\mathcal Q}
+\allowdisplaybreaks\raggedbottom
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\title[Visibility of finite gauge field translations]{Generation and invisibility of finite gauge field translations}
+\date{30 December 2026. Revised preprint, version 2.}
+\thanks{AI-generated research manuscript under human research direction.
+No human author has accepted scholarly responsibility for this version.}
+\begin{document}
+\begin{abstract}
+A nonzero gauge field translation can act trivially on every closed
+oriented spatial slice. We ask when adding marked degree-one fields
+forces detection despite unknown corrections. For a nonzero pure
+Bockstein cycle over an elementary abelian group at an odd prime $p$, let $s$ be its exterior degree and $h$ its least
+nonzero restriction rank. Add $t-1$ fields of individual weight
+below $p$, retaining the cycle as the coefficient of their exterior
+product in the absence of their Bocksteins. For every $t\ge1$ a
+single slice detects all such generated couplings exactly when
+$h\le s+t$. In this range, choosing the old background and $r$
+new fields before knowing the coupling requires a minimum mod-$p$
+first Betti number of $\max\{s+t,h+r\}$.
+We also bound the fraction of flux basis states moved and attain
+the bound with one free field.
+At weight $p$ recovery can already fail. For $t\ge2$ the least
+weight sufficient to keep every originally invisible pure cycle
+of exterior degree $s$ invisible is $p^{s+1}-p^s+1$, or
+$p^{s+1}$ under separate additivity. The comparison uses ordinary
+untwisted states. The additional fields change the theory and its
+dimension.
+\end{abstract}
+\maketitle
+
+\section{The problem}
+Let $x_1,x_2$ be two flat $C_3$ fields. The obstructions to lifting
+them to $C_9$ are $y_i=\beta x_i$. Consider the substitution
+\[
+          q\longmapsto q+y_1^3y_2-y_1y_2^3
+\]
+on an independent degree-eight field over $\mathbb F_3$.
+The displacement is nonzero as a universal class. Even its pairing
+with a universal degree-one probe gives a nonzero circle-valued
+phase. Yet on every smooth closed oriented nine-manifold it acts
+as the identity on the space of states.
+
+The class has a direct precedent. Saito, Tachikawa and Zhang
+\cite[Section 2.5, (2.49), (2.52), (2.60)]{stz} study a degree-seven
+Dijkgraaf--Witten phase with representative
+$w=\mathcal P^1\beta(x_1x_2)$. Their integral Bockstein reduces
+to the displayed displacement. Their vanishing identity also
+implies its invisibility in dimension nine, as we explain in
+Subsection~\ref{example}.
+
+Can the degree-one fields generate this translation? If we add
+one more flat field and one dimension, can we force the action
+to become visible? The answer depends on what else can enter the
+coupling and on which fields we hold fixed. In this example the
+same product of two lens spaces detects every allowed correction
+through its state permutation. Specifying one background in advance
+requires a third independent degree-one class. We determine both
+minima and the cost of fixing any intermediate number of fields.
+
+\subsection{Detection with partially fixed backgrounds}
+Let $k=\mathbb F_p$ for $p$ odd, $V=k^n$, $S=\operatorname{Sym}(V^*)$
+and $A_s=S\otimes\Lambda^s V^*$. We identify
+$\bigoplus_s A_s$ with $H^*(BV;k)$, with generators $x_i,y_i=\beta x_i$
+of degrees one and two. A label $a\in H^d(BV;k)$ translates a
+split degree-$d$ field by the pullback of $a$. We use $d\ge2$.
+A label is \emph{visible} if the action on ordinary untwisted states
+is nonidentity on some connected smooth closed oriented spatial
+slice of dimension one above the field degree.
+
+The operations of Section~\ref{ops} start with the $x_i$, use
+addition, signs and cup products below the output, and write to
+the output by exchanges for $k\to\mathbb Z/p^2\to k$. Every
+auxiliary field must be restored for every initial value.
+The generated labels are exactly the Bockstein cycles
+(Theorem~\ref{small}). Fix a nonzero such label $a\in A_s$,
+of polynomial degree $m$ and total degree $d=s+2m$. Let
+\[
+ h=\ell(a)=\min\{\dim W:W\le V,\ a|_W\ne0\}.
+\]
+Restriction is formal polynomial restriction over $k$.
+
+For $t\ge1$ add $t-1$ marked cyclic factors with degree-one classes
+$z_i$ and put $Z_i=\beta z_i$. A coupling is a generated label
+$A$ of degree $d+t-1$ on $V\oplus k^{t-1}$ whose coefficient of
+$z_1\cdots z_{t-1}$ after setting the $Z_i$ to zero is $a$.
+The weight of a monomial in slot $i$ is $\epsilon+j$ for its factor
+$z_i^\epsilon Z_i^j$. A weight bound applies to each slot in each
+monomial separately. Write $\mathcal A_t(a)$ for the couplings
+with every weight below $p$.
+
+\begin{theorem}[Topology of uniform detection]\label{headU}
+Every member of $\mathcal A_t(a)$ is visible if and only if
+$h\le s+t$. In this case fix any $r$ of the $t-1$ new slots.
+There is one slice and one assignment of the old fields and
+those $r$ slots for which every coupling acts nontrivially
+on the remaining state space. The least possible first Betti
+number over $k$ is
+\[
+             \boxed{\quad b_{\min}(r)=\max\{s+t,h+r\}.\quad}
+\]
+For $r=0$ a single product of lens spaces and circles suffices,
+and allowing the old fields to vary does not lower the minimum.
+For $r=t-1$ one flux character works for all the couplings.
+\end{theorem}
+
+Thus up to $s+t-h$ new fields can be fixed at no extra cost.
+Each further choice costs one degree-one class. At the two
+ends of the range the difference is $h-s-1$. This measures a
+restriction on the background sector in a given theory. Increasing
+$t$ changes both the field system and the spacetime dimension.
+Theorem~\ref{uniformthm} also bounds the fraction of flux basis
+states moved in the selected sector. For one free field of weight
+at most $L$, the bound $1-L/p$ is attained for every $1\le L<p$
+(Proposition~\ref{sharpdef}).
+
+\subsection{How much freedom restores invisibility?}
+An originally invisible nonzero pure label has $h>s+1$. The first layer
+consists of those of least polynomial degree for their exterior
+degree, namely $m=1+p$ in ranks $n\ge s+2$.
+
+\begin{theorem}[Two weight thresholds]\label{headline}
+Fix $s\ge0$ and $t\ge2$. Every member of the first invisible layer
+has an invisible coupling of weight at most $p$, additive in each
+new field. Over all ranks and degrees the least weight bound
+sufficient to give \emph{every} originally invisible pure generated
+label of exterior degree $s$ an invisible coupling is
+\[
+ \boxed{\quad p^{s+1}-p^s+1\quad\text{in general},
+        \qquad p^{s+1}\quad\text{under separate additivity}.\quad}
+\]
+\end{theorem}
+
+Separate additivity means equality of universal classes after
+substitution of a sum of two independent fields in one slot.
+For $p=3$ and $s=1$ the two worst cases already require seven and
+nine occurrences. Weight describes the dependence on specified
+fields in cohomology. It is an additional condition on the coupling.
+
+\subsection{The algebra behind the bounds}
+Write $K_{r,s}\subseteq A_s$ for the kernel of restriction to all
+subspaces of dimension at most $r$. In this algebraic notation $r$
+is a rank cutoff. Let $Q_i$ be contraction with the column
+$(y_1^{p^i},\ldots,y_n^{p^i})$, with $Q_0=\beta$.
+For $J$ increasing use the ordered composite $Q_J$, smallest
+index on the left. Theorem~\ref{full} gives, for $0\le s\le r<n$,
+\begin{equation}\label{topformula}
+ Z_{r,s}:=K_{r,s}\cap\ker\beta
+ =\beta K_{r,s+1}
+ =\sum_{\substack{0\in J\subseteq\{0,\ldots,r\}\\|J|=r+1-s}}
+      S\, Q_J(\Lambda^{r+1}V^*).
+\end{equation}
+For $r\ge n$ both kernels vanish. The invisible generated part
+in exterior degree $s$ is $Z_{s+1,s}$. Exactness gives a single
+primitive $w$ of $a$ for which $\beta(wz_1\cdots z_{t-1})$
+is visible precisely when $h\le s+t$, simultaneously for all $t$.
+At cutoff $s+t<n$ the first loss occurs in polynomial degree
+$1+p+\cdots+p^t$ and is a copy of $\Lambda^{s+t+1}V^*$.
+Thus delays can be arbitrarily long as degree and rank increase.
+
+
+\subsection{Relation to earlier work}
+We use the finite path integral \cite{fmt,liu}. Higher extensions and
+Bockstein lift constraints occur in \cite{tach,bch}. Hsin, Kobayashi
+and Zhu use translation commutators in cohomological gate synthesis
+\cite[Section 3.3]{hkz}. Hsin treats torsion and lens spaces
+\cite[Section 3.9]{hsin}. Low-genus tests of soft symmetries can
+fail even within one theory \cite{soft}. Here the original action
+can vanish on \emph{all} closed slices. We make no inference of a
+nontrivial quantum defect from a nonzero class of field automorphisms.
+
+Hanke's oriented bordism theorem \cite{hanke} supplies the geometric
+generation result underlying the rank test. The algebra has close
+antecedents in the essential ideal \cite{ag}, toral homology
+\cite{han2}, and determinantal resolutions \cite{langer,kustin}.
+Section~\ref{algebra} gives a direct proof and explains how much
+already follows from those resolutions. The questions here are the
+least rank for a partially specified observation and the least
+individual field weight that can prevent recovery. We give
+explicit evaluations and matching obstructions for both.
+
+Sections~2--5 establish the physical, geometric and algebraic
+ingredients. Section~6 proves both main theorems and computes
+the example. Section~7 treats a different lattice implementation
+with individual edge readings. Section~8 and the appendix describe
+limitations of ordinary state tests and two sources of invisibility.
+
+
+\section{Finite homotopy fields and the two physical tests}
+Work with smooth oriented compact manifolds and finite homotopy path
+integrals. A $\pi$-finite space has finitely many components, finite
+homotopy groups and finite truncation degree. Let $B$ be connected and
+$\pi$-finite, $E$ a finite abelian local system, $d\ge2$,
+and $E^\vee=\operatorname{Hom}(E,\mathbb R/\mathbb Z)$ with dual
+transport. Put
+\[
+ O=H^d(B;E),\qquad D=H_d(B;E^\vee).
+\]
+Evaluation identifies $O$ with the Pontryagin dual of $D$. Indeed
+dualizing local chains is exact. A degreewise finite simplicial
+model from the finite Postnikov stages gives finite groups in each degree.
+
+For $a\in O$ the lower field is $f:M\to B$ together with a
+nullhomotopy of $f^*a$. Its partition function in dimension $d+1$
+is $Z_a$. The upper theory in dimension $d+2$ has fields $f$ and
+an independent closed degree-$d$ field $q$ in $f^*E$. Translation
+by $f^*a$ gives $R_a$. Both include all field homotopies.
+More explicitly, $K_B(E,d)$ denotes the bundle with fibre $K(E,d)$
+and the given monodromy. A chosen section represents $a$. The
+upper target is this bundle, the lower target the fibrewise path
+space from the section to zero. A field space is the mapping space
+into the corresponding total target. Thus background gauge loops
+act on the components over a chosen representative.
+
+\subsection{The physical comparison}
+Use the untwisted finite path integral with homotopy cardinality
+\cite{fmt,liu}. State spaces are complex-valued functions on components of the
+space of fields, and a bordism acts by pullback and integration
+along restriction. The weight of a component is the product of
+the positive homotopy group orders with exponents $(-1)^i$ in
+degree $i$. Integration over fibres composes by the long exact
+sequence of a fibration and orbit counting on components.
+Mapping a homotopy pushout into the field target gives the
+homotopy pullback used in gluing. The argument includes cylinders
+and gauge homotopies and takes values in ordinary vector spaces.
+
+
+\begin{proposition}\label{compare}
+On a connected closed oriented $(d+1)$-manifold $M$,
+\[
+ R_a(M)\ne 1\quad\Longleftrightarrow\quad
+ \exists f\ \ f^*a\ne0\quad\Longleftrightarrow\quad Z_a(M)<Z_0(M).
+\]
+\end{proposition}
+\begin{proof}
+Over $f$, the lower field is empty if $f^*a\ne0$. Otherwise its
+space is a torsor for the degree-$(d-1)$ cocycle space, with
+homotopy groups $H^{d-1-i}(M;f^*E)$ in degrees $0\le i\le d-1$.
+This follows by looping the space of sections. Thus
+\[
+ Z_a(M)=\sum_{[f]} \mu(f)\,{\bf1}_{f^*a=0}
+        \prod_{i=0}^{d-1}|H^i(M;f^*E)|^{(-1)^{d-1-i}},
+\]
+where $\mu$ is the background component weight. With prescribed
+boundary lifts the test is instead the relative obstruction obtained
+by extending a boundary primitive as a cochain and taking the
+difference of its coboundary and the target. The same fibre formula
+uses relative cohomology. A second Postnikov stage must be tested
+over each actual first lift. Its class can depend on that lift,
+so the two tests do not in general reduce to a sum on $B$.
+
+Translation of the upper field commutes with restriction and
+preserves the measure on each bordism by change of variables.
+This gives a monoidal natural automorphism. At fixed background
+the zero component of $q$ is fixed by all automorphisms of $f$.
+It is moved out of that orbit precisely for $f^*a\ne0$. If all
+pullbacks vanish, all components are fixed. Positivity proves
+the last equivalence. We act on functions by pullback by the inverse,
+so that a delta function moves with its component.
+\end{proof}
+A strict gap on one manifold distinguishes the lower theories.
+If invisibility holds on every closed oriented slice, their closed
+partition functions agree, including on disjoint unions. One
+should not infer inequivalence of the ordinary lower theories from
+the different field presentations. Compare unitary reconstruction
+from closed partition functions \cite{mw}. Our transformations
+are defined over the background before quantization.
+
+\subsection{Exchanging trivializations}\label{exchange}
+Work in functors from the space $B$ to the derived infinity category
+of abelian groups. Equivalently use local systems of $H\mathbb Z$-modules.
+We use cohomological indexing, so $H^i(C[n])=H^{i+n}(C)$.
+Coefficients $C$ are concentrated in degrees $\ge0$ with finite
+cohomology in each degree. Denote by
+$\Qfld_n(C)=\Omega^\infty(C[n])$ the family of additive spaces
+over $B$, taking the underlying infinite loop spaces. Its homotopy
+groups in degree $i\ge0$ are the cohomology in degree $n-i$.
+A reading is a coherent section of this family. Only the finite
+range through degree $n$ enters it. On a field $f$ a reading is
+evaluated by pullback. The section space retains the comparison homotopies.
+
+For a coefficient triangle
+$C_{i-1}\to F_i\to C_i\xrightarrow{\partial_i} C_{i-1}[1]$
+take adjacent fields $w_{i-1}$ of type $\Qfld_n(C_{i-1})$
+and $w_i$ of type $\Qfld_{n-1}(C_i)$.
+By exactness the field $w_{i-1}$ is equivalently a value
+$z\in\Qfld_n(F_i)$ and a path $t_0$ from its image in
+$\Qfld_n(C_i)$ to zero. A second such path $t_1$ differs by
+the loop $w_i\in\Qfld_{n-1}(C_i)$. This is an equivalence of
+field systems, including families, because $\Omega^\infty$
+preserves homotopy limits. Interchanging the paths and reversing
+the sign of the difference induces
+\[
+  w_{i-1}\longmapsto w_{i-1}+\partial_i w_i
+\]
+with $w_i$ unchanged, up to the conventional sign of the
+connecting morphism. Indeed changing a fibre path by a loop
+is the action of the loop space of the target on the fibre,
+which is the connecting map. Either sign is available by reversing
+the word. All steps are equivalences of the enlarged field space.
+The presentations are actual changes of field variables. There
+is no requirement to choose a lift from a quotient.
+
+\subsection{Which histories count?}
+A return is a word restoring the auxiliary fields and inducing
+a translation independent of them over $B$, with the indicated
+homotopies of the resulting operation. We classify its output,
+not all syntactic words defining it. Products of such words are
+allowed. Changing a presentation by a specified equivalence of
+triangles conjugates each operation.
+
+Suppose translation by $x$ on $w_i$ alone has been implemented.
+Add $x$, perform the adjacent shear, undo the translation, and
+undo the shear. This translates $w_{i-1}$ by $\partial_i x$
+and restores every other field.
+The operations work for arbitrary initial values of the auxiliaries.
+No postselection or summation over chosen values implements the
+return. The final transformation is the pullback of a transformation
+on the smaller field system along the forgetful map. It therefore
+acts on that system in its own right. On the enlarged system,
+the all-zero auxiliary section also detects each moved zero orbit.
+Dynamical auxiliary fields over a common $B$ need not be a tensor
+factor of the absolute state space.
+
+For exact triangles of complexes the construction is natural in
+the diagram. One can use mapping cones, simplicial additive models
+and translation at every level. Sum, negation, postcomposition and
+all the displayed identities then act on cochains, homotopies
+and higher homotopies. Equivalently the composite of connecting
+maps is a map of spectra of sections. Rebracketing and interchange
+are those of the additive structure. This constructs coherent
+returns, without a coherent choice of one word in each output class.
+
+
+\section{Visibility by restriction to subgroups}\label{planes}
+Let $G$ be finite with elementary abelian Sylow $p$-subgroup
+$V=k^n$, $k=\mathbb F_p$, $p$ odd, and let $E=k$ be trivial.
+Restriction to $V$ is injective by transfer. Write
+\[
+ a|_V=\sum_{s+2m=d}a_s,\qquad
+ a_s\in \Lambda^s V^*\otimes\operatorname{Sym}^m V^*,
+\]
+using degree-one classes $x$ and $y=\beta x$ of degree two.
+Polynomial restriction means formal restriction, including all
+coefficients. Pointwise evaluation over $k$ can lose information.
+
+For $t\ge1$ couple the law to $t-1$ independent degree-one fields
+by taking the external product
+\[
+ a[t]=a\,z_1\cdots z_{t-1}\in
+ H^{d+t-1}(B(G\times C_p^{t-1});k),
+\]
+where the $z_i$ are the respective fundamental classes. Test the
+ordinary translation on closed oriented spatial slices of dimension
+$d+t$. This changes the theory for $t>1$. We identify $k$ with its character group via $c\mapsto c/p$ in $\mathbb R/\mathbb Z$.
+The last of the $t$
+degree-one factors in the following proof is the duality probe.
+
+\begin{theorem}[Restriction and visibility]\label{plane}
+The translation by $a[t]$ is invisible on every such slice if and only if
+\[
+ a_s|_W=0\qquad
+ \text{for all }s\text{ and all }W\le V\text{ with }\dim W\le s+t .
+\]
+When visible, a product of odd lens spaces and circles suffices.
+For $G=V$ the least mod-$p$ first Betti number of a detecting
+slice is the minimum of $s+t$ over the failing tests.
+In particular, for a nonzero pure component of exterior degree $s$,
+if $w$ is the least dimension of a subspace carrying a nonzero
+restriction, the least number of extra fields is
+$\max(0,w-s-1)$.
+\end{theorem}
+\begin{proof}
+Detection is equivalent by Poincar\'e duality to
+$\int_M f^*a\,b_1\cdots b_t\ne0$ for some degree-one $k$-classes.
+Pull back $BV\to BG$ along $f$. The integral on the resulting
+cover is multiplied by the index, a unit, so a component detects.
+Conversely a $V$-background gives a $G$-background.
+
+Apply Hanke's oriented bordism theorem \cite[Theorem 1.2]{hanke}
+to $B(V\oplus k^t)$, classifying all these fields together.
+Its bordism is generated over oriented bordism of a point by
+products of lens spaces with maps induced by group homomorphisms.
+Any term with a positive-dimensional coefficient manifold contributes
+zero to this top-degree pairing, since the map factors through
+the smaller-dimensional product. Thus a detecting product exists.
+
+With $l$ factors of dimensions $2m_i+1$, write $u_i$ for their
+degree-one classes and $v_i=\beta u_i$. For a circle take $m_i=0$
+and $v_i=0$. Top evaluation selects
+$\prod_i u_i v_i^{m_i}$ up to sign. For the standard lens space use the circle
+bundle over complex projective space of Euler class $p$ times
+the hyperplane class. The degree-one class integrates to one
+on the fibre and its Bockstein is the pulled-back hyperplane
+class up to sign, by the transgression of the integral fibre
+generator. This gives the indicated normalization. Each $x$ pulls back to a
+linear combination of $u_i$, each $y$ to the corresponding
+combination of $v_i$. Thus only $l=s+t$ can contribute. The
+background factors through a subspace of rank at most $l$.
+Conversely choose a linear map $k^{s+t}\to V$ onto a witnessing
+$W$. Select a nonzero coefficient at $u_I\prod v_i^{m_i}$ of
+the formal pullback, $|I|=s$. Take these lens dimensions and
+use the complementary $u_i$ for the $b_j$. This isolates precisely
+that coefficient, since all other polynomial monomials of the
+same degree exceed some truncation bound. For $V$ itself a
+nonzero top term needs $s+t$ independent degree-one classes even
+on an arbitrary manifold, by alternation. Some pure summand
+of the pairing on that manifold must contribute. Its test
+therefore fails by necessity. This proves optimality. For general $G$ the lower
+bound so obtained concerns a component of the Sylow cover.
+\end{proof}
+
+
+\section{Restriction kernels in every degree}\label{algebra}
+Return to $V=k^n$. We sometimes indicate the ambient space by
+$K_{r,s}(V)$. For $s>r$ it is all of $A_s$, and for $r\ge n$ it
+vanishes. A polynomial $s$-form $a$ will be evaluated as
+$a(Y;u_1,\ldots,u_s)$, alternating in the last variables.
+The generic vector $Y$ has coordinates $y_i$. The columns
+$Y^{[p^j]}$ commute with every $k$-linear change of variables.
+Consequently the $Q_j$ are natural and anticommute. Here $S$
+again denotes the polynomial ring.
+
+\begin{theorem}[Restriction and exactness]\label{full}
+For $0\le s\le r<n$ there are minimal homogeneous generators
+\begin{equation}\label{fullK}
+ K_{r,s}
+   =\sum_{\substack{J\subseteq\{0,\ldots,r\}\\|J|=r+1-s}}
+       S\,Q_J(\Lambda^{r+1}V^*).
+\end{equation}
+The sublist containing index zero minimally generates $Z_{r,s}$.
+For fixed $r$ the whole restriction kernel is acyclic for $\beta$.
+\end{theorem}
+\begin{proof}
+Restriction commutes with contraction, and an $(r+1)$-form
+restricts to zero in rank $r$. The sublist containing zero is
+closed. We prove both spanning assertions by induction on $n$.
+Rank $r\ge n$ gives zero. At $r=s=0$ the ideal is $(y_1,\ldots,y_n)$, generated by the closed contractions $Q_0x_i$.
+For the closed assertion at $s=r>0$, every Bockstein cycle of that
+exterior degree restricts to zero in rank $r$, since contraction
+of a top form by the generic vector is injective there. Moreover
+every such cycle is $\beta$ of an $(r+1)$-form by exactness of
+the Koszul complex on $y_1,\ldots,y_n$. This is precisely the list
+$J=\{0\}$. Thus in the closed assertion below we can assume $s<r$.
+
+Write $V=V'\oplus k$, $z=y_n$, $e=x_n$. Decompose a form as
+\[
+           a=B(z)+e\wedge C(z)
+\]
+with coefficients on $V'$. By restriction to $U\oplus k$ for
+all $(r-1)$-planes $U$ in $V'$, the coefficients of $B$ belong to
+$K_{r-1,s}(V')$ and those of $C$ to $K_{r-1,s-1}(V')$.
+If $\beta a=0$, the coefficients of $C$ are closed. Those of
+$B$ need not yet be closed.
+
+\emph{Removing the exterior coordinate.}
+If $s>0$, express each coefficient of $C$ by induction. A term
+$Q'_J\lambda$ with $\lambda\in\Lambda^r(V')^*$, $J\subseteq
+\{0,\ldots,r-1\}$, lifts up to sign to the $e$-component of
+$Q_J(e\wedge\lambda)$. Multiply by the same polynomial and power
+of $z$ and subtract. This kills $C$ entirely. In the closed case
+the lifts contain index zero and hence leave a closed remainder.
+Each lift, before multiplication, has $e$-free part of $z$-degree
+at most $p^{r-1}$. For $s=0$ there is nothing to remove.
+
+\emph{Lowering the polynomial degree in $z$.}
+Suppose the remaining $B$ has leading exponent $b\ge p^r$.
+Its leading coefficient is a sum of polynomial multiples of
+$Q'_J\lambda$ with $|J|=r-s$, $J\subseteq\{0,\ldots,r-1\}$,
+$\lambda\in\Lambda^r(V')^*$, again by induction. For $s=r$ use
+the empty list of contractions. In the closed problem the coefficient
+is now closed and the lists can be taken to contain zero. In
+\[
+                  Q_{J\cup\{r\}}(e\wedge\lambda)
+\]
+the leading term is $\pm z^{p^r} Q'_J\lambda$. Its $e$-component
+is independent of $z$. Remove that component as above. The
+correction has $z$-degree at most $p^{r-1}$, so it leaves the
+leading term intact. With the appropriate signs, polynomial
+multipliers and factor $z^{b-p^r}$, subtraction strictly lowers
+the degree of $B$.
+
+\emph{The remainder.}
+For each $r$-plane $U\subset V'$, restrict $B$ to the graphs of
+all linear maps $\ell:U\to k$. Every exterior coefficient over
+the function field of $U$ is a polynomial in $z$ of degree less
+than $p^r$ with the $p^r$ distinct roots $\ell(Y)$. It is zero.
+Thus every coefficient of $B$ belongs to $K_{r,s}(V')$, and is
+closed in the closed problem. Apply induction and pull back along
+the projection to $V'$. This concludes the spanning argument.
+
+For minimality, use the coordinate exterior basis and restrict
+any polynomial relation to a coordinate $(r+1)$-plane. Only its
+own volume form survives. The $r+1$ Frobenius columns there are
+a basis over the fraction field, since the determinant expansion
+has distinct monomials. Contracting the volume by the indicated
+subsets gives independent forms. Each coefficient of the relation
+therefore restricts to zero on its own plane and in particular
+has zero constant term. This proves independence modulo the
+positive polynomial ideal, for both lists.
+
+Finally, delete index zero from each closed generator. The result
+belongs to $K_{r,s+1}$, also when the list becomes empty. Applying
+$\beta$ restores it. For $s>r$ ordinary Koszul exactness suffices,
+and the reverse inclusion always follows by naturality.
+\end{proof}
+
+\begin{corollary}[First loss]\label{sharp}
+Let $t\ge1$, $r=s+t<n$, $\rho_t=\sum_{i=0}^t p^i$.
+The first nonzero polynomial degree of both $K_{r,s}$ and $Z_{r,s}$
+is $\rho_t$. In that degree they coincide and are naturally
+isomorphic to $\Lambda^{r+1}V^*$ by
+\[
+ \lambda\longmapsto
+     \lambda(Y,Y^{[p]},\ldots,Y^{[p^t]},-\, ,\ldots,-).
+\]
+Every nonzero member becomes detectable at test $t+1$.
+If $r\ge n$ there is no loss.
+\end{corollary}
+\begin{proof}
+The contraction degrees sum to $\sum_{j\in J}p^j$, minimized
+uniquely by $J=\{0,\ldots,t\}$. Reversing the column order costs
+only a common sign. Minimality proves injectivity. Restrict to a
+coordinate $(r+1)$-plane carrying a nonzero component of $\lambda$
+and use Theorem~\ref{plane}. In particular the multiplicity is
+$\binom n{r+1}$.
+\end{proof}
+
+For $s=0$ the generators in \eqref{fullK} are the Moore minors
+\cite[Proposition 3.1 and Corollary 3.2]{langer}. For $r=n-1$ the
+proof recovers the M\`ui basis of \cite[Theorems 1.1 and 1.2]{ag}.
+The same coordinate-plane argument shows why the latter free
+basis alone cannot be used as a free basis in larger ambient rank.
+For example three variables at $r=1,s=0$ give three minimal
+generators of an ideal of module rank one.
+
+
+
+\subsection{Comparison with determinantal complexes}
+It is useful to isolate the contribution of the elementary proof.
+In fact the presentation \eqref{fullK} can also be deduced from
+known resolutions. Ignore grading, put $g=r+1$, $F=S\otimes V$ and
+let $\Phi:S^g\to F$ have the first $g$ Frobenius columns.
+The maximal minors cut out the reduced union of rational $r$-planes
+by \cite{langer}, with the origin case immediate. Hence their
+ideal has grade $n-r$. In Kustin's complex take indices
+$i=-1$, $a'=g-s$ (denoted $a$ there). Observation 7.11 and
+Theorem 8.4(a) of \cite{kustin} give the module
+\[
+ \Lambda^{n-s}F\big/
+   \big(\imj(\Lambda^{g-s}\Phi)\wedge\Lambda^{n-g}F\big)
+\]
+perfect of projective dimension $n-r$ and torsion-free over
+the determinantal quotient. Indeed the complex in this range
+begins in homological degree zero and has length $n-g+1$.
+Up to a determinant line this is the quotient of $A_s$ by the
+displayed generators. At the generic point of each component the
+columns span the corresponding plane by the Moore determinant.
+In a basis adapted to this plane the surviving dual forms are
+precisely its $s$-forms. Hence the kernel of simultaneous restriction
+on this quotient vanishes generically on every component. Torsion
+freeness over the reduced ring kills the kernel.
+
+There is even a depth argument for exactness. The quotient complex
+$A_\bullet/K_{r,\bullet}$ under $\beta$ has length $r$ with
+nonzero terms of depth $r$ at the homogeneous maximal ideal.
+Its homology is supported at that ideal, since after inverting
+$y_i$ exterior multiplication by $x_i/y_i$ contracts it. The
+restriction kernels form an ideal, so this homotopy descends.
+In positive degrees descend from degree $r$. At degree $j$
+the cokernel of the incoming differential has depth at least $j$
+by the depth lemma, starting with the leftmost term. It has no
+nonzero finite-length submodule for $j>0$, so the next kernel in
+that cokernel vanishes, proving the induction. In degree zero
+the homology is $k$ and the quotient map induces the identity.
+Koszul exactness and the long exact sequence now give the
+acyclicity asserted above. This deduction limits claims of novelty
+for the algebra in isolation. The elimination proof gives the
+minimal lists directly and produces primitives with the required
+restriction property.
+
+
+
+\section{Generation from coordinates and recovery}\label{ops}
+We use a restricted set of reversible operations. Take $G=V$ at odd $p$. Use only the marked coordinate
+readings $x_i$ of degree one. Permit independent additive registers
+in degrees $1,\ldots,d-1$, with enough copies for disjoint
+computations. Permit sign changes, copying by addition to another
+register of the same degree, and the following reversible operations.
+\begin{enumerate}
+\item Add the ordered cup product of two distinct registers into a
+third register of their sum degree, strictly below $d$.
+\item Exchange trivializations for the coefficient sequence
+$k\to\mathbb Z/p^2\to k$ between adjacent degrees, including
+the last passage from degree $d-1$ to the output of degree $d$.
+\end{enumerate}
+Allow inverse operations. Readings enter by addition to degree-one
+registers only. Leave the output as a sink. In particular there
+is no product instruction targeting that output.
+
+\begin{theorem}[Coordinate generation]\label{small}
+The generated translation subgroup for these operations is precisely
+\[
+ \operatorname{im}\big(\beta:H^{d-1}(BV;k)\to H^d(BV;k)\big)
+      =\ker\big(\beta:H^d(BV;k)\to H^{d+1}(BV;k)\big).
+\]
+It contains the entire first invisible subspace of
+Corollary~\ref{sharp} for every $s,t$ in the corresponding degrees.
+Thus arbitrarily long delays of visibility occur using just degree-one sources and the same coefficient extension
+at every layer.
+\end{theorem}
+\begin{proof}
+A controlled cup addition on distinct fields has an inverse by
+subtraction. It is defined on the represented field spaces by
+pulling the universal cup product back along the pair of projections,
+or by a fixed natural simplicial cup representative. Reversing the
+instruction uses exactly the same representative. The difference
+of two such additions evaluated at $u+a$ and $u$ implements the
+controlled addition $a v$ by the commutator with translation by
+$a$ on the first input. Commuting again with translation by $b$ on
+the second gives $a b$ independently of the initial fields.
+The signs can be fixed by inversion. Fresh registers separate
+the two calculations even for equal factors. These identities
+are bilinear cochain identities, so the resulting change descends
+on fields with all their homotopies.
+
+The exchange commutator produces $y_i=\beta x_i$ wherever the
+degree permits. Repeated product commutators and addition therefore
+produce every degree-$(d-1)$ class, using the usual polynomial
+and exterior description. A final exchange commutator gives its
+Bockstein. Conversely evaluation at zero gives a sum of Bocksteins
+since these are the only updates of the output. The Bockstein
+complex is the tensor over $k$ of $k[y_i]\otimes\Lambda(x_i)$
+with $\beta(x_i y_i^j)=y_i^{j+1}$. Its homology is just the
+constants by the field K\"unneth formula. In positive degrees the
+two groups in the display coincide. On alternating polynomial forms
+$\beta$ inserts $Y$ in the exterior arguments, by the derivation
+rule. In Corollary~\ref{sharp} this repeats the first Frobenius
+column, giving zero.
+\end{proof}
+
+All inputs and gate types can be fixed before choosing the desired
+member. For fixed $n,d$ finitely many registers suffice by compiling
+one word for each monomial in degree $d-1$ and using the maximum
+scratch space. Removing the product operations leaves only iterates
+of $\beta$ and linear combinations from the coordinate sources,
+so the output is zero for $d>2$ because $\beta^2=0$. Removing the
+last exchange removes all output updates. For $n\ge2$ the label
+$x_1 x_2$ in degree two is visible on the three-torus but fails
+the coordinate generation test, since its Bockstein is nonzero.
+
+\subsection{Which couplings are themselves generated?}
+Take $0\ne a\in A_s$ of polynomial degree $m$ with $\beta a=0$
+and $s+2m=d>0$. Koszul exactness gives $w$ of bidegree $(s+1,m-1)$
+with $\beta w=a$. In particular $m>0$. On $V\oplus k^{t-1}$
+put $z=z_1\cdots z_{t-1}$, the empty product being one.
+The external product $az$ fails the generation test for $t>1$,
+since $\beta(az)=(-1)^d a\beta z\ne0$ by the tensor product
+decomposition. Instead use
+\begin{equation}\label{correct}
+        C_t(w)=\beta(wz)=az+(-1)^{d-1}w\beta z .
+\end{equation}
+This has the old displacement as the coefficient of the full
+exterior monomial in the new variables. It can be produced using
+the same types of operations with output in degree $d+t-1$.
+
+\begin{theorem}[Choice of primitive]\label{primitive}
+The translation by $C_t(w)$ is visible exactly when
+$\ell(w)\le s+t$. Moreover
+\[
+             \max_{\beta w=a}\ell(w)=\ell(a)
+\]
+for the prescribed bidegree. A maximizer works at every $t$.
+The least mod-$p$ first Betti number of a detecting slice,
+when one exists, is $s+t$.
+\end{theorem}
+\begin{proof}
+On a closed oriented slice $M^{d+t}$, pairing against the
+degree-one probe $b$ gives
+\[
+       \int_M C_t(w)b=(-1)^{d+t-1}\int_M wz\,\beta b .
+\]
+Indeed the Bockstein of a class one below the top evaluates to
+zero on the reduction of an integral fundamental class. As in
+Theorem~\ref{plane}, Hanke's theorem applied to $V\oplus k^t$
+reduces the pairing to lens products. There must be exactly
+$l=s+1+(t-1)=s+t$ factors. The rank bound on $w$ follows.
+The same exterior count bounds the first Betti number from below
+on any detecting manifold.
+
+Conversely, pull $w$ back by a map $k^l\to V$ with a surviving
+coefficient $u_I\prod v_i^{m_i}$, $|I|=s+1$. Assign the new fields
+the complementary $u_i$ and put $b=u_j$ for any $j$.
+Increase $m_j$ by one in choosing the lens dimensions. Then
+$\beta b=v_j$ supplies precisely the extra power. The pairing
+isolates the chosen coefficient and attains the bound.
+
+Every primitive has $\ell(w)\le\ell(a)$ by naturality.
+Also $\ell(a)\ge s+1$, since $a$ is obtained from exterior degree
+$s+1$. Apply \eqref{topformula}, proved in Theorem~\ref{full},
+at $r=\ell(a)-1$. It gives a primitive in $K_{r,s+1}$ of the
+required bidegree, attaining equality. This proves the assertion on one primitive at all thresholds.
+For mixed exterior degrees the Bockstein
+images have distinct exterior degrees, so the kernel at the
+original test splits componentwise.
+\end{proof}
+
+The maximization has content. In rank three let
+$a=Q_0 Q_1 Q_2(x_1x_2x_3)$, $m=1+p+p^2$. The primitive
+$w=Q_1 Q_2(x_1x_2x_3)$ has least rank three. Adding
+$\beta(x_1 x_2 y_1^{m-2})$ leaves $a$ unchanged and makes the
+primitive nonzero on the first coordinate two-plane. The modified
+coupling is visible at $t=2$, the original one only at $t=3$.
+No natural choice or uniqueness of primitive is needed.
+
+
+\section{Detection with partially fixed backgrounds}\label{uniform}
+Keep $a,s,m,d,h$ and $\mathcal A_t(a)$ as in Section~1. In
+particular, $\beta a=0$ and $a\ne0$. The family is a nonempty
+affine space containing every $C_t(w)$ of \eqref{correct}.
+Weights in the exterior-polynomial basis are preserved by
+rescaling or permuting the marked slots, but need not be preserved
+by mixing them. For instance, for $p=3$, $t=3$, $d=8$ one may
+add the correction
+\[
+            y_1^2 Z_1 Z_2^2=\beta(x_1y_1 Z_1 Z_2^2).
+\]
+Replacing $z_1$ by $z_1+z_2$ introduces $y_1^2 Z_2^3$ of weight
+three. The slots can represent distinct background sources.
+If they are physically interchangeable under all linear changes
+of basis, the individual bound requires extra structure. The
+operations of Section~\ref{ops} do not impose it, and it measures
+neither circuit size nor energy.
+
+\subsection{Which fields are fixed?}
+Write $b_1(M)=\dim_k H^1(M;k)$. A common slice is a connected
+closed oriented smooth $M^{d+t}$ on which $R_A(M)\ne1$ for every
+$A\in\mathcal A_t(a)$. A stronger requirement fixes the old map
+$f:M\to BV$ and values of $r$ designated new fields once for all
+couplings. Renumber them first, absorbing the ordering sign in
+$a$ if necessary. Set $q=t-1-r$ for the number of free fields.
+The condition is
+\begin{equation}\label{partialtest}
+ \forall A\in\mathcal A_t(a)\quad
+ \exists\, z_{r+1},\ldots,z_{t-1},b\in H^1(M;k)
+ \quad\int_M A(f,z_1,\ldots,z_{t-1})\,b\ne0 .
+\end{equation}
+By Proposition~\ref{compare} and Poincar\'e duality this means that
+the state permutation is nonidentity in the sector specified by
+the fixed fields. All free fields run over the sector. The trace
+on that sector requires no choice of the moved block.
+
+\paragraph{Affine separation.}
+For a fixed full background the possible displacements form an
+affine space. If it misses zero, a linear functional equals one on
+the entire space. Duality realizes it by a single $b$. Thus for
+$q=0$ one may also fix $b$ before $A$ is chosen.
+The resulting probe reads the character
+$\exp(2\pi i\int_M Qb/p)$ of the degree-$(d+t-1)$ flux $Q$,
+using an integer representative in the exponent. On a translated
+zero-flux basis state its value is the same nontrivial phase for
+all $A$.
+
+Without a bound on $b_1$, individual visibility already implies
+a common probe. For any affine family $A_0+D$ in a finite-dimensional
+label space of this kind, let $N$ be the common kernel of the scalar
+evaluations on all connected slices. Every member is individually
+visible exactly when $A_0\notin N+D$. A functional killing $N+D$
+and taking $A_0$ to one is in $N^\perp$, the span of the evaluations.
+Realize the linear combination by copies and oriented connected
+sum, pinching to the wedge of the pieces with based maps to the
+common connected target classifying fields and character. Fundamental
+classes add. This gives one probe but does not optimize the topology.
+
+\begin{theorem}[Uniform detection]\label{uniformthm}
+For $t\ge1$ the following are equivalent.
+\begin{enumerate}
+\item $h\le s+t$.
+\item Every member of $\mathcal A_t(a)$ is visible.
+\item There is a common slice.
+\item For each subset of $r$ new slots, $0\le r\le t-1$,
+there are a slice, an old map and values of those slots,
+independent of $A$, satisfying \eqref{partialtest}.
+\end{enumerate}
+When they hold, the minimum $b_1$ for the designated slots is
+$\max\{s+t,h+r\}$. The common slice alone has minimum $s+t$,
+attainable with $f$ fixed on a product of lens spaces and circles.
+All these minima persist for the subfamily $C_t(w)$ with $w$ of
+bidegree $(s+1,m-1)$.
+
+For any sector satisfying \eqref{partialtest} and any $A$ in
+the family let $R_A^{\rm sec}$ be the restricted permutation on
+$\mathcal H_{\rm sec}$. If $L_i<p$ bounds the weight of $A$ in
+free slot $i$, then
+\begin{equation}\label{tracegap}
+  1-\frac{\operatorname{Tr} R_A^{\rm sec}}{\dim\mathcal H_{\rm sec}}
+  \ \ge\ \prod_{i=r+1}^{t-1}(1-L_i/p)\ \ge\ p^{-q}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Put $l=s+t$. If $h>l$, Theorem~\ref{primitive} gives an invisible
+member even in the smaller family. The implications from (4) to
+(3) to (2) are immediate. We prove the lower bounds, then give
+two constructions for the implication from (1) to (4). The first
+lets fields vary on one manifold. The second fixes fields by
+combining evaluations over a common target.
+
+\medskip\noindent\emph{Lower bounds.}
+Theorem~\ref{primitive} forces $b_1\ge l$ even for one visible
+$C_t(w)$. For \eqref{partialtest} let $Z$ be the span of the
+fixed $z_1,\ldots,z_r$. They must be independent, since otherwise
+$wz_1\cdots z_{t-1}$ pulls back to zero for all remaining choices.
+Let $W\le V$ be dual to the image of
+$V^*\to H^1(M;k)/Z$.
+If $a|_W=0$, take a retraction $\pi:V\to W$ and replace a
+primitive $w$ by $w-\pi^*(w|_W)$. The new primitive restricts to
+zero. In a basis adapted to $W$ the restriction kernel is the
+ideal generated by $x\in W^\perp$ and their $\beta x$.
+Modulo Bockstein boundaries replace each $(\beta x)u$ by $x\beta u$,
+using the derivation rule. We obtain a primitive of the same
+bidegree with such an exterior $x$ in each term. Since $f^*x\in Z$,
+its product with the fixed fields pulls back to zero. This single
+$C_t(w)$ defeats every assignment of the free slots, a contradiction.
+Hence $h\le\dim W\le b_1-r$.
+
+\medskip\noindent\emph{Scaling the slots.}
+To isolate weight one in a slot, apply
+\[
+      P_i A=\frac1{p-1}\sum_{c\in k^\times}c^{-1}
+                  A(\ldots,cz_i,cZ_i,\ldots).
+\]
+Among weights $0,\ldots,p-1$ only weight one survives. These
+projections commute with $\beta$. In a projected slot evaluation
+is linear in the row giving the degree-one class. In particular,
+if a combination of projected evaluations is nonzero, at least
+one of the original evaluations used in it is nonzero.
+
+\medskip\noindent\emph{A permutation identity in odd characteristic.}
+For $N\ge1$ let $E=k^N$ with the permutation action.
+There is an element $T_N=\sum_\sigma c_\sigma\sigma\in k[S_N]$
+whose actions on $\Lambda^j E$, extended linearly from permutations,
+are
+\begin{equation}\label{perm}
+       j=0:\ N,\qquad j=1:\ J_N,\qquad j\ge2:\ 0,
+\end{equation}
+where $J_N$ is the all-ones matrix.
+
+Start with $T_1=1$. Split the indices into blocks $B,C$ of
+sizes $b,c$ both prime to $p$. Take $b=1$ unless $p\mid N-1$,
+when $b=2$ works for $N>1$. Write $e_B=\sum_{i\in B}e_i$ and
+similarly for $C$. Acting within blocks, $(T_b/b)(T_c/c)$ has
+image spanned by $1,e_B,e_C,e_B\wedge e_C$ and takes each
+basis vector in $B$ to $e_B/b$, similarly in $C$. Follow it by
+\[
+       D=(N-bc)\,1+\sum_{i\in B,\,j\in C}(ij).
+\]
+On scalars $D$ acts by $N$ and it takes $e_B,e_C$ respectively
+to $b(e_B+e_C),c(e_B+e_C)$. It kills $e_B\wedge e_C$.
+Indeed a cross transposition sends the two sums to
+$e_B-\delta,e_C+\delta$ with $\delta=e_i-e_j$, and
+$\sum\delta=c e_B-b e_C$. Thus $T_N=D(T_b/b)(T_c/c)$ satisfies \eqref{perm}.
+Only block sizes prime to $p$ are inverted.
+
+\medskip\noindent\emph{Using the free fields.}
+Put $N=q+1=t-r$ and $D_0=d+r$. Denote the free variables by
+$\xi_1,\ldots,\xi_{N-1}$, with $\Xi_i=\beta\xi_i$.
+Let $B_A$ be the coefficient of $\xi_1\cdots\xi_{N-1}$ with
+no $\Xi_i$. It is a class of degree $D_0$ in the old and fixed
+slots, with $\beta B_A=0$ and prescribed old coefficient $a$.
+After scaling just the free slots, the projected expression has form
+\[
+  \widehat A = B_A\,\xi_1\cdots\xi_{N-1}
+       +\sum_{i=1}^{N-1}D_i\,\Xi_i\,\xi_{\widehat i}
+       +\text{terms with at least two polynomial slots},
+\]
+where the omitted-index product is in increasing order and
+$|D_i|=D_0-1$. Comparing the one-polynomial-slot terms of
+$\beta\widehat A=0$ gives $\beta D_i=(-1)^{D_0+i}B_A$.
+
+Fix the old and designated fields on any slice. For arbitrary
+$u_1,\ldots,u_N\in H^1(M;k)$ put $U=u_1\cdots u_N$.
+Suppress pullbacks of coefficients. Then
+\begin{equation}\label{extract}
+ \sum_{\sigma\in S_N}c_\sigma\operatorname{sgn}(\sigma)
+ \int_M\widehat A(u_{\sigma(1)},\ldots,u_{\sigma(N-1)})u_{\sigma(N)}
+       =\int_M B_A U .
+\end{equation}
+To verify this, take a term with polynomial slots $I$ and fix
+their image set $K=\sigma(I)$. The even factors commute. Ordering
+the remaining exterior factors contributes the sign on the
+complement. After multiplication by $\operatorname{sgn}(\sigma)$
+the resulting sign is that on $I$ times the two fixed shuffle
+signs for $I,K$. Thus its summed coefficient is, up to these
+signs, the $(K,I)$ entry of the action in \eqref{perm} for
+$j=|I|$. All terms with $|I|\ge2$ disappear. The leading term
+contributes $N\int_M B_A U$. For $I=\{i\}$ the shuffle signs
+for $K=\{k'\}$ give $(-1)^{i-1}(-1)^{k'-1}$, and the contribution is
+\[
+ (-1)^{i-1}\int_M D_i\beta U
+       =(-1)^{i-1+D_0}\int_M(\beta D_i)U
+       =-\int_M B_A U .
+\]
+Here $\int_M\beta(D_iU)=0$ by integral orientability.
+Subtracting $N-1$ copies proves \eqref{extract}, even when
+$p\mid N$. For $N=1$ it is the identity. Ordinary unweighted
+alternation would give the factor $(N-1)!$ on the right, which
+is insufficient for $N>p$.
+
+For $r=0$, $B_A=a$ for all couplings. Theorem~\ref{plane} gives
+a single lens product, old map and $U$ on which the right side is
+nonzero. Undoing the projections proves the common slice assertion
+with $b_1=l$.
+
+
+\medskip\noindent\emph{Realizing the fixed fields.}
+Suppose $h\le l$ and $r>0$. We will realize
+$\int_M B_A U\ne0$ simultaneously for all $A$. Take $k^l\to V$
+by projection onto the first $h$ coordinates and a witnessing
+inclusion $k^h\to V$. Write $u_i,v_i$ for the exterior and
+polynomial generators on $k^l$. Fix a nonzero coefficient at
+$u_Iv^\nu$ in the pullback of $a$, with $|I|=s$, $|\nu|=m$.
+Here $I\subseteq\{1,\ldots,h\}$. From its complement choose
+$N=t-r$ indices $F$ using as many of the first $h$ as possible.
+They include an index $j\le h$ since $h\ge s+1$. Put $U=u_F$
+in increasing order. The remaining set $R$ has size $r$.
+Only
+\[
+             e=\max(0,N-(h-s))=\max(0,l-h-r)
+\]
+indices of $F$ lie beyond the first $h$.
+
+Assign each fixed slot a row of $k$-coefficients, giving its
+exterior and polynomial values by applying the same row to the
+$u$ and $v$ columns. Take the coefficient of $u_1\cdots u_l$ in
+$B_A U$. This is a polynomial of degree $m$ in the $v$'s, every
+coefficient of which is a lens-product evaluation in dimension
+$d+t$ by Theorem~\ref{plane}. Project each of the $r$ slots to
+weight one by the scaling formula. The resulting polynomial is
+multilinear in the rows. Extend this multilinear expression over
+$k[v_1,\ldots,v_l]$ and use, for $i\in R$ in order, the rows
+\[
+                v_j e_i^* - v_i e_j^* .
+\]
+They annihilate the polynomial column, so all terms involving a
+fixed $Z$ disappear. Since $u_j$ is in $U$, only the exterior
+choice $v_j u_i$ in each row survives the product with $U$.
+The coefficient of $v^\nu v_j^r$ is therefore the chosen
+coefficient of $a$, up to a fixed sign. This is polynomial
+interpolation on the evaluated expression. No cohomology operation
+on a variable-coefficient row is used.
+
+Explicitly, choosing the second row term on $S\subseteq R$
+requires the ordinary coefficient at
+$\nu+|S|e_j-\sum_{i\in S}e_i$ with sign $(-1)^{|S|}$, using
+basis rows $e_j^*$ on $S$ and $e_i^*$ elsewhere. A negative
+exponent gives zero. Including the scaling sums yields a fixed
+finite linear combination of genuine evaluations of $B_A U$,
+independent of $A$.
+
+\medskip\noindent\emph{One connected manifold.}
+All the maps in this combination factor through the common target
+\[
+                      B(k^h\oplus k^r\oplus k^e).
+\]
+Its first coordinates specify the old fields, its middle ones
+specify the designated slots, and $U$ uses the indicated first
+and last coordinates. Realize the combination by copies and
+oriented connected sum over this target. Thus there is now only
+one assignment of the designated fields. The dimension $d+t$
+is at least four. Represent a basis of the kernel of the map on
+$H_1(-;k)$ to the target by disjoint embedded loops. Each class
+lifts to integral homology and then to a loop. The oriented normal
+bundles are trivial. Perform surgery on these loops. The map
+extends over the trace because the target is the classifying space
+of an elementary abelian group and each loop maps trivially.
+The summed evaluations are preserved by bordism. Removing the cores in codimension at least
+three preserves the fundamental group, and gluing the surgery
+pieces kills the normal closure of the loops. Thus exactly the
+chosen span is killed in $H_1(-;k)$.
+The resulting first Betti number is at most
+$h+r+e=\max(l,h+r)$. The right side of \eqref{extract} remains
+nonzero for every $A$. Its left side uses only the free slots and
+the character to achieve detection. The lower bounds now give
+equality.
+
+\medskip\noindent\emph{The trace.}
+For each $A$ fix a witnessing character $b$ in
+\eqref{partialtest}. As a function of the free degree-one fields
+the scalar response is a nonzero polynomial of total degree at
+most $L_i$ in the coordinates of the $i$th field, because the
+Bockstein is linear. By the finite-field polynomial zero bound
+\cite[Theorem 4.1]{grid}, a nonzero polynomial of degree at most
+$L<p$ on $k^n$ is nonzero on at least a fraction $1-L/p$ of the
+points. Indeed, expand in the last variable with leading degree $j$.
+By induction the leading coefficient vanishes on at most a
+fraction $(L-j)/p$ of prefixes, and elsewhere there are at most
+$j$ roots. Applying this bound by groups of variables gives the
+product in \eqref{tracegap}. Choose a nonzero coefficient in the
+last group, apply induction to it on the earlier groups and then
+count in the last. Each free assignment indexes the same number
+of flux basis states. A nonzero displacement moves every basis state in the
+block. This proves \eqref{tracegap}, including the empty product
+when $q=0$.
+\end{proof}
+
+\paragraph{Relation to invariant theory.}
+The existence of \eqref{perm} also follows from
+the image dimension in \cite[Theorem 3.3.1]{ceko}. Indeed the symmetric group action
+on the full exterior algebra is the signed tensor action on
+$(k^{1|1})^{\otimes N}$, identifying a wedge basis element with
+the positions of the odd vector. Coulembier, Etingof, \mbox{Kleshchev} and Ostrik give the
+same image dimension in characteristic zero and in every odd
+characteristic. Matrix rank is unchanged by field extension. Over the rationals the sum of all permutations
+divided by $(N-1)!$ gives the integral matrix in \eqref{perm}.
+Adjoining this matrix as a column to the flattened permutation
+matrices cannot increase rational rank, hence cannot increase
+rank modulo $p$ when the original rank is preserved. The direct
+argument above gives explicit coefficients for the evaluations.
+No idempotence is required.
+
+\par\penalty-300\smallskip
+\noindent\emph{Beyond the factorial range.}
+For $p=3$, $s=0$ take the determinant of the four columns
+$Y,Y^{[3]},Y^{[9]},Y^{[27]}$ in rank four. Its polynomial degree
+is $40$ and $h=4$. At $t=4$ the ordinary alternating sum in
+\eqref{extract} with all fields free gives zero. The weighted
+formula detects every allowed coupling with the same old fields
+on
+\[
+               L^3(3)\times L^7(3)\times L^{19}(3)\times L^{55}(3)
+\]
+by selecting the diagonal monomial. The respective minima for
+$r=0,1,2,3$ are $4,5,6,7$. At $t=5$ they are $5,5,6,7,8$.
+Fixing the first new field now leaves the minimum unchanged.
+
+
+\subsection{How far can the weight bound be relaxed?}
+There are two distinct questions. At what weight can forced
+recovery first fail? And what weight suffices to keep \emph{every}
+originally invisible label invisible? Call a coupling separately
+additive when, as a cohomology class, substitution of the sum of
+two independent fresh fields in any one slot gives the sum of
+the corresponding substitutions. This does not impose a gate
+count.
+
+\begin{theorem}[Sharp bounds for invisible extensions]\label{failure}
+Fix $s\ge0$ and $t\ge2$.
+\begin{enumerate}
+\item Weight $p$ suffices for an invisible generated coupling of
+every member of the first loss layer at $r=s+1$. These couplings
+can be separately additive. In particular the strict inequality
+in Theorem~\ref{uniformthm} is sharp.
+\item The least bound on each fresh weight sufficient to extend
+\emph{every} originally invisible generated pure label of exterior
+degree $s$, over all ranks and degrees, to an invisible generated
+coupling is
+\[
+           p^{s+1}-p^s+1 .
+\]
+Under separate additivity the least such bound is $p^{s+1}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Put $j=s+1$. By \eqref{topformula} at $r=s+1$, write the old class
+as a sum of $P Q_0Q_i\lambda$ with $1\le i\le j$ and $\lambda$
+of exterior degree $s+2$. Set $\Omega=\lambda z_1\cdots z_{t-1}$
+and $F_i=Q_0Q_i\Omega$, contracting in all variables.
+Each $PF_i$ is generated and invisible. Indeed it is a Bockstein
+and it vanishes on $(s+t)$-planes by alternation before contraction.
+Its exterior degree is $s+t-1$. Its old coefficient is the
+prescribed summand, and its fresh weights are one or $p^i$.
+Frobenius is additive. This proves the additive upper bound,
+including the first assertion by Corollary~\ref{sharp}. Nonzero
+first losses have $h=s+2$, within range for detection at $t\ge2$.
+
+For the unrestricted upper bound retain $PF_1$. For $i\ge2$ use
+\[
+        P\left(F_i-
+         \left(\sum_{\alpha=1}^{t-1} Z_\alpha^{p^i-p^{i-1}}\right)
+                   F_{i-1}\right).
+\]
+The two terms have the same bidegree. The correction is a polynomial
+multiple of an invisible Bockstein of the same exterior degree
+and has zero old coefficient. For each $\alpha$, the term in which
+$Q_i$ contracts $z_\alpha$ cancels against the corresponding
+contraction by $Q_{i-1}$ multiplied by
+$Z_\alpha^{p^i-p^{i-1}}$. All remaining occurrences in the multiplied
+coordinate have weight at most $p^i-p^{i-1}+1$. The other fresh
+weights in that correction are at most $p^{i-1}$. These bounds
+give the assertion.
+
+For optimality let $n=s+2$, take $\lambda$ a volume form and
+$a=Q_0 Q_j\lambda$. It is nonzero and invisible by
+Theorem~\ref{full}. In any invisible generated extension, the
+exterior degree $s+t-1$ component is itself closed and invisible.
+It contains the prescribed old coefficient. The ambient rank is
+$s+t+1$. By \eqref{topformula} and polynomial degree $1+p^j$
+this component is
+\[
+                      \sum_{i=1}^{j}P_i F_i ,
+\]
+where $P_j$ is constant. Extracting all exterior $z$'s and no
+$Z$'s gives $P_j=1$ by independence of the old contractions
+over the fraction field.
+
+Fix a fresh pair $(z_\alpha,Z_\alpha)$. In the coefficient of
+$z_\alpha$ the contractions $Q_0Q_i\Omega'$ with that exterior
+variable omitted from $\Omega$ are independent over the fraction
+field of the remaining polynomial variables. Indeed their
+ambient rank is $s+t\ge j+1$, so the Moore basis argument applies.
+Thus a fresh weight bound $L$ forces every $P_i$ to have
+$Z_\alpha$-degree at most $L-1$. If $L\le p^j-p^{j-1}$, every
+term with $i<j$ has $Z_\alpha$-degree less than $p^j$. The nonzero
+term $\pm Z_\alpha^{p^j} Q_0\Omega'$ in $F_j$ cannot cancel.
+For $j=1$ the lower list is empty. Under separate additivity
+the coefficient of $z_\alpha$ must even be independent of
+$Z_\alpha$. Substitute two independent copies and compare the
+coefficient of the first exterior copy with no second exterior
+factor. Translation by the second polynomial variable leaves
+this coefficient unchanged as a formal polynomial. The same
+independence now forces every $P_i$ to be independent of $Z_\alpha$,
+so the weight $p^j$ is unavoidable.
+\end{proof}
+
+Together Theorems~\ref{uniformthm} and \ref{failure} prove
+Theorems~\ref{headU} and \ref{headline}, respectively. For example, $Q_0Q_2(x_1x_2x_3)$ at $p=3$ needs weight at least
+seven for an invisible extension, and nine under separate additivity.
+The opening polynomial needs only three.
+
+
+\subsection{A flux that appears in one higher dimension}\label{example}
+Take $p=3$ and the class of Saito, Tachikawa and Zhang
+\cite[Section 2.5]{stz}. We first spell out what follows from their
+calculation. With $y_i=\beta x_i$ write
+\[
+    w=\mathcal P^1\beta(x_1x_2)=x_2y_1^3-x_1y_2^3,\qquad
+    a=\beta w=y_1^3y_2-y_1y_2^3.
+\]
+Their equations (2.49) and (2.60) give $w$ and the integral
+Bockstein reducing to $a$. On a closed oriented nine-manifold
+take any degree-one class $b$ and suppress pullbacks. Then
+$\int ab=\int w\beta b$ since $\int\beta(wb)=0$. Cartan and
+instability give
+\[
+ \mathcal P^1\beta(x_1x_2\beta b)
+ =w\beta b+\beta(x_1x_2)(\beta b)^3 .
+\]
+The left side integrates to zero by \cite[(2.52)]{stz}. The last
+term is $\beta(x_1x_2(\beta b)^3)$, so it too integrates to zero.
+Thus $a$ always pulls back to zero by Poincar\'e duality.
+The cited phase has degree seven. We use its Bockstein for a
+degree-eight field translation.
+
+Exchange commutators produce the $y_i$ from $x_i$. Form their
+squares and cubes in degrees four and six, multiply by the opposite
+coordinate in degree seven and subtract. The final exchange
+translates $q$ by $a$. The polynomial vanishes formally on each
+line because $c^3=c$ in $\mathbb F_3$. Thus the upper
+ten-dimensional theory has the identity action on every closed
+oriented nine-dimensional slice. The lower nine-dimensional
+partition functions agree. The universal phase is nonzero by
+the constant-coefficient argument of Appendix~\ref{sec:vis}.
+
+Adjoin $z_1$ and form the product $wz_1$ below the new output.
+The exchange now yields $C_2(w)=az_1-w\beta z_1$ in degree nine.
+On $M=L^7(3)\times L^3(3)$ use the canonical cyclic classifying
+maps for $x_1=u_1,x_2=u_2$, choose $z_1=u_1$ and $b=u_2$.
+The independent background variable is allowed to equal $u_1$
+on this configuration. Orient so that $\int_M u_1v_1^3u_2v_2=1$.
+Then
+\[
+       \int_M C_2(w)b=-\int_M wu_1 v_2=1 .
+\]
+Here $w\beta z_1=0$ because $v_1^4=0$. The product
+$az_1$ also pairs to one. The degree-nine flux
+of the zero component moves to a distinct component over this
+background in the eleven-dimensional upper theory. The corresponding
+lower theory in dimension ten omits a background of positive
+weight, so its partition function strictly decreases. This
+conclusion compares two lower theories at the new dimension.
+
+
+
+\paragraph{State count.} With constant coefficients and
+elementary abelian background group, all background components on
+a connected slice have the same weight. The nonempty lower fibres
+also have equal weight. Each upper block has $|H^d(M;k)|$ states
+for output degree $d$ and a nonzero translation fixes none in
+that block. Hence the normalized trace is $Z_a/Z_0$, with the
+appropriate output degree and background group in each application.
+
+On the ten-manifold above let $X$ have as rows the coefficients
+of the two old fields in $u_1,u_2$ and let $z_1=c u_1+e u_2$.
+Since $v_1^4=v_2^2=0$ we obtain
+\[
+  w=\det(X)u_2v_1^3,\qquad
+  C_2(w)=c\det(X)u_1v_1^3v_2 .
+\]
+There are $48$ invertible matrices and six choices with $c\ne0$.
+Thus $288$ of $729$ background blocks move. Each has nine states
+by Poincar\'e duality. The background weight is $1/27$ and the
+lower fibre weight is $3$, since the alternating sum of mod-three
+Betti numbers through degree eight is one. Consequently
+\[
+ \dim\mathcal H(M)=6561,\qquad \operatorname{Tr} R_{C_2(w)}=3969,
+ \qquad Z_{C_2(w)}(M)=49,\qquad Z_0(M)=81 .
+\]
+The product $az_1$ alone would move $48\cdot8=384$ blocks.
+Agreement at the displayed background does not identify the two
+operators.
+
+\paragraph{One common slice versus one fixed background.}
+Keep $x_i=u_i$ on $L^7(3)\times L^3(3)$. For every admissible
+coupling $A$, put $A_1(z)=(A(z)-A(-z))/2$. Then $A_1(z)=az+D\beta z$
+with $\beta D=-a$. Formula~\eqref{extract} becomes
+\[
+ \int_M\!\left(A_1(u_1)u_2-A_1(u_2)u_1\right)
+ =2\int_M a u_1u_2+\int_M D\beta(u_1u_2)=1 .
+\]
+Thus some choice $z=\pm u_i$ moves a block for each $A$.
+The trace is strictly below the dimension for every correction,
+although the number $3969$ above was computed for one particular
+coupling. In the sector with the two old fields fixed, at least
+three of the nine new-field assignments move by \eqref{tracegap}.
+The minimum $b_1$ is two.
+
+To impose one complete background instead, take $b=u_2$ throughout
+the following construction.
+For couplings homogeneous of fresh weight one,
+subtract the evaluation on $L^5(3)\times L^5(3)$ with $z_1=u_2$
+from that on $L^7(3)\times L^3(3)$ with $z_1=u_1$, using the same
+two old coordinates. Indeed the correction with $\beta z_1$
+contributes the same coefficient on both products, while the
+$az_1$ term contributes one and zero. Equivalently this extracts
+the coefficient at $v_1^3v_2$ by the row
+$v_2 u_1-v_1u_2$ in Theorem~\ref{uniformthm}, extracting
+$v_1^3v_2^2$ after multiplication by the extra $v_2$. To allow all weights below three, replace
+each evaluation by half the difference of those for $z_1$ and
+$-z_1$. Since $1/2=-1$ in $k$, these four signed contributions can be joined over the
+common rank-three target and reduced by surgery to first Betti
+number three. No single background and character on the original
+two-factor product has this uniformity.
+
+
+
+\subsection{An exact extremum for the sector trace}\label{realgap}
+For a single free field the quantitative bound has the best possible
+constant, even for the first invisible layer.
+
+\begin{proposition}[Sharp trace deficit]\label{sharpdef}
+For each odd prime $p$ take $a=y_1^p y_2-y_1y_2^p$, $t=2$,
+$M=L^{2p+1}(p)\times L^3(p)$ and fix $x_i=u_i$ at the canonical
+classes. Among all generated couplings with this coefficient and
+fresh weight at most $L$, where $1\le L<p$, the smallest fraction of flux
+basis states moved in this sector is exactly $1-L/p$.
+\end{proposition}
+\begin{proof}
+Here $s=0$, $h=2$ and we orient $M$ so that $\int_M a u_1u_2=1$. Thus \eqref{extract} forces detection in the chosen
+sector and \eqref{tracegap} gives the lower bound. Write
+$z=c u_1+e u_2$ and $Z=\beta z$ after restriction. Before
+restriction put
+\[
+ w_1=x_2y_1^p-x_1y_2^p,\qquad
+ w_j=x_2y_1^{p+1-j}+(j-1)x_1y_1^{p-j}y_2\quad(2\le j\le L).
+\]
+Each $F_j=Z^{j-1}\beta(w_j z)$ is a Bockstein of degree $2p+3$
+and weight $j$. Only $F_1$ contributes to the prescribed coefficient.
+We claim that on this sector
+\[
+                F_j=c^j u_1 v_1^p v_2,\qquad v_i=\beta u_i .
+\]
+For $j=1$ this follows from $v_1^{p+1}=v_2^2=0$. For $j\ge2$,
+write $w_j=u_1P+u_2Q$. Then
+\[
+ \beta(w_j z)=(cQ-eP)(u_1v_2-u_2v_1),\qquad
+ (c v_1+e v_2)^{j-1}(cQ-eP)=c^j v_1^p .
+\]
+The two terms linear in $v_2$ cancel and all higher powers vanish.
+The claimed formula follows.
+
+Choose $L-1$ distinct elements of $k^\times$ forming a set $S$.
+Use the coefficients $\lambda_j$ defined by
+\[
+       \sum_{j=1}^L\lambda_j X^j=X\prod_{\alpha\in S}(1-X/\alpha).
+\]
+Since $\lambda_1=1$, the sum $\sum_j\lambda_j F_j$ is admissible.
+Exactly $L$ of the $p$ values of $c$ fix the block, independently of
+$e$. This attains the stated minimum.
+\end{proof}
+For instance, on the sector of Subsection~\ref{example} the chosen weight-one
+coupling moves six of nine blocks. At weight two an allowed coupling
+moves just three. These are conditional traces. The old fields are
+summed over in the full trace computed there. Sharpness of the product bound for several free fields remains open here.
+
+
+\section{A realization without additional fields}\label{lattice}
+An exchange uses an auxiliary field. There is a second way to
+implement the final displacement if one has access to individual
+edge values in a lattice presentation. This is a different
+assumption about the available operations.
+
+Fix a finite group $G$ and a finite abelian $G$-module $E$.
+On a globally ordered triangulation of a spatial $(d+1)$-manifold,
+use edge variables in $G$ and one variable $q$ in $E$ on each
+$d$-simplex in the frame of its first vertex. Impose flatness
+$g_{ij}g_{jk}=g_{ik}$ and $\delta_g q=0$ with local coefficients.
+Take the state subspace spanned by the uniform sums over gauge
+orbits of flat pairs. Gauge equivalence uses vertex changes of frame
+and addition of twisted coboundaries. Orbit sums represent the
+ordinary basis of components up to normalization.
+
+Consider a uniform translation rule on each ordered $d$-simplex,
+\[
+        q\longmapsto q+F(g_{01},g_{12},\ldots,g_{d-1,d}),
+\]
+leaving edges unchanged. Require normalized $F$, zero when an
+argument is the identity. Fix $H\le\operatorname{Aut}(E)$ normalized
+by the $G$-action and let $I$ be the augmentation ideal of
+$\mathbb Z[H]$. Within each simplex allow constant shifts of its
+own output and any $h\in H$ on that output controlled by a predicate
+of a \emph{single consecutive edge}. No other variables are read.
+Use the same finite word on each simplex. Only the complete rule
+is required to preserve the state subspace.
+
+\begin{proposition}\label{hardware}
+The attainable normalized rules preserving the state subspace
+on every such closed slice are exactly the normalized cocycles in $Z^d(G;I^d E)$.
+Their classes are the image of $H^d(G;I^d E)\to H^d(G;E)$.
+The depth is bounded independently of volume at bounded incidence,
+for fixed word and input data.
+\end{proposition}
+\begin{proof}
+Preservation requires $\delta_g F=0$, since a configuration outside
+the flat subspace has zero coefficient in every state. On one
+$(d+1)$-face of $\partial\Delta^{d+2}$ any consecutive tuple is
+realized by a pure gauge on the vertices, with $q=0$. Thus the
+requirement is precisely the inhomogeneous group cocycle equation.
+Conversely a cocycle gives a flat shift. Vertex gauge transformations
+are flat prisms, and evaluating the same cocycle on the prism
+identifies the end shifts up to transport and a coboundary by the
+cochain prism formula. Addition of coboundaries commutes with the
+shift. Thus the rule and its inverse permute entire orbits.
+
+For a word of the stated kind evaluate the output at zero. Each
+constant shift contributes its value acted on by the ordered product
+of subsequent automorphisms, with factors $1+\chi(h-1)$ for edge
+predicates $\chi$. Take the mixed difference in all $d$ arguments,
+subtracting in each variable its value at the identity. Normalization
+leaves $F$ unchanged. Terms which omit any argument vanish. Each
+remaining term contains at least $d$ factors $h-1$, so takes values
+in $I^dE$. This is a $G$-submodule by the normalization assumption.
+Conversely the commutator of a controlled $h$ with a shift by $f$
+produces the shift $\chi(h-1)f$. Nesting one test of equality
+per edge gives each generator $(h_d-1)\cdots(h_1-1)e$ at a chosen
+tuple and zero elsewhere. Finite sums give the specified function.
+At bounded incidence the graph joining overlapping gate supports
+has bounded degree. Color it greedily and run one color at a time.
+Outputs are separate and shared controls are unchanged.
+\end{proof}
+
+For $H=\{\pm1\}$ the subgroup is $2^d E$. Thus odd-order outputs
+allow every normalized cocycle and a single binary output allows only
+zero. For the cyclic Bockstein the degree-two rule is simply
+$\lfloor(\bar g+\bar h)/p\rfloor$ with least nonnegative residues.
+Cup products and this carry give normalized rules for the two
+displacements in Subsection~\ref{example}. No register is added in
+this realization. The truth table can be large and individual
+gates may violate the constraints. In particular an invisible
+translation induces the identity on the closed state subspace
+even when the microscopic permutation is nontrivial. Mixed
+differences of filtered group words are familiar from cube groups
+\cite[Lemma 2.2.5]{candela}. For constant coefficients, Fourier
+transform of the output converts a shift to the corresponding
+character phase, relating this realization to cohomological gates
+\cite{hkz}. Neither the upper bound nor the binary obstruction
+applies to arbitrary circuits.
+
+
+
+\section{Scope of the state test}
+\subsection{The limit of ordinary invisibility}
+Over the background field space an upper translation is recovered
+from the image of its zero section. In particular for every
+nonempty $M$ a coherent nullhomotopy over all backgrounds would
+restrict along the constant backgrounds $B\to\operatorname{Map}(M,B)$
+and evaluate at a chosen point to a nullhomotopy of $a$ on $B$.
+Conversely such a nullhomotopy suffices. This argument is a retraction
+also on higher homotopy groups of the translation space. It gives
+a faithful test with the full families of fields retained. It does
+not infer a nontrivial extended quantum defect from a field-level
+comparison. Absolute restrictions on compact manifolds with boundary
+in the same dimension cannot detect an everywhere invisible
+oriented class either, since the map extends to the oriented
+double by reflection. A prescribed relative primitive is extra data.
+
+\subsection{Hypotheses that cannot simply be dropped}
+For a nonsplit upper degree-$d$ field write its constraint
+$\delta q=f^*c$ with $c$ of degree $d+1$. Translation still acts
+on the fibres but the zero-orbit proof fails. Take $B=B(C_p^3)$
+at odd $p$, $d=2$, $a=x_1 x_2$, $c=a x_1'$ where $x_1'$ is
+a third independent degree-one class.
+At every liftable background the
+constant gauge loop in the third direction acts on the primitives
+by addition of $f^*a$ up to sign. Indeed evaluate $c$ on
+$M\times S^1$ with $x'_1$ shifted by the circle class and slant
+with the circle. Equivalently transport a primitive along the
+cylinder and take its endpoint difference by the cochain Stokes
+formula. Thus this upper translation is the identity on ordinary
+states, although $a$ obstructs a lower lift on the three-torus.
+
+Even an invariant background twist can destroy the scalar gap.
+Take $B=B(C_p^2)\times K(k,3)$, $d=2$, $a=x_1 x_2$. In the lower
+theory weight the independent degree-three field by the exponential
+of its integral divided by $p$ (using integer representatives).
+On every connected oriented three-manifold the sum over that
+factor is zero by character orthogonality, for either law.
+The untwisted upper translation moves states on the three-torus.
+More generally for a twist $\alpha$ a field map $T$ compares the
+twisted theories for $T^*\alpha$ and $\alpha$. A symmetry of a
+fixed action requires a trivialization of their difference, and
+a coherent group action needs compatible trivializations over
+composites. For example $q\,z$ with independent degree-two
+$z$ in the upper theory changes by $a z$ under translation.
+For $d=2$, $a=x_1 x_2$, this change has nonzero exponential
+evaluation on $T^2\times S^2$ with unit fluxes. There is no such
+trivialization. We make no general anomaly cancellation assertion.
+
+\subsection{What the comparison measures}
+The distinction between two mechanisms of loss is essential.
+The binary example in Proposition~\ref{prop:invis2} already vanishes
+as a universal phase.
+The degree-eight example has a phase on integral cycles, but no
+smooth oriented fundamental class evaluates it nontrivially.
+For the latter, changing the field system allows a new phase to
+be detected. Whether a given invisible transformation admits a
+nontrivial realization on extended quantum data requires a further
+construction of those data and their action.
+
+
+\appendix
+\section{Two independent losses of visibility}\label{sec:vis}
+
+Let $B$ be a connected CW type of finite type and let $E$ be a locally
+constant system of finite abelian groups. Put $A=E^\vee$ for its
+Pontryagin dual, $d\ge2$, and $N=d+1$. Consider the split fibration
+$\pi:J=K_B(A,1)\to B$ with zero section. It classifies pairs
+$(f,b)$ with $f:M\to B$ and $b\in H^1(M;f^*A)$, retaining the
+homotopies of the pairs. Denote the tautological class by
+$b_J\in H^1(J;\pi^*A)$. It is zero on the section and the identity on
+the fibre. In contrast to the probe-last convention for numerical evaluations above, reversal here costs $(-1)^d$. Use the cap convention pairing $b_J$ against the first
+cup factor. For $a\in H^d(B;E)$ set
+\[
+ \omega_a=\langle b_J\smile\pi^*a\rangle
+       \in H^N(J;\mathbb R/\mathbb Z),\qquad
+ \tau z=\pi_*(b_J\cap z)\in H_d(B;A)
+ \quad (z\in H_N(J;\mathbb Z)).
+\]
+These formulas use dual coefficients and so require no choice of
+polarization on $E$. Use smooth closed oriented $N$-manifolds throughout
+this section. For a subgroup $D'\le H_d(B;A)$, write
+$(D')^\perp$ for its annihilator in $H^d(B;E)$.
+
+\begin{theorem}[Two filtration tests]\label{thm:vis}
+In the integral homology Serre spectral sequence of $J\to B$ put
+$S=E^\infty_{d,1}$, viewed as a subgroup of $H_d(B;A)$.
+In the homological oriented bordism Atiyah--Hirzebruch spectral sequence
+of $J$ put $R=E^\infty_{N,0}\le H_N(J;\mathbb Z)$. Then
+\[
+ \begin{split}
+ \operatorname{im}\tau&=S,\\
+ \ker(a\mapsto\omega_a)&=S^\perp,\\
+ \{a:f^*a=0\text{ for every }M^N\xrightarrow{f}B\}
+       &=(\tau R)^\perp,\\
+ (\tau R)^\perp/S^\perp&\cong (S/\tau R)^\vee .
+ \end{split}
+\]
+Thus a pair of finite-degree calculations separates disappearance of
+the universal phase from loss on closed slices. Given a subgroup $I$
+of generated classes, the characters available from closed slices
+separate exactly $I/(I\cap(\tau R)^\perp)$. Here $\tau R$ is the sum of the subgroups
+$f_*H_d(M;f^*A)$ over all closed oriented slices and backgrounds,
+by Poincar\'e duality on $M$. The quotient's Pontryagin dual
+is $\tau R/(\tau R\cap I^\perp)$.
+\end{theorem}
+\begin{proof}
+The dual of the local homology chain complex with coefficients in $A$
+computes cohomology with coefficients in $E$. Exactness of Pontryagin
+duality here follows from injectivity of $\mathbb R/\mathbb Z$ as an
+abelian group. Thus $H^d(B;E)=H_d(B;A)^\vee$. The phase evaluates
+on $z$ by pairing $a$ with $\tau z$.
+
+In the Serre sequence all row-zero classes survive by the section.
+The only possible incoming differential to $(d,1)$ has source on
+row zero. Therefore $S$ is the subgroup surviving the successive
+outgoing differentials of lengths $2,\ldots,d$. Filter $H_N(J)$
+by preimages of the base skeleta, writing $F_i$ for the filtration.
+By naturality of cap product $\tau F_{d-1}=0$. On $F_d/F_{d-1}$
+it acts by the edge inclusion of $S$ up to the uniform product
+orientation sign. Indeed, over a relative $d$-cell the degree $N$
+relative group is the tensor of the relative cell generator with
+$H_1(K(A,1);\mathbb Z)=A$. Capping and projecting evaluates the
+identity on this latter factor, giving the same cellular chain with
+local coefficients, up to sign. This description passes to cycles and
+to homology by naturality for pairs. Equivalently, on the sequences
+for the base filtration, cap and projection give a morphism of total
+degree $-1$ preserving base filtration, with target the cellular
+sequence of $B$ with coefficients in $A$ concentrated on row zero.
+Its row-one map is the identity up to sign at the first page, hence
+the inclusion at the last. Finally, for $z$ arbitrary subtract the
+zero section applied to $\pi_* z$. The difference belongs to $F_d$
+by the row-zero edge map and has the same $\tau$. There is no
+extension ambiguity.
+
+The second edge map is the fundamental-class map
+$\Omega^{SO}_N(J)\to H_N(J;\mathbb Z)$ with image $R$, since the
+spectrum is connective and the map to integral homology identifies
+the coefficient in degree zero. Both sequences converge in these
+degrees by the skeletal filtration. This edge concerns the Steenrod realization problem
+\cite{thom,roz}. A multiplier for representability can kill the
+torsion pairing one wants to test. Compute $\tau$ on actual classes
+of $R$ in ordinary homology, retaining the induced filtration.
+Independent dimension counts on the two last pages would not give
+this image. For each fixed $f$, Poincar\'e duality and the perfect
+local coefficient pairing identify the dual of $H^d(M;f^*E)$
+with $H^1(M;f^*A)$. Varying $b$ therefore tests exactly whether
+$f^*a=0$. Disconnected manifolds add no test. The remaining formulas
+follow by duality and extension of characters of finite abelian groups.
+\end{proof}
+
+\subsection{Constant coefficients}
+For constant coefficients $S=H_d(B;A)$, so every nonzero label
+has a nonzero phase.
+For a constant cyclic summand $A=\mathbb Z/k$, lift an $A$-cycle
+to an integral chain $c$ with $\partial c=k e$, so $\partial e=0$.
+Choose a loop $u$ generating $H_1(BA)$ and a 2-chain $v$ with
+$\partial v=k u$. The cycle
+\[
+ c\times u+(-1)^d e\times v
+\]
+maps to $[c\bmod k]$ up to sign, since the second term projects
+from base dimension $d-1$ after taking the cap. One may use cellular
+product chains. The cyclic summands suffice by additivity.
+
+\subsection{Loss already at the universal phase}
+The Etingof--Gelaki construction
+\cite[Sections 1 and 4]{eg} has the following small instance.
+\begin{proposition}\label{prop:invis2}
+A nonzero degree-two obstruction generated by a coefficient Bockstein
+can have zero universal phase, even on a finite elementary abelian
+background group.
+\end{proposition}
+\begin{proof}
+Write $G$ for the binary matrix space spanned by
+$P=\left(\begin{smallmatrix}1&0\\0&0\end{smallmatrix}\right)$
+and $D=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$,
+under addition. Let $A=\mathbb F_2^2\oplus\mathbb F_2^2$ with
+$B(x,z)=(x,z+Bx)$ for $B\in G$, and $E=A^\vee$ in binary notation.
+The coefficient line $\mathbb F_2 x_1$ is fixed. On $BG$ use
+\[
+ c(B,C)=B_{11}C_{11}x_1.
+\]
+This is the coefficient image of the mod-two Bockstein of $B_{11}$,
+as follows by lifting its values to zero and one modulo four. For a single exchange with output $E$, push the scalar extension
+out along the invariant line inclusion. Naturality of the connecting
+map gives this class. This binary example uses that specified
+extension and lies outside the odd-prime coordinate theorem.
+If $c=\delta l$, write $l_B=(s_B,t_B)$ in dual coordinates. Normalization,
+the diagonal equation and symmetry of $c$ give
+$B t_B= B_{11}e_1$ and $B t_C=C t_B$. Invertibility of $D$ gives
+$t_D=0$, then $t_P=0$, a contradiction.
+
+On $J=B(A\rtimes G)$ put $\alpha(u,v)=(-1)^{z_u\cdot x_v}$,
+$q_B(v)=i^{B_{11}x_{v,1}}(-1)^{B_{12}x_{v,1}x_{v,2}}$ with
+binary exponents lifted as displayed. The multiplicative cochain
+\[
+ h((u,B),(v,C))=q_B(v)\alpha(u,Bv)
+\]
+has coboundary
+\[
+ (\delta h)((u,B),(v,C),(w,D'))=(-1)^{B_{11}C_{11}x_{w,1}}.
+\]
+The identity
+\[q_B(v)q_B(w)/q_B(v+w)=(-1)^{x_v\cdot Bx_w}\]
+cancels the
+change in $\alpha$, leaving $q_C(w)q_B(Cw)/q_{B+C}(w)$.
+This computes $c\smile b_J$ after evaluation. By graded commutativity
+with dual coefficients its class is $\omega_c$. Thus the class
+disappears on all closed slices. Retaining the original coefficient
+line as a separate field restores a test on $\mathbb RP^3$. Send
+its fundamental group generator to $P$ and evaluate the cube of
+the degree-one generator. This is a change of coefficient problem,
+not an inverse to the coefficient inclusion.
+\end{proof}
+
+\section*{Provenance}
+This is an AI-generated research manuscript. ChatGPT carried out the
+mathematical development, calculations and writing under human
+research direction, drawing on earlier private work of the same
+programme. No human author has accepted scholarly responsibility
+for this version.
+
+
+\clearpage
+\sloppy
+\begin{thebibliography}{99}\raggedright
+
+\bibitem{ag} F. Altunbulak Aksu and D. J. Green, \emph{Essential cohomology for elementary abelian $p$-groups}, \href{https://arxiv.org/abs/0809.4425}{arXiv:0809.4425}.
+\bibitem{bch} F. Benini, C. C\'ordova and P.-S. Hsin, \emph{On 2-group global symmetries and their anomalies}, \href{https://arxiv.org/abs/1803.09336}{arXiv:1803.09336}, Section 4.
+\bibitem{grid} A. Bishnoi, P. L. Clark, A. Potukuchi and J. R. Schmitt, \emph{On zeros of a polynomial in a finite grid}, \href{https://arxiv.org/abs/1508.06020}{arXiv:1508.06020}, Theorem 4.1.
+\bibitem{candela} P. Candela, \emph{Notes on nilspaces: algebraic aspects}, \href{https://arxiv.org/abs/1601.03693}{arXiv:1601.03693}.
+\bibitem{ceko} K. Coulembier, P. Etingof, A. Kleshchev and V. Ostrik, \emph{Super invariant theory in positive characteristic}, \href{https://arxiv.org/abs/2211.11933}{arXiv:2211.11933}, Theorem 3.3.1.
+\bibitem{eg} P. Etingof and S. Gelaki, \emph{Isocategorical groups}, \href{https://arxiv.org/abs/math/0007196}{arXiv:math/0007196}.
+\bibitem{fmt} D. Freed, G. Moore and C. Teleman, \emph{Topological symmetry in quantum field theory}, \href{https://arxiv.org/abs/2209.07471}{arXiv:2209.07471}, Appendix A.
+\bibitem{hanke} B. Hanke, \emph{Bordism of elementary abelian groups via inessential Brown--Peterson homology}, \href{https://arxiv.org/abs/1503.04563}{arXiv:1503.04563}.
+\bibitem{han2} B. Hanke, \emph{Positive scalar curvature on manifolds with odd order abelian fundamental groups}, \href{https://arxiv.org/abs/1908.00944}{arXiv:1908.00944}, Section 7.
+\bibitem{hsin} P.-S. Hsin, \emph{Twisted compactification, quotient quantum codes and logical gates}, \href{https://arxiv.org/abs/2611.09538}{arXiv:2611.09538}.
+\bibitem{hkz} P.-S. Hsin, R. Kobayashi and G. Zhu, \emph{Classifying logical gates in quantum codes via cohomology operations and symmetry}, \href{https://arxiv.org/abs/2411.15848}{arXiv:2411.15848}, Section 3.3.
+\bibitem{soft} R. Kobayashi and M. Barkeshli, \emph{Soft symmetries of topological orders}, \href{https://arxiv.org/abs/2501.03314}{arXiv:2501.03314}.
+\bibitem{kustin} A. R. Kustin, \emph{Canonical complexes associated to a matrix}, J. Algebra \textbf{460} (2016), 60--101, \href{https://arxiv.org/abs/1509.04367}{arXiv:1509.04367}.
+\bibitem{langer} A. Langer, \emph{Birational geometry of compactifications of Drinfeld half-spaces over a finite field}, Adv. Math. \textbf{345} (2019), 861--908, \href{https://arxiv.org/abs/1711.05281}{arXiv:1711.05281}.
+\bibitem{liu} Y. L. Liu, \emph{Abelian duality in topological field theory}, \href{https://arxiv.org/abs/2112.02199}{arXiv:2112.02199}.
+\bibitem{mw} J. McNamara and Z. Wang, \emph{Wormholes as red herrings: reflection positivity and the reconstruction of unitary quantum field theories}, \href{https://arxiv.org/abs/2607.01322}{arXiv:2607.01322}.
+\bibitem{roz} V. Rozhdestvenskii, \emph{A lower bound in the problem of realization of cycles}, \href{https://arxiv.org/abs/2303.10240}{arXiv:2303.10240}.
+\bibitem{stz} S. Saito, Y. Tachikawa and Y. Zhang, \emph{Bosonic SPT and invertible phases and its relation to Steenrod's problem}, \href{https://arxiv.org/abs/2607.14662v1}{arXiv:2607.14662v1}, Section 2.5.
+\bibitem{tach} Y. Tachikawa, \emph{On gauging finite subgroups}, \href{https://arxiv.org/abs/1712.09542}{arXiv:1712.09542}, Section 2.
+\bibitem{thom} R. Thom, \emph{Quelques propri\'et\'es globales des vari\'et\'es diff\'erentiables}, Comment. Math. Helv. \textbf{28} (1954), 17--86, Chapter III.
+\end{thebibliography}
+\end{document}

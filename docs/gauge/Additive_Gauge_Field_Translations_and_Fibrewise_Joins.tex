@@ -1,0 +1,423 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=1.04in,headheight=14pt,headsep=17pt]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Additive gauge field translations and fibrewise joins},pdfauthor={}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\imj}{\operatorname{im}}
+\newcommand{\Fib}{\operatorname{fib}}
+\newcommand{\Cof}{\operatorname{cofib}}
+\newcommand{\Qfld}{\mathcal Q}
+\allowdisplaybreaks\raggedbottom
+\setlength{\emergencystretch}{2em}
+\title[Additive translations and fibrewise joins]{Additive gauge field translations and fibrewise joins}
+\date{30 December 2026. Supplement to the revised preprint.}
+\thanks{AI-generated research manuscript under human research direction.
+No human author has accepted scholarly responsibility for this version.}
+\begin{document}
+\begin{abstract}
+We characterize the translations produced by a chain of additive
+operations that split over prescribed maps. The kernel of restriction
+to a fibrewise join gives the generated classes, while a homological
+pairing computes their action on ordinary states. Allowing a bounded
+range of coefficient complexes gives a single test for nontrivial
+action. This supplement uses a different supply of inputs from the
+coordinate operations of the accompanying paper.
+\end{abstract}
+\maketitle
+
+\section{Setup}
+This note supplements \cite{paper}, Sections~2 and 3. We use its
+split upper field with untwisted quantization. Let $B$ be connected
+and $\pi$-finite, $E$ a local system of finite abelian groups and
+$d\ge2$. Write $E^\vee$ for the Pontryagin dual system and put
+\[
+ O=H^d(B;E),\qquad D=H_d(B;E^\vee),\qquad O=D^\vee .
+\]
+The duality follows by dualizing the local chains. Over $f:M\to B$
+an upper field is a degree-$d$ cocycle in $f^*E$, with its gauge
+homotopies. A law $a\in O$ translates it by $f^*a$. The lower
+field is a trivialization of that class. On a closed oriented
+$(d+1)$-manifold the upper permutation moves a state precisely
+when $f^*a\ne0$ for some $f$. Indeed the zero flux is fixed by all
+background automorphisms, and a nonzero translation moves it out
+of its orbit. In this case the lower partition function decreases
+strictly from its value for the zero law. The empty fibre loses
+a positive summand and every nonempty fibre is a torsor for the
+same loop space over its background.
+
+For local systems of complexes with finite cohomology in each
+degree and no negative cohomology put
+$\Qfld_n(C)=\Omega^\infty(C[n])$, using the corresponding
+$H\mathbb Z$-modules, with $\pi_i=H^{n-i}(C)$ for $i\ge0$.
+A reading is a coherent section. An exact triangle
+$A\to F\to C\xrightarrow{\partial}A[1]$ presents a field of
+type $\Qfld_n(A)$ as an $F$-field and a path from its $C$-image
+to zero. A second such path differs by a loop of type
+$\Qfld_{n-1}(C)$. Exchanging the paths and reversing the loop
+sign gives the shear $(w,v)\mapsto(w+\partial v,v)$ up to the
+sign convention for $\partial$. This is the action of loops on
+a homotopy fibre. The commutator with translation by a reading $x$
+in the second field adds $\partial x$ in the first and restores
+the second field. The operation works with all initial values and
+with their homotopies.
+
+\section{Additive operations and prescribed splittings}\label{sec:hist}
+Here a restriction on linear maps replaces the coordinate rules.
+Fix a list of maps $p_i:Y_i\to B$ for $1\le i\le r\le d$ with
+nonempty $\pi$-finite homotopy fibres. They specify the changes
+of access on which a step must split. Let $j:Y_1*_B\cdots *_B Y_r\to B$
+be the fibrewise join (one factor means $p_1$). For any collection
+$\mathcal M$ of connected closed oriented $(d+1)$-manifolds put
+\[
+ L=\imj j_*\subseteq D,\qquad
+ P=\sum_{M\in\mathcal M,\, f:M\to B}
+           f_* H_d(M;f^*E^\vee)\ \subseteq D.
+\]
+Use pulled-back coefficients for $j_*$. These are defined before
+any return is evaluated. The join is an auxiliary homotopy colimit
+and need not be a finite gauge target.
+
+\begin{theorem}[Generation and detection]\label{main}
+Use the layered operations specified below with all
+degree-$(d-r)$ readings there. The image of the histories that
+restore the auxiliary fields and translate the output independently
+of them is $L^\perp$ in $O$. The group $G_{\mathcal M}$ of their
+distinct actions on the upper state spaces satisfies canonically
+\[
+ \boxed{\quad G_{\mathcal M}^{\vee}\ \simeq\
+                  P/(P\cap L).\quad}
+\]
+The labels of generated actions invisible on these spaces are
+$(P+L)^\perp$. A generated nonidentity action exists precisely when
+$P\not\subseteq L$. 
+The operation set can be enlarged to all adjacent connecting
+operations from locally split exact triangles as specified below
+without changing these answers. There is also a space-level
+classification of the normalized inputs and their trivializations.
+\end{theorem}
+
+The elementary operations act on the higher theory with auxiliary
+fields present. Their composite descends to an action on the
+original field system. The lower amplitudes detect that action.
+
+The physical kernel for a collection of slices is $P^\perp$ by
+\cite[Proposition 2.1]{paper} and duality on local chains. It remains
+to compute the image before taking this kernel.
+
+\subsection{Allowed operations}
+The input data for the additive construction are just $B,E,d$ and the
+maps $p_i$. Set $C_0=E$ and use the exact triangles
+\begin{equation}\label{tower}
+ C_{i-1}\xrightarrow{\eta_i} F_i=p_{i*}p_i^* C_{i-1}
+ \longrightarrow C_i \xrightarrow{\partial_i} C_{i-1}[1].
+\end{equation}
+The star on the right adjoint denotes homotopy right Kan extension.
+In a fibre, $F_i$ records coherent values over all lifts of that
+background to $Y_i$. The map $\eta_i$ uses a single value at all
+lifts. Evaluation at the chosen lift splits the unit after pullback
+to $Y_i$. The map on $H^0$ of each fibre is injective by nonemptiness.
+Consequently $C_i$ again has no negative cohomology. The cochain
+filtration over the fibre gives finite cohomology in each degree,
+using only finitely many finite coefficient groups per degree.
+These assertions also justify the use of unbounded cochain objects
+in a finite homotopy field theory.
+
+Have independent fields $w_i$ of types $\Qfld_{d-i}(C_i)$,
+$0\le i\le r$, with $w_0=q$. Permit the following.
+\begin{enumerate}
+\item Add or subtract a reading at the deepest register $w_r$.
+Allow every such reading. Equivalently,
+choose any generating set of $\pi_0$ of this lower reading space
+for the assertion on classes. The space-level assertion uses all
+readings and their homotopies.
+\item Reverse a register's sign. For two adjacent registers open
+the presentation of \eqref{tower} with two ordered trivializations,
+exchange them, and close the presentation. Use the same triangle
+in both directions. No arbitrary translation in the output degree
+is supplied.
+\end{enumerate}
+
+The exchange is exactly that of Section~1, with
+$n=d-i+1$. Its commutator with a translation one layer deeper
+adds the connecting image, restoring that layer. Iterate to
+realize every composite. Conversely start at all
+zero fields and expand a word by addition. Its constant output
+is a sum of composites through every layer. For the chain above
+the only route yields
+$\partial_1\cdots\partial_r x$, with the shifts understood.
+This is necessary for any return, since the zero fields are
+a section. It is sufficient by the explicit commutators.
+\subsection{Why the join computes the output}
+Put $I_p(C)=\Fib(C\to p_*p^* C)$. Exactness of the functors
+gives a natural identification
+\[
+ C_r[-r]\simeq I_{p_r}\cdots I_{p_1}(E)
+              \simeq\Fib(E\to j_*j^* E).
+\]
+To see the last step, form the $r$-cube whose term for $S$ is
+the system of cochains over the fibre product $\prod_{i\in S,B}Y_i$
+with coefficients pulled back from $E$. The empty term is $E$.
+Iterating right Kan extensions here computes cochains on products
+by iterated limits on each fibre. Taking the total fibre can be done
+one direction at a time because finite limits commute. Alternatively
+take the fibre from the empty term to the limit over the punctured
+cube. That limit computes cochains on the homotopy colimit of the
+nonempty products with their projections. This is the fibrewise
+join by the pushout construction of the join, iterated one factor
+at a time. In these identifications the map to $E$ is the composite
+of the shifted connecting maps, with a choice of ordering for signs.
+
+Taking sections after shift by $d$ and applying $\Omega^\infty$
+therefore identifies the space of deepest readings with
+\begin{equation}\label{norm}
+ \Fib_0\left(
+  \operatorname{Map}_B(B,K_B(E,d))
+  \longrightarrow\operatorname{Map}_B(Y_1*_B\cdots *_B Y_r,K_B(E,d))
+       \right).
+\end{equation}
+In particular the space of normalized inputs together with an
+identification of their output with a fixed law $a$ is the space
+of nullhomotopies of $j^*a$. If inhabited, its components are a
+torsor under $H^{d-1}(Y_1*_B\cdots *_B Y_r;j^*E)$ and its higher
+homotopy groups in degree $i>0$ are $H^{d-1-i}$ there. This is
+genuine higher information. For $B=*$ and one two-point access
+the output component is unique, but the specified fibre over zero
+has $\pi_{d-1}=E^2$. The space of inputs alone in this example
+has $\pi_{d-1}=E$. The difference records the choice of identification.
+
+On components, the generated subgroup is $\ker j^*=L^\perp$.
+The restriction of the perfect pairing to $L^\perp\times P$ has
+right radical $P\cap L$ and left radical $(P+L)^\perp$.
+Taking the nondegenerate quotient gives the asserted character
+group of physical returns.
+
+\subsection{Maximality and the restrictions on operations}
+Allow any collection of registers in each layer with reversible
+changes of coordinates and shears between distinct registers of
+that layer induced by derived coefficient maps.
+Permit adjacent triangles
+$A\to F\to C\to A[1]$ in the same coefficient domain whose
+first map has a specified retraction over $Y_i$ at that step.
+The only injections of readings remain at layer $r$. In unshifted
+output coordinates an adjacent contribution is a map
+$C[-1]\to A$ null after pullback to $Y_i$. For a map $T\to A$
+with this nullhomotopy, adjunction lifts it to $I_{p_i}(A)$.
+A composite of $r$ successive such maps factors through
+$I_{p_r}\cdots I_{p_1}(E)$. Indeed first lift the map closest
+to $E$, precompose its lift by the next map, and use that this
+composite still has the prescribed local nullhomotopy for the
+next access. Continue. Same-layer maps can be absorbed into the
+neighbouring contributions. Expanding the word as before proves
+the upper bound. The canonical chain \eqref{tower} attains it.
+This completes the proof of Theorem~\ref{main}.
+
+With independently callable selected lower readings and edges, sum their actual
+path images. Elementary additions along edges with distinct source
+and target realize every such path by the commutator calculation.
+If a layer has no path to the output, saturation under these
+operations cannot repair that absence. The theorem concerns
+additive operations with the displayed typing. Inserting a
+nonlinear coupling or allowing a direct arbitrary translation
+in a shallower register changes the problem.
+
+The join restriction is the familiar construction behind sectional
+category weight and the iteration of fibres is related to
+Adams filtrations \cite{fg,mnn}. The operational content is the
+two-way realization by the exchanges above and the subsequent
+comparison with physical visibility.
+
+\subsection{How much has been encoded in the constants?}
+If the accesses over $BG$ are $d$ nonempty finite $G$-sets
+$S_i$, fix a finite coefficient ring $k=\mathbb Z/N$ and use
+$kG$-modules. Put
+\[
+ I_i=\ker(k[S_i]\to k),\qquad W=I_1\otimes_k\cdots\otimes_k I_d .
+\]
+Restriction of functions to the augmentation kernel gives
+$C_i=\operatorname{Hom}_k(I_i,C_{i-1})$. Indeed the augmentation
+is split over $k$, and the functions in the kernel of restriction
+are the constants. The final readings for output $E$ therefore
+form $\operatorname{Hom}_{kG}(W,E)$.
+
+For $S_i=G$, these are precisely the normalized group cocycles,
+including coboundaries. In homogeneous normalized bar degree $j$
+use the change of basis
+\[
+ (g_0,\ldots,g_j)\longmapsto
+ [g_0]\otimes([g_1]-[g_0])\otimes\cdots\otimes([g_j]-[g_{j-1}]).
+\]
+Here the leading factor is the free regular module and the
+whole tensor carries the diagonal action. For each preceding letter the nonzero differences form a basis.
+The alternating deletion differential telescopes to augmentation
+of the first factor and inclusion of the next augmentation ideal.
+Writing $I$ for the regular augmentation ideal, the kernel of that
+boundary is the image of the next one, with first factor in $I$. Hence cocycles
+factor through $I^{\otimes d}$. This is the classical resolution behind
+universality of the Berstein--Schwarz class \cite{dr}.
+There is no general reduction in information content.
+\subsection{One universal physical test for a diagram of accesses}
+We now vary the field coefficients, keeping the accesses and the
+dimension fixed.
+Work over $k=\mathbb Z/N$ with $N>1$. Allow local systems of
+$k$-complexes $E$ with finite cohomology supported in $[0,d-r]$.
+Their fields are the spaces $\Qfld_d(E)$, and a lower field
+trivializes the law as before. This range ensures that even the
+lowest homotopy degree of the upper field is positive. Write
+$[\, ,\,]_B$ for derived maps up to homotopy over $B$.
+
+Write $D_i$ for the local system of chains of the homotopy fibres
+of $p_i$ over $k$, and $D_j$ for that of the join map $j$ (the
+subscript $j$ here names the map). Use homological truncations
+$\tau^{\rm hom}_{\le b}$, so that a shift $[1]$ raises homological
+degree by one. Put
+\[
+ W_i=\Fib(D_i\to k),\qquad W=W_1\otimes_k^{\mathbf L}\cdots
+       \otimes_k^{\mathbf L} W_r,\qquad
+ T=\tau^{\rm hom}_{\le d}(W[r]),\qquad E_* = T[-d].
+\]
+The following test uses just the canonical projection of complexes
+at the deepest register. The action being tested lives in the
+theory with coefficient $E_*$, which is determined by the access
+data.
+
+\begin{theorem}[Universal test for physical generation]\label{univ}
+There is a canonical law $u:k\to T$ implemented by one deepest
+reading and the reversible exchanges. Every law generated with all deepest inputs
+for every $E$ in the stated range is a postcomposition
+$k\xrightarrow{u}T\to E[d]$, and every such postcomposition is
+generated. The normalized input space for $E$ is naturally the
+mapping space from $T$ to $E[d]$ over $B$. For a closed oriented
+slice $M$ the following are equivalent.
+\begin{enumerate}
+\item Some generated law with some allowed coefficient moves an
+ordinary upper state on $M$.
+\item The single return for $u$ moves a state on $M$, equivalently
+its lower partition function has a strict gap there.
+\item For some $f:M\to B$, the augmentation
+$\tau^{\rm hom}_{\le d-1}f^*D_j\to k$ has no section in the
+derived category of local systems on $M$.
+\end{enumerate}
+The test for splitting uses the chains of the accesses alone.
+No section of the original map of spaces is required.
+\end{theorem}
+\begin{proof}
+All tensor products in the proof are derived. Each $W_i$ is
+connective in homology by nonemptiness. Its groups are finite
+in each degree, and the same holds for $W$ by finite-type free
+chain models in nonnegative degrees. In particular $E_*$ has
+the stipulated cohomological amplitude. Fibrewise cochains are
+internal derived Hom from chains, so \eqref{tower} identifies
+$C_i$ with $\underline{\operatorname{Hom}}_k(W_i,C_{i-1})$.
+Thus the deepest readings are maps $W[r]\to E[d]$.
+The cubical chains of the products of fibres are tensor products
+by Eilenberg--Zilber. Taking the total cofiber of the cube with
+arrows toward the empty product gives
+\[
+ \Cof(D_j\to k)\simeq
+ \bigotimes_i\Cof(D_i\to k)\simeq W[r].
+\]
+Indeed chains preserve homotopy colimits, and taking a cofiber
+in one direction tensors in that direction's cofiber. The map
+from the empty term $k$ is the product of the cofiber maps.
+By adjunction it induces exactly the iterated connecting operation,
+fixing signs by the chosen order.
+
+Since $E[d]$ is homologically at most $d$, maps to it factor
+through $T$ with contractible space of such factorizations by
+truncation adjunction, also for the full mapping space. Choose
+the canonical projection $W[r]\to T$ as the only input for $E_*$.
+Its output is $u$, the map $k\to W[r]\to T$. This proves the
+universality assertion. Other coefficient maps describe possible
+outputs, and need not be issued as operations on the universal
+theory.
+
+The fibre of $u$ identifies with $\tau^{\rm hom}_{\le d-1}D_j$.
+In fact the induced map from $D_j$ to the fibre is an isomorphism
+on homology through $d-1$ by the two fibre sequences and the
+truncation, and the target has no higher groups. Pullback commutes
+with these constructions. The exact mapping sequence out of $k$
+says $f^*u=0$ exactly when the displayed augmentation admits a
+section. A zero pullback stays zero under every postcomposition.
+Finally the field argument in Section~1 uses only the split zero
+orbit and positive homotopy weights of nonempty fibres. These
+still hold for the finite spaces of sections here, with groups
+given by hypercohomology. This proves all equivalences.
+\end{proof}
+
+For $r=d$ the test uses only an ordinary module, the tensor of
+the augmentation kernels on the component sets of the access
+fibres. For $r<d$ restricting the quantifier to ordinary
+coefficients can change the answer. Take $r=1$, $d=2$, the regular
+access over $BC_p$, $k=\mathbb F_p$ and $M=S^1\times S^2$.
+Every background factors through the circle, so all ordinary
+degree-two laws vanish there, even with monodromy. For a generating
+circle holonomy, however, the augmentation of the regular
+permutation module has no invariant section in characteristic
+$p$. The universal field has a visible degree-one translation.
+This also illustrates why a single test for varying coefficients
+cannot replace the earlier calculation for a specified physical
+theory. No resource bound on the universal complex is claimed.
+
+\subsection{Subgroup access}
+In the notation of \cite[Section 3]{paper}, we can now compare
+the two operation sets. Take a finite $G$ with elementary abelian
+Sylow $p$-subgroup $V$ for $p$ odd, $E=k=\mathbb F_p$ and $B=BG$.
+Measure $\dim W$ over $k$ for $W\le V$. The test indexed by $t\ge1$
+multiplies a label by the product of $t-1$ new degree-one classes
+on independent cyclic factors, and tests states in dimension $d+t$.
+On $BV$ the exterior degree counts the degree-one generators in
+the exterior-polynomial expansion. Here the readings are
+unrestricted at the deepest layer.
+\begin{corollary}[Generation equals a visibility kernel]\label{cut}
+On the subspace $O_s$ of classes pure of exterior degree $s$ after
+restriction, put $K_c=\ker(O_s\to\prod_{\dim W\le c}H^d(BW;k))$.
+Use as single access the disjoint union of those $BW\to BG$.
+The generated labels in $O_s$ are exactly $K_c$.
+The labels invisible at test $t$ in $O_s$ are exactly $K_{s+t}$.
+Consequently the physical image of those generated labels after
+coupling is
+\[
+ K_c/K_{\max(c,s+t)}.
+\]
+At $c=s+t$ the entire invisible sector admits an independent
+construction as the generated sector of the specified additive operations.
+\end{corollary}
+\begin{proof}
+The access is a finite covering up to homotopy. Apply
+Theorem~\ref{main} and \cite[Theorem 3.1]{paper} and use nesting.
+To implement the coupled labels, pull the access back along the
+projection to $BG$ and multiply its lower readings by the external
+product of the $z_i$. The connecting map commutes with the right
+product by the cochain differential rule. Equivalently, restriction
+of the product vanishes and the one-step theorem applies again.
+The quotient concerns the coupled image of the specified old
+labels, without counting other new inputs. For elementary abelian
+$V$ the access kernel also splits by exterior degree.
+\end{proof}
+
+
+\section*{Provenance}
+This is an AI-generated research manuscript. ChatGPT carried out the
+mathematical development, calculations and writing under human
+research direction, drawing on earlier private work of the same
+programme. No human author has accepted scholarly responsibility
+for this version.
+
+
+\sloppy
+\begin{thebibliography}{99}\raggedright
+
+\bibitem{paper} \emph{Generation and invisibility of finite gauge field translations}, accompanying preprint, version 2, 30 December 2026.
+\bibitem{dr} A. Dranishnikov and Y. Rudyak, \emph{On the Berstein--Svarc theorem in dimension 2}, \href{https://arxiv.org/abs/0712.2087}{arXiv:0712.2087}, Section 3.
+\bibitem{fg} A. Espinosa Baro, M. Farber, S. Mescher and J. Oprea, \emph{Sequential topological complexity of aspherical spaces and sectional categories of subgroup inclusions}, \href{https://arxiv.org/abs/2312.01124}{arXiv:2312.01124}, Sections 2 and 6.
+\bibitem{mnn} A. Mathew, N. Naumann and J. Noel, \emph{Nilpotence and descent in equivariant stable homotopy theory}, \href{https://arxiv.org/abs/1507.06869}{arXiv:1507.06869}.
+\end{thebibliography}
+\end{document}

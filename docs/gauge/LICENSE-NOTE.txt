@@ -1,0 +1,9 @@
+Generation and Invisibility of Finite Gauge Field Translations
+Supplement · Additive Gauge Field Translations and Fibrewise Joins
+Version 2 — 30 December 2026 (first public issue)
+
+Both manuscripts (PDF and LaTeX source) are distributed under Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+Give the title, credit the contributions below, link to the licence and indicate changes.
+Davide Bellucci contributed conceptual ideas and directed the research. ChatGPT (OpenAI) developed the mathematics and wrote the text.
+No separate software licence is asserted for accompanying code or data.

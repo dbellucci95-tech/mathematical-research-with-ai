@@ -2,9 +2,23 @@
 
 [Preprint archive](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/) · [SHA-256 checksums](SHA256SUMS) · [Historical v1.0](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/cb7cf58461d2dae83e4469ea73dc89f86e450fa5) · [Historical v1.1](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/41c4eac815b9299f50b89828a88431062006df34) · [Revision history](CHANGELOG.md)
 
-Nine standalone AI-generated mathematical research notes, open for independent specialist scrutiny. The current editions and the [revision history](CHANGELOG.md) distinguish manuscript changes from updates to reproducibility materials. Earlier downloads remain available at their original URLs. [Snapshot before the 29 December revisions](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/c5530494412448d71fc57649e55c483f4157a678).
+Ten standalone AI-generated mathematical research notes, open for independent specialist scrutiny. The current editions and the [revision history](CHANGELOG.md) distinguish manuscript changes from updates to reproducibility materials. Earlier downloads remain available at their original URLs. [Snapshot before the 29 December revisions](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/c5530494412448d71fc57649e55c483f4157a678).
 
 Citations begin with the paper title. Davide Bellucci’s conceptual and research-direction contributions are credited individually. ChatGPT (OpenAI) developed the mathematical arguments and manuscripts. Bellucci has not independently verified the technical proofs and does not assume scholarly responsibility for their correctness. The current contribution statements supersede previous bylines, including the former Ising byline. No independent peer review or definitive priority certification is claimed.
+
+## Generation and Invisibility of Finite Gauge Field Translations
+
+**AI-generated research note · Version 2 · 20 pages** (first publicly issued 30 December 2026). The accompanying supplement, *Additive Gauge Field Translations and Fibrewise Joins*, has 5 pages.
+
+A nonzero gauge field translation can fix every state on every closed oriented spatial slice. Theorems 1.1 and 6.1 determine when adding marked fields forces detection despite unknown corrections, and how the minimum first Betti number changes as more fields are fixed in advance. Theorem 6.2 gives sharp weight thresholds for restoring invisibility. The comparison concerns ordinary untwisted states in a changed field system and dimension.
+
+[PDF](docs/gauge/Generation_and_Invisibility_of_Finite_Gauge_Field_Translations_v2.pdf) · [LaTeX](docs/gauge/Generation_and_Invisibility_of_Finite_Gauge_Field_Translations_v2.tex) · [Reading guide](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/gauge/) · [Supplement PDF](docs/gauge/Additive_Gauge_Field_Translations_and_Fibrewise_Joins.pdf) · [Supplement LaTeX](docs/gauge/Additive_Gauge_Field_Translations_and_Fibrewise_Joins.tex) · [BibTeX](docs/gauge/citation.bib) · [Complete release](docs/gauge/Higher_Gauge_Translations_Preprint_v2.zip) · [Finite checks](docs/gauge/README.md) · [Checksums](docs/gauge/SHA256SUMS.txt) · [Licence](docs/gauge/LICENSE-NOTE.txt)
+
+**Conceptual contribution and research direction.** Davide Bellucci directed the search for higher dualities and posed the question of which intrinsically generated reversible operations have observable physical effects.
+
+**Technical development and writing.** ChatGPT (OpenAI) developed the mathematical arguments, carried out the literature comparison and finite computations, and drafted and revised both manuscripts.
+
+Bellucci has not independently verified the technical proofs and does not assume scholarly responsibility for their correctness. No human author has accepted scholarly responsibility for this version. Neither manuscript has been independently peer reviewed. Independent specialist scrutiny is invited.
 
 ## The Cost of Local Calibration in Quantum Walks with Dark Momenta
 

@@ -1,3 +1,7 @@
+# Finite gauge field translations · 30 December 2026
+
+[Generation and Invisibility of Finite Gauge Field Translations](docs/gauge/) first appears publicly as version 2 with the supplement [Additive Gauge Field Translations and Fibrewise Joins](docs/gauge/Additive_Gauge_Field_Translations_and_Fibrewise_Joins.pdf). The [release archive](docs/gauge/Higher_Gauge_Translations_Preprint_v2.zip) contains both PDFs, LaTeX sources, build instructions, nine finite checks and their reference logs. The earlier working draft was private.
+
 # Lean supplement to the graph paper · 30 December 2026
 
 [Extension preservation, v1.3](docs/graphs/) now has a [Lean companion](formalizations/graphs/v1.3/) and a [source archive](docs/graphs/Extension_preservation_v1.3_Lean.zip). The supplement includes a statement map, build instructions and reproducibility checks. The manuscript, citation, earlier downloads and licence terms are unchanged. Independent specialist review remains open.
