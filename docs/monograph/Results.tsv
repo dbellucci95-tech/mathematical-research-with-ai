@@ -1,0 +1,174 @@
+Number	Result	Printed page	PDF page
+3.1	Sequential Support	15	23
+3.11	Periodic stabilization with parameters	24	32
+3.15	Finite control by simple cycles	26	34
+4.1	Separation of predicates	29	37
+4.4	Uniform factorization	30	38
+5.2	Synthetic Universal Recovery	37	45
+5.3	The intrinsic domain, in both directions	38	46
+5.5	The relative domain for cuts	41	49
+5.6	Coherent support by dimension	42	50
+5.7	A nonzero effect of a relation	43	51
+5.8	Recovery on a doubling telescope	44	52
+5.9	Gluing with a specified alignment	45	53
+5.10	Two cones and the gluing obstruction	46	54
+6.1	Largest admissible family	47	55
+6.2	Convergence and codensity	48	56
+6.3	Sharp boundedness of deletions	48	56
+6.4	Universal erasure	49	57
+6.5	Directed precisions	50	58
+6.6	Realization of erasure ideals	51	59
+6.7	All proper erasure ideals	51	59
+6.8	Presentable realization	51	59
+6.9	Exact order obstruction	51	59
+6.10	Independence of convergence and codensity	51	59
+6.13	Reduction to terminal attachments	53	61
+6.15	Finitely many dominating precisions	54	62
+6.17	Suspension and descent for all families	56	64
+6.20	Selection by connectivity	58	66
+6.21	Recognition from the zero record	59	67
+7.1	Compact detection of recovery	61	69
+7.4	Recovery from kernels	63	71
+7.5	Essential observations	63	71
+7.6	Erasure or Convergence	64	72
+7.7	Postnikov profiles	65	73
+7.10	Recovery and synchronization	67	75
+8.1	Universal interchange	70	78
+8.2	Detection by inverse sequences	71	79
+8.3	Uniform finite comparison	72	80
+8.4	Recovery by coherent evaluation	74	82
+8.5	Intrinsic evaluation category	74	82
+8.6	Recovery when cuts are unknown	75	83
+8.7	Locus for a fixed shape	75	83
+8.8	Bounded mapping-space interchange	76	84
+8.9	Automatic native composition	77	85
+8.10	Transport along full embeddings	77	85
+9.1	Joint realization of independent data	78	86
+9.3	Local convergence topology	79	87
+9.4	Conservativity after erasure	79	87
+9.5	Joint classification on grids	80	88
+9.7	Uniformity on compact probes	80	88
+9.8	Exact reduction	80	88
+9.9	Range of connective profiles	81	89
+9.11	Minimum number of factors	82	90
+9.14	Sequential rigidity	84	92
+9.16	Local detection	85	93
+9.18	Compact stable classification	86	94
+10.4	Independent topos observations	91	99
+10.7	Restricted Yoneda by finite cubes	92	100
+10.8	Highly connected targets in spaces	92	100
+10.9	Internal Postnikov convergence	93	101
+10.10	Codensity computes arity completion	93	101
+10.11	Exact growth test for operadic coefficients	94	102
+10.12	Algebraic domain	94	102
+10.13	Natural operations and formal series	95	103
+10.14	Coherent monad comparison	95	103
+10.15	Mutual receiver test	96	104
+10.16	Receiver criterion	96	104
+10.17	Canonical arity monad	98	106
+10.18	Second completion and observation	98	106
+10.19	First-stage idempotence test	99	107
+10.20	Free associative classification	99	107
+10.21	Finite derived generators	100	108
+10.22	Initial change of recovery output	100	108
+10.23	Recognition on a tail	101	109
+10.24	Two initial monads	102	110
+11.1	Generation by single triangles	104	112
+11.5	Determination by a family of probes	107	115
+11.6	Three least permissions for one device	108	116
+11.7	Simultaneous finite representatives	108	116
+11.8	Higher Generation	111	119
+11.9	References from crossing arrows	112	120
+11.11	Uniform parameter transport	114	122
+11.12	A defect in degree minus one	115	123
+12.1	Composition and assembly of words	117	125
+12.5	Comparison with simultaneous observation	122	130
+12.6	Composition of generated rules	123	131
+13.1	Factorization through an observed rule	126	134
+13.2	Finite blocks for admissibility and substitution	127	135
+13.3	Substitution in pointed spaces	128	136
+13.4	A countable test in spaces	129	137
+13.6	Uniform depth	132	140
+13.10	Variable operations and witnesses	135	143
+13.11	Sharp assembly	136	144
+13.12	Frobenius depth by substitution	139	147
+13.13	Category of finite approximations	139	147
+13.14	Higher substitution in group homology	140	148
+13.16	Generation by local data	142	150
+13.17	Prescribed generators	142	150
+13.18	A relation invisible at finite arity	143	151
+14.1	Tail test on acyclic arities	145	153
+14.2	Suspension and deletion at a single height	146	154
+14.3	One probe and two families of inputs	146	154
+14.6	The residue field test	147	155
+14.7	Unbounded Postnikov operations	149	157
+14.11	Support and exact specialization	151	159
+14.12	Sharp domain for modules	152	160
+14.14	Scalar transport and the relative error	152	160
+14.15	One module detects idempotence	153	161
+14.16	Positive generators and idempotence	154	162
+15.2	Universal substitution for tensor operations	166	174
+15.5	Finite evaluations	169	177
+15.12	Two tests for ordinary shapes	174	182
+15.14	Substitution with all exact parameters	177	185
+14.19	The connective fibre of completion	157	165
+14.20	Compact tests and generation	159	167
+14.24	Iteration on closed sets	163	171
+14.21	Symmetry and the size of an issuing face	161	169
+14.22	Autonomy for translations	162	170
+16.1	Assembly by strict descent of supports	179	187
+16.3	Selection of recovery tests	180	188
+17.1	Resolution by weak reflections	189	197
+17.2	Recognition	189	197
+17.12	Recognition of local recoveries	198	206
+17.15	Relative extension along a prescribed diagram	200	208
+17.16	Components missed by the given diagram	201	209
+18.2	Image and ambiguity of a controller	205	213
+18.4	Least number of control states	206	214
+18.5	Indexed terminal presentations	207	215
+18.6	Transport along pairs	208	216
+18.8	Issuance, relations and the obstruction in degree two	210	218
+19.9	Relative law reconstruction	221	229
+19.11	Compulsory and inadmissible experiments	223	231
+20.2	Competitors and realization	227	235
+20.4	Least terminal-dense language	229	237
+20.9	Terminality of dense families	234	242
+21.10	Cuts of a history	247	255
+21.13	Stabilization of relations on a tail	249	257
+22.2	Autonomous trajectories	252	260
+22.5	Return of a command with its comparison	255	263
+22.6	Admissibility on diagram objects	256	264
+22.7	Equivariant rules and homotopy fixed points	256	264
+22.8	An unbounded effect under return	257	265
+22.9	Transport of issued rules	259	267
+22.10	A single private test	260	268
+22.11	Returned commands on permuted wires	261	269
+22.12	Lifting through a return	263	271
+23.3	Recovering law arities	268	276
+23.8	Visible laws and completed contexts	271	279
+23.12	Recovery from visible laws	274	282
+23.13	Detection by splitting requests	274	282
+23.18	Indexed Morita classification under C1–C4	281	289
+23.19	Classification of equivariant clocks	284	292
+23.20	Implementations of group extensions	287	295
+23.21	Full selection for finite families	289	297
+C.1	Uniform comparison under change of shape	312	320
+C.11	Which cuts preserve the test on classes?	318	326
+C.13	Generation with a prescribed projection	320	328
+C.18	Countable cofinality and the stage predicate	323	331
+C.19	Compact transition images	324	332
+C.24	Sharp dimension threshold	327	335
+C.27	Unbounded omission and the zero test	329	337
+D.1	Coherent supports on a general index	340	348
+D.2	Optimal repair of finite histories	342	350
+D.3	Free completions without finite delay	344	352
+D.4	A fixed finite set of summands	346	354
+D.5	Capacity of each comparison edge	348	356
+E.1	The second additive obstruction	351	359
+E.5	Torsion-free reflection	353	361
+E.8	Local depth for additive comparisons	355	363
+F.4	Joint and separate detection	359	367
+F.5	Full sieves in a complete tower	360	368
+F.8	The complete tower of cubes	363	371
+F.9	Recovery without interchange	364	372
+F.12	Interchange in admissible systems	365	373

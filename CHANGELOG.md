@@ -1,3 +1,7 @@
+# Generativity and Higher Geometry · 30 December 2026
+
+First public issue of the [research monograph](docs/monograph/), preliminary edition v1.0. The deposit includes the [PDF](docs/monograph/Generativity_and_Higher_Geometry_v1.0.pdf), LaTeX source, title-first citation, selected results with printed and PDF page numbers, distribution note, build instructions and checksums. The guide identifies the hypotheses of the recovery and classification claims. Existing papers and their download paths remain unchanged.
+
 # Finite gauge field translations · 30 December 2026
 
 [Generation and Invisibility of Finite Gauge Field Translations](docs/gauge/) first appears publicly as version 2 with the supplement [Additive Gauge Field Translations and Fibrewise Joins](docs/gauge/Additive_Gauge_Field_Translations_and_Fibrewise_Joins.pdf). The [release archive](docs/gauge/Higher_Gauge_Translations_Preprint_v2.zip) contains both PDFs, LaTeX sources, build instructions, nine finite checks and their reference logs. The earlier working draft was private.

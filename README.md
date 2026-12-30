@@ -2,9 +2,23 @@
 
 [Preprint archive](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/) · [SHA-256 checksums](SHA256SUMS) · [Historical v1.0](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/cb7cf58461d2dae83e4469ea73dc89f86e450fa5) · [Historical v1.1](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/41c4eac815b9299f50b89828a88431062006df34) · [Revision history](CHANGELOG.md)
 
-Ten standalone AI-generated mathematical research notes, open for independent specialist scrutiny. The current editions and the [revision history](CHANGELOG.md) distinguish manuscript changes from updates to reproducibility materials. Earlier downloads remain available at their original URLs. [Snapshot before the 29 December revisions](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/c5530494412448d71fc57649e55c483f4157a678).
+A [research monograph](docs/monograph/) and ten standalone research notes generated with AI, open for independent specialist scrutiny. The current editions and the [revision history](CHANGELOG.md) distinguish manuscript changes from updates to reproducibility materials. Earlier downloads remain available at their original URLs. [Snapshot before the 29 December revisions](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/c5530494412448d71fc57649e55c483f4157a678).
 
-Citations begin with the paper title. Davide Bellucci’s conceptual and research-direction contributions are credited individually. ChatGPT (OpenAI) developed the mathematical arguments and manuscripts. Bellucci has not independently verified the technical proofs and does not assume scholarly responsibility for their correctness. The current contribution statements supersede previous bylines, including the former Ising byline. No independent peer review or definitive priority certification is claimed.
+Citations begin with the title of the work. Davide Bellucci’s conceptual and research-direction contributions are credited individually. ChatGPT (OpenAI) developed the mathematical arguments and manuscripts. Bellucci has not independently verified the technical proofs and does not assume scholarly responsibility for their correctness. The current contribution statements supersede previous bylines, including the former Ising byline. No independent peer review or definitive priority certification is claimed.
+
+## Generativity and Higher Geometry
+
+*Generation, Obstruction and Autonomous Reconstruction*
+
+**Research monograph · Preliminary edition v1.0 · 386 pages · 30 December 2026**
+
+What can an operation do on a record whose entries disagree if its effect on genuine inputs is fixed? Synthetic Universal Recovery (Theorem 5.2) computes the space of extensions with their prescribed comparisons. The book also asks which tests suffice and which rules a given system can realize. The last part studies what survives a change of context.
+
+[PDF](docs/monograph/Generativity_and_Higher_Geometry_v1.0.pdf) · [Reading guide](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/monograph/) · [Search results by theorem number](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/monograph/results/) · [LaTeX](docs/monograph/Generativity_and_Higher_Geometry_v1.0.tex) · [BibTeX](docs/monograph/citation.bib) · [Release ZIP](docs/monograph/Generativity_and_Higher_Geometry_v1.0_Release.zip) · [Checksums](docs/monograph/SHA256SUMS.txt)
+
+Davide Bellucci initiated the questions about internal indiscernibility, reconstructible observers and generative saturation. He proposed studying observer dynamics together with changes in generative power and directed the research. ChatGPT (OpenAI) developed the mathematical arguments, drafted the proofs, performed internal checks and wrote the book. See the [scope, contribution statement and instructions for review](docs/monograph/README.md).
+
+---
 
 ## Generation and Invisibility of Finite Gauge Field Translations
 
@@ -154,7 +168,7 @@ Bellucci has not independently verified the technical proofs and does not assume
 
 ## Reporting corrections
 
-Open an issue specifying the paper, version, page and statement or equation number. Identify the disputed step and include a counterexample, calculation or proposed correction. For a computational discrepancy include the command, input and observed output. The finite computations are not proofs of the universal statements.
+Open an issue specifying the work, version, page and statement or equation number. Identify the disputed step and include a counterexample, calculation or proposed correction. For a computational discrepancy include the command, input and observed output. The finite computations are not proofs of the universal statements.
 
 ## Distribution
 
