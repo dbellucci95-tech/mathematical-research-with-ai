@@ -1,3 +1,7 @@
+# One-relator monoids · 31 December 2026
+
+[Compression and two-sided homological finiteness of one-relator monoids](docs/monoids/) is available in version 1.5, dated 30 December. The [Lean guide](formalizations/monoids/v1.5/GUIDE.md) distinguishes Theorem 1 on the regular integral bimodule from the broader family and topological results. Versions 1.2 and 1.3 remain accessible at their previous paths. Independent specialist review remains outstanding.
+
 # Generativity and Higher Geometry · 30 December 2026
 
 First public issue of the [research monograph](docs/monograph/), preliminary edition v1.0. The deposit includes the [PDF](docs/monograph/Generativity_and_Higher_Geometry_v1.0.pdf), LaTeX source, title-first citation, selected results with printed and PDF page numbers, distribution note, build instructions and checksums. The guide identifies the hypotheses of the recovery and classification claims. Existing papers and their download paths remain unchanged.

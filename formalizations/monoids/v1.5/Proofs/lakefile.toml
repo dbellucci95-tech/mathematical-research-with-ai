@@ -1,0 +1,5 @@
+name = "MonoidProofs"
+version = "0.1.0"
+defaultTargets = ["MonoidPaper"]
+[[lean_lib]]
+name = "MonoidPaper"

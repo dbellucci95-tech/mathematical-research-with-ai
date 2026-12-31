@@ -96,17 +96,19 @@ Bellucci has not independently verified the technical proofs and does not assume
 
 ## Compression and two-sided homological finiteness of one-relator monoids
 
-**AI-generated research note · Version 1.3 · 7 pages** · 29 December 2026 (first issued 20 December 2026).
+**AI-generated research note · Version 1.5 · 12 pages** · 30 December 2026 (first issued 20 December 2026).
 
-Theorem 1 proposes two-sided homological finiteness for every one-relator monoid on a finite alphabet. The main steps are the comparison of conormal modules in Proposition 6 and the proof for the two outer ideals in Lemma 7. The [Python checks](checks/monoid/) cover specified finite degrees.
+Theorem 1 gives type bi-FP∞ for all one-relator monoids on finite alphabets. The argument includes a signed-path proof for the incompressible case and an ordered action for primitive roots. The [finite examples](checks/monoid/) illustrate the role of balancing.
 
-[PDF](docs/monoids/One_relator_monoids_v1.3.pdf) · [LaTeX](docs/monoids/One_relator_monoids_v1.3.tex) · [Reading guide](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/monoids/) · [BibTeX](docs/monoids/citation.bib) · [Complete release](docs/monoids/One_relator_monoids_v1.3_Release.zip) · [Checksums](docs/monoids/SHA256SUMS.txt) · [Licence](docs/monoids/LICENSE-NOTE.txt) · [Historical v1.0](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/cb7cf58461d2dae83e4469ea73dc89f86e450fa5/docs/monoids) · [Historical v1.1](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/41c4eac815b9299f50b89828a88431062006df34/docs/monoids) · [Previous PDF](docs/monoids/One_relator_monoids_v1.2.pdf) · [Previous ZIP](docs/monoids/One_relator_monoids_v1.2_Release.zip)
+The [Lean companion](formalizations/monoids/v1.5/) proves Theorem 1 for every pair of words, including empty and equal words. It gives a single compatible free resolution. The proof uses a shortest seal and one relation. The general comparison for finite families with arbitrary seals, its converse in that generality and the topological construction in Corollary 9 remain outside the completed formalization.
+
+[Lean source ZIP](docs/monoids/One_relator_monoids_v1.5_Lean.zip) · [Statement guide](formalizations/monoids/v1.5/GUIDE.md) · [PDF](docs/monoids/One_relator_monoids_v1.5.pdf) · [LaTeX](docs/monoids/One_relator_monoids_v1.5.tex) · [Reading guide](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/monoids/) · [BibTeX](docs/monoids/citation.bib) · [Complete release](docs/monoids/One_relator_monoids_v1.5_Release.zip) · [Checksums](docs/monoids/SHA256SUMS.txt) · [Licence](docs/monoids/LICENSE-NOTE.txt) · [Historical v1.0](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/cb7cf58461d2dae83e4469ea73dc89f86e450fa5/docs/monoids) · [Historical v1.1](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/41c4eac815b9299f50b89828a88431062006df34/docs/monoids) · [v1.2 PDF](docs/monoids/One_relator_monoids_v1.2.pdf) · [v1.2 ZIP](docs/monoids/One_relator_monoids_v1.2_Release.zip) · [v1.3 PDF](docs/monoids/One_relator_monoids_v1.3.pdf) · [v1.3 ZIP](docs/monoids/One_relator_monoids_v1.3_Release.zip)
 
 **Conceptual contribution and research direction.** Davide Bellucci initiated the investigation of two-sided homological finiteness and requested separate examination of both arguments for the unbordered case.
 
-**Technical development and writing.** ChatGPT (OpenAI), an AI system, developed the compression and finiteness arguments, finite checks and manuscript.
+**Technical development and writing.** ChatGPT (OpenAI), an AI system, developed the compression and finiteness arguments, finite checks, Lean formalization and manuscript.
 
-Bellucci has not independently verified the technical proofs and does not assume scholarly responsibility for their correctness. This is an AI-generated research note, not a conventional human-authored or independently peer-reviewed article. Independent mathematical scrutiny is invited. The stated results stand or fall with the written mathematical proofs, not the finite checks. The two-sided finiteness claim and compression argument are especially in need of specialist verification.
+Bellucci has not independently verified the technical proofs and does not assume scholarly responsibility for their correctness. This is an AI-generated research note, not a conventional human-authored or independently peer-reviewed article. Independent mathematical scrutiny is invited. Specialist scrutiny of the shortest-seal comparison and the ordered action in Proposition 14 is welcome.
 
 ## A Galois Correspondence for Finite Higher Local Systems
 

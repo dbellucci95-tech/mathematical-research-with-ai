@@ -1,0 +1,24 @@
+import MonoidVIDirect
+open Integral
+universe u
+-- the two structural comparisons have different types
+example : SidesObligation.{u} := Chart.middle
+-- replacing the middle comparison with a side witness
+example : MiddleObligation.{u} := Chart.sides
+-- attempting to trade the two different base obligations
+example : SpecialBord.{u} := incBord_closed
+-- hiding the outstanding input
+example : Mono.Goal.{u} ∧ Main.{u} := last_base
+-- hiding the order construction
+example : Mono.Goal.{u} ∧ Main.{u} := ordered_suffices
+-- claiming the first sufficient tests cover all roots
+example : ¬NewSpecial BaseTests.relA [] := BaseTests.remaining_live.2.2
+
+-- omission A, sides
+example : Mono.Goal.{u} ∧ Main.{u} := fun a : SidesObligation.{u} => Integral.combined a Chart.middle special_closed incBord_closed
+-- omission B, middle
+example : Mono.Goal.{u} ∧ Main.{u} := fun b : MiddleObligation.{u} => Integral.combined Chart.sides b special_closed incBord_closed
+-- omission C, special
+example : Mono.Goal.{u} ∧ Main.{u} := fun c : SpecialBord.{u} => Integral.combined Chart.sides Chart.middle c incBord_closed
+-- omission D, incompressible
+example : Mono.Goal.{u} ∧ Main.{u} := fun d : IncBord.{u} => Integral.combined Chart.sides Chart.middle special_closed d
