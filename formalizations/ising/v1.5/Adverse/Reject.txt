@@ -1,0 +1,28 @@
+import VIRanks
+namespace Kinetic.Uniform.Grid.Fast.VI
+open Sample
+set_option maxHeartbeats 6000000
+set_option maxRecDepth 8192
+-- base entry
+example : (qBase false .A).read 0 0 = rd (qOA 0) 0 + 1 := by rw [baseOA]; decide +kernel
+-- weight zero altered by a unit
+example : ((List.range 33).map weightN).head? = some 7808166600115315231064126 := by rw [exact_weights]; decide +kernel
+-- power advanced once too often
+example : ok (sparseOA (start 0)) (start 0) = true := by decide +kernel
+-- floor replaced by a strict upper estimate
+example : dot (start 0) (qOA 0) = rd (qOA 0) 0 + 1 := by decide +kernel
+-- swap the two tagged sites without rotating the state
+example : rd (qOB 1) 0 = rd (qOC 1) 0 := by decide +kernel
+-- wrong suffix
+example : ok (step rOB vOA_1) vOBB_1 = true := by decide +kernel
+-- wrong tally
+example : ok (step rOA (terminalRow 2)) vOA_1 = true := by decide +kernel
+-- wrong selector
+example : |(rd vOA_1 0 : ℤ) - stored columns0 0 0| ≤ 628 := by decide +kernel
+-- 38 is attained
+example : |(rd (vs25.get ⟨12,by decide +kernel⟩) 51 : ℤ) - stored columns25 12 9| ≤ 37 := by decide +kernel
+-- wrong parameter
+example : rd (qRA 1) 0 = rd (qOA 1) 0 := by decide +kernel
+-- no design hypothesis
+example (b k : ℝ) (nk : k ≠ 0) : endpointRank b k nk false = 40 ∧ endpointRank b k nk true = 64 := endpoint_ranks false b k nk
+end Kinetic.Uniform.Grid.Fast.VI

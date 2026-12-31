@@ -1,3 +1,7 @@
+# Ising rings · 31 December 2026
+
+[Clock control in reversible Ising rings](docs/ising/) is available in version 1.5, dated 30 December. The [Lean guide](formalizations/ising/v1.5/GUIDE.md) covers the observation theorem, endpoint ranks and the revised 79-word spectral bounds. The proof distribution uses the corrected relative path to the spectral build plan. The two illustrative generator tolerances on p. 13 of v1.3 rounded above the corresponding sufficient bounds. Under the assumptions on p. 14 of v1.5 the certified values are 0.000424 for rank preservation and 0.000212 for a half-margin. Versions 1.2 and 1.3 remain accessible at their previous paths. Independent specialist review remains outstanding.
+
 # One-relator monoids · 31 December 2026
 
 [Compression and two-sided homological finiteness of one-relator monoids](docs/monoids/) is available in version 1.5, dated 30 December. The [Lean guide](formalizations/monoids/v1.5/GUIDE.md) distinguishes Theorem 1 on the regular integral bimodule from the broader family and topological results. Versions 1.2 and 1.3 remain accessible at their previous paths. Independent specialist review remains outstanding.

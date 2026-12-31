@@ -1,0 +1,40 @@
+
+def shiftInt : ℤ := 79 * 20395^2 * 10^38 + 10^41
+
+def zup (f : ℕ → ℤ) : ℕ → ℤ
+ | 0 => 0
+ | k+1 => zup f k + f k
+
+theorem zup_eq (f : ℕ → ℤ) (n : ℕ) : (∑ k ∈ Finset.range n, f k) = zup f n := by
+  induction n with
+  | zero => simp [zup]
+  | succ n ih => rw [Finset.sum_range_succ, ih, zup]
+
+def esum {n : ℕ} [NeZero n] (f : Fin n → ℕ) : ℕ :=
+  addUp (fun i => f ⟨i%n, Nat.mod_lt _ (NeZero.pos n)⟩) n
+
+theorem esum_eq {n : ℕ} [NeZero n] (f : Fin n → ℕ) : esum f = ∑ i, f i := by
+  rw [esum, ←addUp_sum, ← Fin.sum_univ_eq_sum_range]
+  apply Finset.sum_congr rfl
+  intro i _
+  exact congrArg f (Fin.ext (Nat.mod_eq_of_lt i.isLt))
+
+def squareSum (i j : Idx) := zup (fun k => fac i ⟨k%64, Nat.mod_lt _ (by decide)⟩ *
+  fac j ⟨k%64, Nat.mod_lt _ (by decide)⟩) 64
+
+theorem squareSum_eq (i j : Idx) : squareSum i j = ∑ k, fac i k * fac j k := by
+  rw [squareSum, ←zup_eq, ←Fin.sum_univ_eq_sum_range]
+  apply Finset.sum_congr rfl
+  intro k _
+  simp only [Nat.mod_eq_of_lt k.isLt,Fin.eta]
+
+def gramInt (i j : Idx) : ℕ :=
+  if tally (decode i) = tally (decode j) then
+    esum fun w : Fin 79 => esum fun t : Fin 7 =>
+      rd (rows553 w t) i * rd (rows553 w t) j
+  else 0
+
+def safeEntry (i j : Idx) : Bool :=
+  decide (|(gramInt i j : ℤ) - (squareSum i j + if i=j then shiftInt else 0)| ≤ 10^38)
+
+end Kinetic.Uniform.Grid.Fast.VI

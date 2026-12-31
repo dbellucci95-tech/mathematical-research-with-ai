@@ -1,0 +1,7 @@
+name = "IsingProofs"
+version = "0.1.0"
+defaultTargets = ["IsingPaper", "Evidence"]
+[[lean_lib]]
+name = "IsingPaper"
+[[lean_lib]]
+name = "Evidence"

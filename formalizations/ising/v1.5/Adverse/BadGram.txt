@@ -1,0 +1,8 @@
+import VIGram
+open Kinetic.Uniform.Grid.Fast.VI
+set_option maxHeartbeats 6000000
+set_option maxRecDepth 8192
+-- False residual, precision beyond the available rounded factor.
+example : |(gramInt 32 32 : ℤ) - (squareSum 32 32 + shiftInt)| ≤ 10^26 := by decide +kernel
+-- False diagonal shift, moved up by 10^-12 on the physical scale.
+example : |(gramInt 0 0 : ℤ) - (squareSum 0 0 + (shiftInt + 10^40))| ≤ 10^38 := by decide +kernel
