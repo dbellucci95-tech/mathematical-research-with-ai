@@ -2,6 +2,10 @@
 
 Prospective protocol, 28 December 2026. All rates below are analytic predictions or synthetic sensitivity calculations. No apparatus was accessed. Run `python experiment/probe.py` from this folder to reproduce `experiment/probe.log` with Python and NumPy. The script propagates amplitudes through individual rotations and cross-checks the resulting interference tomography against matrix multiplication. The exact seven-layer proof belongs to the circuit analysis, separate from this floating-point check.
 
+## Choice of input in version 1.1
+
+For the three-setting minimax test all three settings supply covering arcs in Theorem 5.3. The two nonreal settings are active for the attaining controller. At signed angles $\pm\tau$ choose the root $z=\exp(i\theta/2)$ with probability about 0.770598 and the other root otherwise. Replacing the negative angle by its representative in $[0,2\pi)$ interchanges the root indices. At $\pi$ use equal probabilities. Extra settings outside the covering prescription admit any fixed root probabilities, including at a zero weight. The controller must remain the same for all preparations and settings.
+
 ## What to test first
 
 With one particle and two coherent arms, compare the probability at the difference output for the same odd input at two-cell Bloch phase $w=-1$. The physical walks stay fixed. Any lifted period-one hidden operation gives $1/4$. The elementary paired period-two circuit gives zero. At $w=i$ the same paired circuit gives $1/8$, its global maximum. This two-setting check distinguishes cancellation at one momentum from exact calibration. Neither a shift count nor a site-return probability gives this weighted, phase-referenced signal.

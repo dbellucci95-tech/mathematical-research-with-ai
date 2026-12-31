@@ -1,0 +1,1034 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1.03in,headheight=14pt,headsep=17pt,footskip=24pt,a4paper]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,graphicx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The cost of local calibration in quantum walks with dark momenta},pdfauthor={}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks\raggedbottom
+\title[Local calibration in quantum walks]{The cost of local calibration in quantum walks\\ with dark momenta}
+\date{31 December 2026 \enspace$\cdot$\enspace AI-generated research note, version 1.1}
+\begin{document}
+\begin{abstract}
+Two quantum walks can agree under every intervention on the visible modes and still require a shift of the hidden modes to identify their dynamics. We minimize the coherent error on the excitations produced from visible inputs, over finite local circuits with prescribed final period $q$. A common determinant phase and a bound on its continuous arguments characterize this infimum. For a scalar response with one simple zero of slope $A$ and comparison winding $\nu\ne0$, the cost is asymptotic to $\pi^2 A|\nu|/(q\log q)$, although the full calibration error stays two. We derive a multiple-zero law with arithmetic subsequences, a higher-order limit and a crossover under positive excitation. In a two-channel model we determine the asymptotic number of momentum settings needed for an exact lower bound. For a simple zero at period two, three settings are necessary and sufficient, each with a fixed input distribution. A certified seven-layer circuit attains the optimum $\sqrt2-1$. The proposed phase-sensitive three-setting experiment tests a restricted calibration class. Inferring an unknown walk index or testing the large-period asymptotic law would require other measurements.
+\end{abstract}
+\maketitle
+\noindent\textbf{Contribution and status.} Davide Bellucci initiated and directed the development of the higher computational ruliad within the unified generativity programme, emphasizing physically testable consequences. ChatGPT (OpenAI) developed the mathematical arguments, computations, literature comparison, experimental design and manuscript. Bellucci has not independently verified the technical proofs and does not assume scholarly responsibility for their correctness. This AI-generated research note has no accountable scholarly author byline or independent peer review. All experimental predictions are prospective. The manuscript is distributed under CC BY 4.0.
+
+\section{A comparison that the walk cannot perform}
+Consider a device with a row of illuminated ports and a parallel row of inaccessible modes. Interference against a reference determines the amplitudes for an excitation to return to the illuminated row. Now consider a second device whose returns agree at every time and displacement. Even feedback on that row may fail to distinguish them. A technician given access to both devices faces a different question. Can a circuit acting on the hidden row identify their states after every step while preserving the visible coordinates?
+
+The simplest obstruction appears if the only change of coordinates is a shift. In one dimension the walk index excludes a finite-depth implementation \cite{gnvw}. In uniform operator norm any such approximation can be maximally wrong. But an excitation prepared through the visible ports need not reach all hidden waves equally well. The closer the input is to a dark momentum, the less a calibration error there matters. We ask how far this observation can be pushed if the technician is permitted a pattern repeating every $q$ sites.
+
+Here is one outcome. For two explicitly factored walks, the least one-step errors at periods one and two are $1$ and $\sqrt2-1$. The second is achieved by seven layers of rotations between adjacent hidden modes. At larger periods the optimal error decays like $\pi^2/(2q\log q)$, even for the full dynamical intertwining equation. The change of coordinates itself remains at distance two. The two norms refer to different tasks.
+
+\subsection{What enters the answer}
+Reconstruction from a cyclic family is classical unitary realization theory \cite{fkk,ced}. The determinant classification is due to the walk index theorem \cite{gnvw}, and density of polynomial special-unitary loops is classical \cite{ps,os}. We use all three results. The quantitative issue left by them is to fit a single determinant to the response over the entire momentum circle. Theorem~\ref{budget} expresses this as a bound on a real argument on each strongly excited arc. One weak singular direction permits the argument to change branches. Theorem~\ref{simple} computes the resulting cost from the positions and slopes of simple zeros. Theorem~\ref{higher} treats a positive excitation floor and higher orders. Theorems~\ref{finite}, \ref{mixed} and~\ref{attain} connect the continuum optimization to finitely many probes and a finite circuit.
+
+Trace-based special-unitary projection \cite{trace} optimizes another matrix loss. Classical cosecant asymptotics \cite{csc} explain the logarithm, leaving a moving maximum and a global phase constraint to solve. Stability of index for approximately local dynamics on full operator algebras \cite{rww,rww2} addresses different perturbations. Here the index is that of a relative one-particle unitary. Interferometric measurements of walk topology \cite{flurin} and protocols for measuring chiral information transfer \cite{ddp} motivate a comparison with an operational observable. Our observable measures residual amplitude after a specified calibration. The class of permitted calibrations must be checked separately.
+
+\smallskip
+\noindent\textbf{Principal quantitative contributions.}
+The determinant classification supplies a constraint. We compute its cost in the weighted metric, including the arithmetic dependence of the folded-zero coefficient on $q$. We also give fixed input distributions that certify the optimum on finite covers. The seven-layer schedule proves attainment in one model. Minimum depth remains open. The accompanying comparisons with prior work are selective.
+
+\section{Marked walks and the cost of comparison}
+Use the one-excitation space
+$\ell^2(\mathbb Z)\otimes(\mathbb C^p\oplus\mathbb C^h)$ with $p,h\ge1$.
+Write $J,K$ for the embeddings of visible and hidden channels. A walk is a
+finite-range unitary commuting with translation. Its Fourier matrix $U(z)$
+is Laurent polynomial and unitary on $|z|=1$, with $z$ denoting a shift to the
+right. A second walk $W$ has the same ports. We require that
+\[
+       [J,UJ,\ldots,U^hJ]
+\]
+have full row rank for generic $z$ on the circle. It suffices that the visible
+vectors be cyclic at one momentum. Indeed if their increasing span ever
+stops growing it is invariant, and one nonzero maximal minor has at most
+finitely many zeros. This hypothesis can be tested on the offered dynamics.
+
+The marks are individual visible modes at known sites with a phase standard.
+One can prepare finite visible superpositions, including a stationary bypass
+mode, and mix or measure them after a chosen integer time. Beam splitters
+against the bypass with two relative phases give both quadratures of
+$M_t=J^*U^tJ$. Only the coefficients on $[-tR,tR]$ occur at range $R$.
+For example, split the input equally between the bypass and the moving
+mode. Interfere the selected output with the bypass. The probability
+difference of the two ports gives a quadrature, with all other detections
+assigned zero. Intermediate instruments can act on the visible modes and
+a controller, identically on the hidden modes (or with controller-only
+operations there). Classical feedback and all records are allowed. More precisely, each branch operator is block diagonal for the visible (including bypass) and hidden alternatives, with the hidden block acting as the identity on the walk tensored with a controller operation. Ancillary reference systems can be carried throughout. The calibration apparatus below has additional access. A
+marked change of frame must fix the visible space pointwise. We measure
+equality of transformations on the one-excitation space, with arbitrary
+superpositions, including the bypass.
+
+\begin{lem}[Finite observations and native calibration]\label{calibration}
+The visible data through time $h+1$ agree precisely when there is a unitary
+$X$ fixing $J$ with $XU=WX$. This unitary is unique even among spatially
+inhomogeneous candidates. It has form $I\oplus S(z)$ with $S$ rational
+and regular on the circle. All the indicated visible experiments then
+agree. The time bound is sharp.
+
+A finite-range calibration exists precisely when $S$ is Laurent polynomial.
+A bounded-depth local unitary calibration exists precisely when, in addition,
+$\det S$ has winding zero.
+\end{lem}
+\begin{proof}
+For $0\le i,j\le h+1$ the inner products between all translates of
+$U^iJ$ and $U^jJ$ are given by $M_{j-i}$, using adjoints at negative times.
+The two matrices of columns therefore have the same Gram matrix at every
+momentum. Off the exceptional finite set, send each column to its partner.
+This defines an isometry on the whole fibre, intertwining the walks because
+the columns through time $h$ already span. A square invertible selection
+of these columns gives the isometry by matrix inversion over $\mathbb C(z)$.
+Apparent poles on the circle are removable by unitarity. Uniqueness without
+covariance follows since translates of the same columns span densely in
+$\ell^2$, by fibrewise orthogonality. The converse follows by compression.
+Inserting the change of frame at each intermediate boundary cancels it
+on each branch including controller records. For sharpness, cycle one
+visible mode through $h$ hidden modes, returning it with either displacement
+zero or one, and leave the other visible modes idle. These walks are cyclic
+and indistinguishable through $h$ steps, including intermediate interventions
+since no amplitude entering this cycle has returned. If both walks must
+have zero winding, a phase rather than a displacement distinguishes them
+at the same horizon.
+
+Finite range of the unique translation invariant map means Laurent entries.
+For finite-depth implementability use the one-particle walk index theorem of
+Gross, Nesme, Vogts and Werner (Theorem~3 and Proposition~5 of
+\cite{gnvw}), applied to the hidden walk. A circuit on the whole space
+fixing the visible modes has the same index as its hidden restriction.
+\end{proof}
+
+Thus one can settle exact existence for algebraic input by finite matrix
+and Laurent polynomial computations. The change of frame is determined by
+the pair of presented walks. The visible data alone do not specify the
+coordinates of the hidden modes. If cyclicity is dropped, the walks $I$ and $\operatorname{diag}(1,z)$ have the same visible data at the first port, yet no intertwining unitary exists.
+
+\subsection{A quantitative obstruction to legal implementations}
+The stock is fixed in advance. Every local gate preserves excitation number and fixes the vacuum. We permit no auxiliary transport, reset, discarded systems or postselection. On two qubits a gate may rotate the single-excitation subspace and fix the other two basis vectors. Work exclusively in the one-particle sector. Allow arbitrary bounded-depth, bounded-range unitary circuits on the hidden
+modes whose resulting transformation has period dividing $q$. Call the resulting hidden actions $\mathcal C_q$. Intermediate layers can break this periodicity. Each circuit
+has finite depth, with no common bound across all competitors. Arbitrary
+local two-mode rotations and phases are licensed. These generate all local
+unitaries by elimination. In a block of $q$ cells, $n=qh$ modes are hidden.
+Write $S_q(w)$ for the folded matrix, in a fixed cell basis. The cyclic
+shift in a block has as eigenvalues the $q$ solutions of $z^q=w$, with $w=e^{i\theta}$ (the shift has subdiagonal ones and top-right entry $w$, or is $w$ for $q=1$). The folded matrices are direct sums over these roots in the shift eigenbasis. Thus
+\[
+       D_q(w)=\det S_q(w)=\prod_{z^q=w}\det S(z).
+\]
+Its winding is the winding of $\det S$, by following the $q$ adjacent arcs.
+Put $B^2=LL^*$ for the matrix of hidden responses
+$L=[K^*UJ,\ldots,K^*U^hJ]$, and take the nonnegative square root.
+A subscript $q$ on any operator denotes the same folding. Define
+\[
+ d_q(B)=\inf_T\|(T-S_q) B_q\|,\qquad d_q(I)=\inf_T\|T-S_q\|.
+\]
+Norms are operator norms on the chain, equivalently uniform matrix norms
+on the momentum circle. The first loss equals the norm of the difference
+between the two rows of endpoint maps $[(I\oplus T)U^j J]_{j=1}^h$ and
+$[W^jJ]_{j=1}^h$, in folded coordinates. The product with $L$ has the same
+norm as the product with $B$. The normalized row divided by $\sqrt h$ can
+be tested interferometrically using $h$ coherent arms followed by equal
+recombination, retaining every output port. This comparison requires
+access to both preparations and the offered hidden calibration. It is
+stronger than the original visible return experiment.
+
+
+Write $X_T=I\oplus T$ and, with folding understood, put
+\[
+ \Delta_q=\inf_{T\in\mathcal C_q}\|X_T U-W X_T\|.
+\]
+For $h=1$ restriction to the visible column gives $d_q(B)\le\Delta_q$. For general $h$, telescoping gives $d_q(B)\le(\sum_{j=1}^h j^2)^{1/2}\Delta_q$. Tensoring with an untouched reference does not change these vector operator norms. A useful pair of experiments is
+\[
+ \begin{array}{rcl}
+ Ju\xrightarrow{U} UJu\xrightarrow{X_T} X_T UJu
+    &\xrightarrow{W^*}&\text{read the input port (echo)},\\[2pt]
+ \left.\begin{array}{c} X_T UJu\\WJu\end{array}\right\}
+    &\xrightarrow{\text{balanced mixer}}&\text{count the difference outputs}.
+ \end{array}
+\]
+The echo discards the phase of a single overlap. The second test preserves an arm reference. A comparison relative to a different phase convention would change the optimization. Period $q$ measures allowed spatial variation. It places no bound on depth, propagation range, gate precision or sample count.
+
+A few boundaries are useful. A truncated set of returns can miss the whole cycle in Lemma~\ref{calibration}. Single-port probabilities alone cannot distinguish opposite return phases. If a hidden spectator is fixed pointwise, it decouples by unitarity. A freely transforming extra channel can carry the inverse shift, making the enlarged index zero. A reset on the hidden row followed by preparation can erase a discrepancy while losing coherence with a reference. These operations have different resource requirements.
+
+\section{A sharp weighted approximation criterion}
+\begin{thm}[Sharp period and excitation dependence]\label{budget}
+If the winding is nonzero, $d_q(I)=2$. Otherwise let $\omega_q$ be half
+the oscillation of a real continuous argument of $D_q$. Then
+\[
+   \boxed{\ d_q(I)=2\sin\!\left(\tfrac12\min\{\pi,\omega_q/n\}\right).\ }
+\]
+More generally let $\sigma_j(w)$ be the eigenvalues of $B_q$ in increasing
+order. Then $d_q(B)$ is the infimum of $e\ge0$ satisfying the following
+criterion. For one constant phase $c$ there is a continuous real argument
+$\alpha$ of $c/D_q$ on $G_e=\{w:2\sigma_1(w)>e\}$ with
+\[
+     \boxed{\quad |\alpha(w)|\le
+     \sum_{j=1}^n 2\arcsin\frac{e}{2\sigma_j(w)}
+        \quad(w\in G_e).\quad}
+\]
+Different components of $G_e$ may use different lifts of the same phase.
+\end{thm}
+
+\begin{proof}
+The uniform closure of the admitted transformations is precisely the
+continuous unitary loops of constant determinant in block coordinates.
+For necessity a Laurent unitary has monomial determinant, by comparing
+the extreme coefficients of its squared modulus, and the walk index
+vanishes on a circuit. For sufficiency remove a constant determinant by
+a constant gate. Polynomial special unitary loops are dense in continuous
+special unitary loops. Here is a proof of the required density. For $n=1$
+there is nothing to show. For $n\ge2$ the simple connectivity of $SU(n)$
+follows inductively from the last-column sphere fibration, starting with
+$SU(2)=S^3$. Subdivide a null homotopy into uniformly small increments to
+write the loop as a product of exponentials of continuous traceless
+skew-Hermitian loops, taking logarithms sufficiently close to the identity.
+Approximate these logarithms by their Fej\'er sums. The elementary
+off-diagonal generators
+$a w^k E_{ij}-\overline a w^{-k}E_{ji}$ have Laurent unitary exponentials
+for every real time, by squaring on their two coordinates. Their brackets
+with the constant generators give all traceless imaginary diagonal sine
+and cosine differences. The product formula for exponentials of sums and
+the commutator product formula therefore give uniform approximation by
+Laurent special unitary products. Indeed a group commutator at time $t$
+is $I+t^2[A,B]+O(t^3)$ uniformly, so one can repeat at $t=m^{-1/2}$.
+Each elementary exponential couples disjoint pairs separated by $k$ blocks,
+at finite range. A finite colouring gives bounded circuit depth if the wiring
+requires overlapping physical intervals. Equivalently apply
+the zero-index circuit theorem. This density step uses classical loop
+approximation, compare Oswald and Shingel \cite{os}.
+
+
+For any continuous candidate $T$ of determinant $c$, set $A=S_q^* T$.
+If $\|(I-A)B_q\|\le e$, then on $G_e$
+\[
+               (I-A)^*(I-A)\le e^2 B_q^{-2}.
+\]
+In particular $A$ has no eigenvalue $-1$ there. The principal logarithm
+therefore gives an argument $\alpha=\operatorname{tr}(-i\log A)$ of $c/D_q$.
+Decreasingly ordered absolute principal eigenangles are bounded by the
+displayed summands, by the min--max principle. Indeed the left eigenvalues are $4\sin^2(|\eta_j|/2)$ for absolute angles $|\eta_j|$ in decreasing order, paired with $e^2/\sigma_j^2$ in decreasing order. No common eigenbasis is required. This proves necessity.
+
+Conversely, on $G_e$ use spectral calculus to set
+\[
+ H=2\arcsin(e B_q^{-1}/2),\qquad A=\exp(i\alpha H/\operatorname{tr}H)
+\]
+for $e>0$, with $A=I$ when $e=0$. In the latter case $D_q=c$ on the dense full-rank set, hence on the entire circle, and $T=S_q$ already belongs to the closure.
+Functional calculus ensures continuity even at crossings. This has determinant $c/D_q$ and loss at most $e$. If $G_e$ is the whole
+circle the construction is finished. We detail how to cross weakly
+excited regions, since a global choice of argument could otherwise
+introduce a false obstruction.
+
+Fix $e'>e$, and choose $e<t<e'$ such that
+$\det(4B_q^2-t^2 I)$ is not identically zero. Only finitely many $t$ are
+excluded by evaluation at one point. This determinant is Laurent polynomial,
+so there are finitely many boundary points of $2\sigma_1>t$. On the closed
+arcs $2\sigma_1\ge t$ retain the preceding construction, discarding isolated
+points of this set if convenient. At an endpoint $w_0$ with $2\sigma_1=t$,
+choose a unit eigenvector for the smallest eigenvalue of $B_q(w_0)$.
+In the fixed diagonal basis there, move all eigenangles except this one
+linearly to zero, assigning the remaining angle so their sum equals the
+locally continued $\alpha(w)$. The selected line can carry any phase at
+cost at most $t$ at $w_0$. The other angles shrink, so the entire path at
+$w_0$ costs at most $t$. By continuity and compactness of the path, one can
+perform it along an arbitrarily short adjacent collar in the complementary
+arc at cost below $e'$. At the far end of this collar the only phase is
+$c/D_q$ on the selected line.
+
+On each remaining arc take a continuous unit vector $v(w)$
+with $2\|B_q(w)v(w)\|<e'$ and the prescribed end lines. To construct it,
+cover by small intervals using constant minimum eigenvectors at their
+centres and the prescribed vectors near the ends. At each successive
+joining point connect the two vectors up to phase in the strict sublevel
+set of the Rayleigh quotient there. This set is path connected in
+projective space, since projection onto the eigenspaces below threshold
+is nonzero and the complementary component can be contracted to zero.
+Perform that compact path in a sufficiently short overlap, by continuity.
+The same construction closes a circle if the entire circle lies below
+threshold. The choice
+$A=I+(c/D_q-1)vv^*$ then has the right determinant and costs less than
+$e'$. Isolated level contacts on the low side admit the same construction
+by strict slack. Approximate $S_q A$ by circuits using the density above,
+then let $e'\downarrow e$.
+
+
+For $B=I$, all tolerances below $2$ require a global argument, and its
+smallest possible uniform absolute value over constant phases is
+$\omega_q$ when the winding vanishes. The bound follows since distance
+between unitaries never exceeds two.
+\end{proof}
+
+\begin{cor}[Enlarging the spatial period]\label{periodlimit}
+For fixed $q$, $d_q(B)=0$ exactly when $D_q$ is constant. Without a
+period bound one has
+\[
+  \lim_{q\to\infty}d_q(B)
+   =\begin{cases}
+     0,&\operatorname{wind}\det S=0,\\
+     2\min_z \sigma_{\min}(B(z)),&\operatorname{wind}\det S\ne0.
+   \end{cases}
+\]
+\end{cor}
+\begin{proof}
+If the infimum is zero, take a converging subsequence of the constant
+phases. At each generic momentum the bound on the argument tends to
+zero. By continuity $D_q$ is constant, and the converse is density.
+For zero winding, a real continuous argument of $\det S$ summed over
+the $q$ roots, then divided by $q$, tends uniformly to its circle
+average by uniform continuity. Thus $d_q(I)\to0$.
+In the second case the full norm obstruction implies the lower bound.
+For any strictly larger tolerance, each sufficiently fine rotated
+root grid meets an open arc where twice the smallest singular value is
+below tolerance. Then $G_e$ is empty.
+\end{proof}
+
+The comparison costs respect composition for walks with the same marked
+data. For three such walks the unique calibrations compose by uniqueness.
+The endpoint rows are carried into one another by the exact calibrations.
+Given two period-$q$ approximants, insert the middle row in the difference
+for their product and use unitarity to bound the new cost by the sum of
+the two costs. Inversion preserves the cost by the same calculation.
+This gives a pseudometric on the presentations of a common visible law,
+invariant under period-$q$ circuit changes of hidden coordinates (within the specified family), by composing on either side. The same proof works for a common unitary change normalizing the stock and transporting the weight. Arbitrary independent relabellings can fail, as the shift example below shows. For different periods one can first pass to a common multiple. An exactly protected
+identity spectator cannot help, since a unitary fixing it pointwise
+acts separately on its orthogonal complement. Unmarked auxiliaries or
+a relaxed requirement on the spectator change the problem.
+
+\begin{cor}[A direct dynamical loss]\label{scalarcal}
+Suppose $p=h=1$, $b=K^* UJ$, and $d_q(B)<2\min |b|$.
+The infimum of $\|(I\oplus T)U-W(I\oplus T)\|$ over the same circuits
+equals $d_q(B)$.
+\end{cor}
+\begin{proof}
+The visible input column gives the lower bound. At feasible tolerances
+below $2\min|b|$ the construction on the whole circle uses a function
+of $B_q$ multiplied by $S_q$. In the basis of the $q$ roots it is diagonal.
+There the hidden diagonal block commutes with the calibration and the
+two off-diagonal errors have the same modulus $|T-S|\,|b|$, since the
+off-diagonal entries of a two by two unitary have equal modulus.
+Uniform approximation proves the assertion.
+\end{proof}
+
+
+
+Take $S=z$, $B=1$ (a completely excited scalar walk with $b=1$ in the construction below). At each separate fibre and any fixed determinant, equal angle sharing gives error at most $2\sin(\pi/(2q))$. Yet a continuous constant-determinant calibration has worst error two. This discrepancy persists for arbitrarily large $q$. A pointwise nearest-matrix theorem alone misses the obstruction.
+
+\section{How dark momenta set the cost}\label{dark}
+
+Write $\nu=\operatorname{wind}\det S\ne0$. At each of finitely many distinct angles $t_i$, assume the vanishing singular values of $L$ admit local labels
+\[
+  \sigma_{i,l}(t_i+x)=A_{i,l}|x|(1+o(1)),\quad A_{i,l}>0.
+\]
+Assume at least one such zero, with all remaining singular values locally bounded below and full row rank elsewhere. Call these angles dark momenta. Put $H=\sum_{i,l}A_{i,l}^{-1}$ and let $P_q$ be the set of angles $qt_i\bmod 2\pi$. For a nonempty finite set $P$ on the circle, use its consecutive gaps $[a,b]$ in cyclic order, unwrapping across zero. A singleton has one gap of length $2\pi$. Let $|x|_{2\pi}$ be distance to $2\pi\mathbb Z$ and put
+\[
+ R_\nu(P)=\min_{\phi\in\mathbb R/2\pi\mathbb Z}
+ \max_{[a,b]}\left\{\frac{|\nu|(b-a)}2+
+             \left|\phi-\nu(a+b)/2\right|_{2\pi}\right\}.
+\]
+It is the least uniform size of a lifted linear phase with prescribed slope when the lift can change only at $P$.
+
+\begin{thm}[Simple dark momenta]\label{simple}
+For the marked walks above,
+\[
+ \boxed{\quad q\log q\, d_q(B)=\frac{\pi}{H}R_\nu(P_q)+o(1).\quad}
+\]
+For $p=h=1$ the same conclusion holds for the infimal one-step residual. In particular at one simple scalar zero of slope $A$ either cost is asymptotic to $\pi^2 A|\nu|/(q\log q)$.
+\end{thm}
+
+\begin{proof}
+Write $\det S(e^{it})=\exp(i\nu t+if(t))$ with $f$ smooth and periodic. The rational loop has no circle poles. Summing its phase over a root grid kills the nonconstant Fourier modes of $f$ except multiples of $q$, with total remaining oscillatory part $O(1/q)$ by two integrations by parts. Hence
+\[
+ D_q(e^{i\theta})=\exp(i\gamma_q+i\nu\theta+i r_q(\theta)),\qquad \|r_q\|_\infty=o(1).
+\]
+The constant $\gamma_q$ absorbs the mean and root-order term.
+
+Write $C_e(\theta)$ for the sum in Theorem~\ref{budget} with each arcsine argument capped at one (at a zero assign $\pi$ for the whole summand). For $e=c/(q\log q)$ and $c$ in a fixed bounded positive interval,
+\[
+ C_e(\theta)\ge cH/\pi-o(1)\quad\text{uniformly},\qquad
+ C_e(\theta)= cH/\pi+o_\delta(1)\quad
+     \text{if }\operatorname{dist}(\theta,P_q)\ge\delta>0 .
+\]
+Indeed, near each zero omit the closest grid point for that branch. The other inverse weights sum to $(q/(\pi A_{i,l}))\log q+o(q\log q)$ uniformly in the offset. To see the coefficient, the two sides each give $(q/(2\pi A_{i,l}))\sum_{m\le c_0 q}1/m$ up to relative errors tending to zero, by first fixing a small neighborhood and then shrinking it. Bounded shifts in the denominators away from zero change each harmonic sum by $O(1)$. The omitted term away from the cuts is $O_\delta(q)$. The retained arcsine arguments are $O(1/\log q)$, with the same bound depending on $\delta$ for the omitted terms away from cuts. Linearization thus gives both estimates. The other modes contribute $O(eq)$.
+
+For an upper bound choose $c=\pi R_\nu(P_q)/H+\epsilon$, with $\epsilon>0$ fixed. Use minimizing lifts on each open gap and subtract $r_q$. Each entire gap has sufficient angular allowance. Restricting to the strong set proves the bound. For the scalar dynamical residual, in the root basis distribute the lifted angle in proportion to the capped summands. In a sufficiently small collar on either side of a cut choose one root vanishing at that cut. Reduce the other angles linearly to zero and put the balance on this root. Its weight is below $e/2$ throughout the collar, so it can carry any angle. At a coincidence use the same root from both sides. The two limiting phases agree modulo $2\pi$, including the permutation of roots at the seam. The correction stays diagonal in the root basis, so both off-diagonal errors of the walk have the prescribed bound and the diagonal blocks commute. Approximate the resulting loop by circuits as in Theorem~\ref{budget}. The full one-step residual changes by at most twice the uniform approximation error.
+
+For the converse take near-optimal positive tolerances and a subsequence on which the scaled costs, phases relative to $\gamma_q$ and all folded points converge. This suffices by the upper bound. On every closed interval interior to a limiting gap the weights are bounded below by a positive constant times $1/q$. The interval is therefore strong. The least maximum absolute lift on it is at least the half-range of the linear phase plus its midpoint distance, up to $o(1)$, by the uniform estimate on $r_q$. Let the intervals increase to the full gaps. The angular upper estimates imply that the limiting scaled cost times $H/\pi$ dominates $R_\nu$ of the limiting point set. This functional is continuous at collisions. Indeed, order the points cyclically after choosing a seam away from the limit. The functions before minimization converge uniformly, with a collapsed gap contributing at most the value of an adjacent surviving gap at its endpoint. This proves the claimed formula even when spacings have no positive lower bound.
+\end{proof}
+
+Since a nonconstant winding hits every phase, $R_\nu\ge\pi$. For $|\nu|=1$ cutting at just one point already gives equality. At larger winding even the existence of a single leading coefficient can fail. For example take
+\[
+ b=(1-z^2)/2,\quad a=(1+z^2)/2,\quad S=z^2
+\]
+in the two-channel construction below. The slopes are $1,1$. For even $q$ there is one folded point, giving $R_2=2\pi$. For odd $q$ there are two opposite cuts with equal midpoint phases, giving $R_2=\pi$. Thus the scaled costs converge to $\pi^2$ and $\pi^2/2$ on the respective subsequences. Allowing a larger integer period need not decrease error unless the old period divides it.
+
+
+\subsection{Higher orders and a small excitation floor}
+A useful supply of actual walks comes from scalar Laurent polynomials $b$, $\|b\|_\infty\le1$, with $0<|b|$ generically. Choose a polynomial $a$ with $|a|^2=1-|b|^2$ by scalar Fej\'er--Riesz factorization \cite{fr}. Set
+\[
+ U=\begin{pmatrix}a&-\bar b\\ b&\bar a\end{pmatrix},\qquad
+ W=\begin{pmatrix}a&-\overline{Sb}\\ Sb&\bar a\end{pmatrix},
+ \qquad S=z^\nu\ \text{up to a constant phase}.
+\]
+Both determinants are one, so both dynamics are circuits. For a floor $0\le\mu<1$, use a new spectral factor with modulus
+$\beta_\mu=(\mu^2+(1-\mu^2)|b|^2)^{1/2}$ in place of $b$ and replace $a$ by $\sqrt{1-\mu^2}\,a$. This changes the walk itself. For the next result write $E_q(\mu)$ for either the endpoint or one-step infimum for this pair.
+
+\begin{thm}[One dark momentum]\label{higher}
+Suppose $|b(e^{i(t_0+x)})|\sim A|x|^k$ at its only zero, $A>0$, $|\nu|=1$. For any sequence $\mu=\mu_q\to0$, at $k=1$,
+\[
+ E_q(\mu)\sim\max\{2\mu,\ \pi^2 A/(q\log q)\}.
+\]
+For $k>1$ and $q^k\mu\to\tau<\infty$,
+\[
+ q^k E_q(\mu)\longrightarrow \Lambda_k(A,\tau).
+\]
+Here $\Lambda_k$ is the least $\lambda\ge2\tau$ such that, for every $0<x\le\pi$,
+\[
+ \pi-x\le\sum_{m\in\mathbb Z}2\arcsin\min\left\{1,
+ \frac{\lambda}{2\sqrt{\tau^2+A^2|x+2\pi m|^{2k}}}\right\}.
+\]
+It is finite and positive. If $q^k\mu\to\infty$, then $E_q(\mu)\sim2\mu$.
+\end{thm}
+
+\begin{proof}
+Use angle $x$ relative to the folded zero. At positive floor the winding gives the lower bound $2\mu$. The new weight dominates the original, so the endpoint infimum cannot decrease. For the upper bounds choose a constant determinant so that the required lift on $0<x<2\pi$ is $\nu(\pi-x)$. Whenever the capped sum dominates $|\pi-x|$ and $e>2\mu$, distribute phases and use the collar construction in Theorem~\ref{simple}. This yields the same upper bound for both losses. For $k=1$ and $\mu q\log q$ bounded, deleting the closest root gives the same uniform harmonic lower estimate as before since $q\mu=o(1)$. Any fixed relative slack above the maximum in the statement suffices. When the floor dominates the zero-floor cost by a divergent ratio, reuse the diagonal zero-floor construction. Changing the weight by at most $\mu$ increases its error by at most $2\mu$. This proves the unbounded-ratio assertion, also for higher orders once their zero-floor estimate is proved. Subsequence extraction covers oscillating ratios.
+
+Let $k>1$. At $e=\lambda/q^k$ the capped sum tends locally uniformly on $(0,2\pi)$ to the displayed series. Indeed label roots near the zero by displacements $(x+2\pi m)/q$ of absolute value at most $\pi$. The summands for large $|m|$ are bounded by $C(1+|m|)^{-k}$ by the isolated-zero hypothesis, using $2\arcsin u\le\pi u$. Every fixed term converges. For $\lambda>2\tau$ a neighborhood of each endpoint is covered by one capped term, uniformly for large $q$. The limiting sum is symmetric. Above the stated threshold it strictly exceeds the demand on the remaining compact interval by strict increase of the unsaturated tail. Hence the upper construction applies. The threshold is finite since the nearest term alone can be made $\pi$ everywhere. At $\tau=0$ the test at $\pi/2$ bounds it away from zero. Continuity for fixed interior $x$ gives closedness.
+
+For necessity take a converging scaled subsequence of feasible tolerances with limit $\lambda$. At any $0<x<\pi$ where the limiting sum is less than $\pi$, all the terms there are strictly below saturation. The whole arc $[x,2\pi-x]$ is strong for large $q$ because the limiting minimum scaled weight there is at least $\sqrt{\tau^2+A^2x^{2k}}>\lambda/2$, by the same root estimates. A single lift on that arc has absolute value at least $\pi-x$ at one end. The endpoint budgets have equal limits. This proves the inequality, the other cases being automatic. Finally the visible column lower bounds the full residual. This completes the proof.
+\end{proof}
+
+For example, at zero floor $\Lambda_k(A,0)=A\Lambda_k(1,0)$. For explicit bounds, set $C_k=\sum_m|\pi/2+2\pi m|^{-k}$. The test at $\pi/2$ gives $\Lambda_k(A,0)\ge A/C_k$ and the nearest root gives $\Lambda_k(A,0)\le 2A\pi^k$. For numerical truncation at $|m|\le M\ge1$ the omitted angle is at most $\pi\lambda M^{1-k}/(A\pi^k(k-1))$ on $[0,\pi]$. The normalized universal constant is independent of the rest of the dispersion under the stated assumptions.
+
+
+\subsection{A loss of compactness at the threshold}
+\begin{prop}\label{nonatt}
+Even with strictly positive response the infimum in Theorem~\ref{budget} can fail to be a minimum among continuous constant-determinant loops.
+\end{prop}
+\begin{proof}
+Take $q=1$, $p=h=4$, and four scalar blocks of the above form with $a_j=if_j$ and polynomial $b_j$ satisfying $|b_j|^2=1-f_j^2$, where
+\[
+ f_1(t)=\sqrt{7/8}-(1-\cos t)/100,\qquad
+ f_2=f_3=f_4=\sqrt{1-(3/5)^2/2}.
+\]
+Each block squares to $-I$. Thus $B$ has diagonal entries $\sqrt2|b_j|$. The first lies in $[1/2,3/5)$ with minimum only at zero, and the rest equal $3/5$. All channels are cyclic from their visible ports. Conjugate by the marked frame with hidden part $\operatorname{diag}(z^2,1,1,1)$. Both walks are Laurent of determinant one. At $e=1$ the punctured circle admits the lift $2\pi-2t$, since the budget is at least $8\arcsin(5/6)>2\pi$. A smaller tolerance would require a global lift. Thus $d_1(B)=1$.
+
+For an attaining relative loop $A=S^*T$, eigenvalue $-1$ could occur only at zero. There any corresponding vector satisfies $2\|v\|\le\|B^{-1}v\|$, forcing it onto the unique minimal line. The principal trace argument on the punctured circle could then jump by at most $2\pi$ across zero. Indeed the spectral cluster away from $-1$ gives a continuous trace there and at most one remaining principal angle lies in $[-\pi,\pi]$. But $\det A=c z^{-2}$ forces an endpoint difference of $4\pi$. This proves the claim and explains the need for slack in the gluing argument.
+\end{proof}
+
+\section{How many momentum settings can witness the optimum?}
+\subsection{An exactly soluble family}
+Use the two-channel pair of Section~\ref{dark} with $b=2^{-k}(1-z)^k$, $S=-z^{-1}$ and $k\ge1$. For $k=1$ choose $a=(1+z)/2$. Here $d_q(I)=2$ for all periods.
+\begin{thm}[A sharp cost at a zero of the excitation]\label{canonical}
+Put $s_j(\theta)=\sin^k((\theta+2\pi j)/(2q))$, $0\le j<q$.
+For this family the endpoint loss $d_q(B)$ and the infimal
+one-step dynamical loss coincide. Their value $e_q$ is the least
+$e\ge0$ satisfying, for $0<\theta<2\pi$,
+\[
+ |\theta-\pi|\le
+ \sum_{j=0}^{q-1}2\arcsin\min\{1,e/(2s_j(\theta))\}.
+\]
+In particular, as the permitted period tends to infinity,
+\[
+ \boxed{\quad e_q\sim \frac{\pi^2}{2q\log q}\quad(k=1),
+       \qquad q^k e_q\to\Lambda_k(2^{-k},0)\quad(k>1).\quad}
+\]
+\end{thm}
+\begin{proof}
+Here $w=e^{i\theta}$ and $D_q=-w^{-1}$. On the good set from
+Theorem~\ref{budget}, which is an interval symmetric about $\pi$
+or empty, an argument of $c/D_q$ has the form $\theta-\pi+\gamma$.
+Pairing $\theta$ and $2\pi-\theta$ shows that setting $\gamma=0$
+weakens the condition, since the sums at this pair coincide.
+Off the good set at least one summand is $\pi$. Consequently the stated
+inequality is necessary. It is closed in $e$ and excludes $e=0$.
+
+For sufficiency let $f_j$ denote the summands. In the root basis choose
+a correction multiplying $S$ by phases with angles
+$(\theta-\pi)f_j/\sum_i f_i$. Each absolute angle is at most $f_j$.
+Near $0$ interpolate continuously to assigning the entire angle
+$\theta-\pi$ to $j=0$, within a collar where $f_0=\pi$.
+Near $2\pi$ do the same with $j=q-1$. The row loss remains at most
+$e$, and the corrected determinant is constant. At the two ends the
+roots permute and the selected phases both tend to $-1$ on the root
+$z=1$. The resulting matrix is therefore a continuous loop. It attains
+the same one-step bound by diagonality as in
+Corollary~\ref{scalarcal}. Approximation by native circuits proves
+sufficiency, including for the infimal dynamical loss.
+
+The asymptotics follow from Theorem~\ref{higher} with $A=2^{-k}$.
+\end{proof}
+For $k=1,q=1$ the required error at each point is $|\sin\theta|$, so $e_1=1$. For $q=2$ put $s=\sin(\theta/4)$, $c=\cos(\theta/4)$ and $u=2sc$.
+The first equality in the bound occurs before clipping, since one
+clipped term already exceeds the left side. Writing the two half angles
+as $x,y$ gives
+$\sin x=e/(2s)$, $\sin y=e/(2c)$ and $\cos(x+y)=u$.
+Squaring $\cos x\cos y=u+\sin x\sin y$ yields
+$e^2=u^2(1-u^2)/(1+u^2)$. The maximum occurs at $u^2=\sqrt2-1$.
+
+Hence $e_2=\rho=\sqrt2-1$, with equality at exactly $\theta=\pm 2\arcsin\sqrt\rho$ modulo $2\pi$.
+
+\subsection{The cost of an exact lower bound}
+Keep the same model. A finite set $F$ of angles is a witness if restricting the supremum to $F$ leaves the infimum over the \emph{same} circuits unchanged. Each setting still allows a worst input within the fibre. Let $m_q$ be the least such cardinality. These are counts of ideal Bloch settings. An exact continuous angle can be chosen in a mathematical model or approximated on a programmable device. Neither an exact statistical determination nor membership in a finite Fourier grid is assumed.
+
+\begin{thm}[Finite witnesses and a second asymptotic term]\label{finite}
+For $q\ge2$ write $C_{q,e}$ for the sum in Theorem~\ref{canonical}, $C=C_{q,e_q}$ and $r(\theta)=\pi-C(\theta)$. A finite set witnesses either loss precisely when the closed arcs
+\[
+        |\gamma+\theta|_{2\pi}\le r(\theta),\qquad
+        \theta\in F\setminus\{0\},\quad r(\theta)\ge0,
+\]
+cover the determinant circle. Finite witnesses exist. For $k=1$ and $\ell=\log q$,
+\[
+ \boxed{\quad e_q=\frac{\pi^2}{2q\ell}
+      \left(1-\frac{2}{\sqrt\ell}+O(\ell^{-1})\right),
+       \qquad m_q\sim\tfrac12\sqrt\ell .\quad}
+\]
+\end{thm}
+\begin{proof}
+With $\det T=e^{i\gamma}$, feasibility at one fibre is precisely
+$|\gamma+\theta-\pi|_{2\pi}\le C_{q,e}(\theta)$, by the local bound and diagonal allocation. If one term clips, its line can carry the full principal angle. At zero its weight vanishes. At finitely many fibres these diagonal choices can be made independently, as matrices with a common determinant can be joined by paths in its connected level set, followed by uniform circuit approximation. This also handles the full residual, by diagonality. At points with $C\le\pi$ all summands are unsaturated since $q\ge2$ and $e_q>0$. Thus a covered determinant violates the bound at every smaller tolerance. Outside the closed union there is simultaneous strict slack at all the finitely many positive-weight points, and a small decrease works. This proves the equivalence.
+
+On $[0,\pi]$ wherever nothing clips, $C$ is strictly decreasing towards its minimum at $\pi$, by reflection and strict convexity of the sum on the central interval. Indeed each reciprocal sine power is strictly convex, and arcsine is increasing and convex on $[0,1]$. At the least feasible $e_q$ some $x_*\in(0,\pi)$ satisfies $x_*+C(x_*)=\pi$. Otherwise compactness gives slack, including near zero where the first term clips and the others have a positive sum. Equality is unclipped, and strict convexity gives uniqueness on this half. Hence $r(x_*)=x_*$ and $r$ increases up to $\pi$. The two points $\pm x_*$ cover the seam in determinant space. Meshes with spacing at most $2x_*$ on the two remaining half-intervals complete a finite cover.
+
+
+For $k=1$ put $\beta=qe_q\sim\pi^2/(2\ell)$ by Theorem~\ref{simple}. Uniformly on $0<x\le\pi$,
+\[
+ \sum_j s_j(x)^{-1}=\frac{2q}{\pi}\log q+\frac{2q}{x}+O(q).
+\]
+Subtract the two endpoint poles $1/t+1/(\pi-t)$ from $\csc t$. The remainder is bounded and the two shifted harmonic sums after deletion of the first pole differ from the unshifted ones by $O(1)$ before multiplication by $q/\pi$. At $x_*$ use $\arcsin v\ge v$ to obtain
+\[
+ \pi\ \ge\ 2\beta\ell/\pi + x_*+2\beta/x_*-O(\beta).
+\]
+At $x_0=\sqrt{2\beta}$ all arguments are $O(\sqrt\beta)$. The cubic remainder in the sum is $O(\beta^3(1+x_0^{-3}))$ by summing inverse cubes. Feasibility there gives the reverse estimate with $x_0$ in place of $x_*$. Since $x+2\beta/x$ is minimized at $x_0$, it follows that
+\[
+ \pi=2\beta\ell/\pi+2\sqrt{2\beta}+O(\beta),\qquad
+ x_*/x_0\to1 .
+\]
+Substitution first gives a relative $O(\ell^{-1/2})$ error in $\beta$, then the displayed expansion. In particular $x_*\sim\pi/\sqrt\ell$. The same reciprocal estimate and linearization give $r(x)\sim2\pi/\sqrt\ell$ uniformly on $[\delta,\pi]$ for fixed $\delta>0$. The largest usable radius is $r(\pi)$, giving $m_q\ge\pi/r(\pi)$. Mesh each side separately from $x_*$ to $\delta$ and from $\delta$ to $\pi$, with spacing twice the respective lower radius. Including the two seam points costs at most
+\[
+ O(1)+\delta/x_*+(\pi-\delta)/r(\delta)
+\]
+settings. Divide by $\sqrt\ell$, send $q$ to infinity and then $\delta$ to zero.
+\end{proof}
+
+The growth of $m_q$ is slow. The precision needed to resolve a probability proportional to $e_q^2$ is a separate and much more severe constraint. The correction term in the error also warns against extrapolating from small periods. Here are numerical solutions of the scalar budget equation, maximizing over the half-circle (natural logarithms). The columns use the corresponding $k$. They illustrate convergence, with no role in the proof.
+\[
+\begin{array}{r|rr|rr}
+ q&e_q\ (k=1)&q\log(q)e_q\ (k=1)&q^2e_q\ (k=2)&q^3e_q\ (k=3)\\\hline
+ 4&0.175432&0.97280&0.79905&0.96549\\
+ 16&0.033835&1.50095&0.80025&1.02155\\
+ 256&0.001479&2.09962&0.80033&1.02753\\
+ 65536&0.000003701&2.69000&0.80033&1.02757
+\end{array}
+\]
+Even at $q=65536$ the second numerical column is far below its limit $\pi^2/2$.
+
+\subsection{One fixed input ensemble per setting}
+A witness so far allows the input to depend on the unknown controller. The dependence can be removed entirely for a lower-bound test. Write $E_T=(T-S_q)b_q$ for the visible-input difference on the hidden outputs. Take $q\ge2$ and let $F$ be any finite witness as in Theorem~\ref{finite}, including any extra settings. Write
+\[
+ F_{\rm cov}=\{\theta\in F\setminus\{0\}:C_{q,e_q}(\theta)\le\pi\}
+ \qquad(0\le\theta<2\pi).
+\]
+Only these angles supply covering arcs. For $\theta\in F_{\rm cov}$ number the root modes from $1$ to $q$ and put
+\[
+ a_j=2\arcsin(e_q/(2s_j)),\qquad
+ p_j=\frac{(s_j^2\sin a_j)^{-1}}{\sum_l(s_l^2\sin a_l)^{-1}} .
+\]
+Here $s_j$ is the corresponding weight. Every weight is positive away from $0$. Since $e_q>0$, all $q$ summands of the capped budget are positive. Even one clipped summand would give $\pi$ by itself, so $q\ge2$ excludes clipping on $F_{\rm cov}$. Thus $0<a_j<\pi$ and $\sum a_j\le\pi$, including the case of an arc reduced to a point. Every reciprocal in the finite sum defining $p_j$ is positive and finite. At angles in $F\setminus F_{\rm cov}$, including a zero weight or a clipped term, choose any probability vector on the root modes, without using this formula. Let $u_j$ be the visible unit root mode, with coordinates $q^{-1/2}z_j^{-l}$ for $0\le l<q$ and $z_j^q=e^{i\theta}$. Choose $u_j$ with probability $p_j$ before injecting a single particle.
+
+\begin{thm}[A fixed randomized test]\label{mixed}
+For $q\ge2$, let $F$ be a finite set whose angles in $F_{\rm cov}$ supply a cover of the determinant circle. Use the displayed probabilities on $F_{\rm cov}$ and arbitrary fixed root probabilities on the other settings. Then
+\[
+ \boxed{\quad\inf_{T\in\mathcal C_q}
+      \max_{\theta\in F}\sum_j p_j(\theta)\|E_T(e^{i\theta})u_j(\theta)\|^2
+       =e_q^2.\quad}
+\]
+The same $m_q$ is necessary and sufficient for this test among fixed ensembles on individual fibres.
+\end{thm}
+\begin{proof}
+For any controller there is a covering fibre in $F_{\rm cov}$ where the principal absolute argument of $\det A$ for $A=S_q^*T$ is at least $C=\sum a_j$. Up to a common normalization the mean squared error is
+\[
+  2\sum_j \frac{1-\operatorname{Re} A_{jj}}{\sin a_j}
+\]
+in the root basis. On diagonalizing $A$, its real diagonal is a doubly stochastic combination of the eigenangle cosines, hence a convex combination of permutations by the Birkhoff theorem. For completeness, the positive entries of a doubly stochastic matrix support a perfect matching by Hall's criterion, since any set of rows sends its full mass to its neighbors of unit capacity. Subtract the smallest matched entry times the matching permutation and renormalize if mass remains. Each step removes at least one entry. For each permutation the absolute principal eigenangles sum to at least $C$. Decrease them to $\beta_j\ge0$ summing to $C$. This can only decrease the expression. We show
+\[
+ \sum_j\frac{1-\cos\beta_j}{\sin a_j}
+       \ \ge\ \sum_j\frac{1-\cos a_j}{\sin a_j}.
+\]
+Put $v_j=\exp(i\sum_{l\le j}a_l)$ and $y_j=\exp(i\sum_{l\le j}\beta_l)$, with $v_0=y_0=1$, $v_q=y_q$. Write $d_j=y_j-v_j$. Twice the difference of the two sums is the difference of the energies $\sum |y_j-y_{j-1}|^2/\sin a_j$ and its counterpart for $v$. Expansion using $2\operatorname{Re}(\bar v_jd_j)=-|d_j|^2$ and $v_j\bar v_{j-1}=e^{ia_j}$ gives the tridiagonal form on the interior $d_j$ with diagonal $\cot a_j+\cot a_{j+1}$ and upper and lower entries $-1/\sin a_{j+1}$ between $j$ and $j+1$. Its leading minors of size $l$ are
+\[
+       \frac{\sin(a_1+\cdots+a_{l+1})}{\prod_{j\le l+1}\sin a_j}
+\]
+by the two-term determinant recurrence. All are positive except possibly the last, which is nonnegative. Elimination proves positivity in the semidefinite sense. This is the Dirichlet form of the discrete Wirtinger inequality, cf.~\cite{izm}, Theorem~11 with opposite sign.
+
+Restoring the normalization gives the lower bound because $2s_j^2(1-\cos a_j)=e_q^2$ for every $j$. The selected fibre is among those used in the maximum over $F$, irrespective of the choices on the other fibres. Conversely, for every $\epsilon>0$ the uniform infimum gives one circuit of endpoint loss at most $e_q+\epsilon$ on the whole circle. Every ensemble mean on every fibre is bounded by $(e_q+\epsilon)^2$, including at all extra settings. Let $\epsilon$ tend to zero. If $|F|<m_q$, the finite-setting worst-input infimum is strictly smaller than $e_q$. Some common circuit therefore has loss below $e_q$ on all of $F$, defeating every choice of ensembles there. A cover with exactly $m_q$ settings attains the claimed minimax value by the first part.
+\end{proof}
+The controller must be fixed across preparations and settings. Random selection changes the input only. These averages preserve the minimax value. For a particular controller they need not equal its operator norm.
+
+\section{Realizing the comparison with local gates}
+\subsection{A rational control and two elementary schedules}
+For $0<r<1$, put
+\[
+ a=\frac{\sqrt r(1+z)}{1+r},\quad b=\frac{1-rz}{1+r},\qquad
+ U=\begin{pmatrix}a&-\bar b\\ b&\bar a\end{pmatrix},\quad
+ W=\begin{pmatrix}a&-b\\ \bar b&\bar a\end{pmatrix}.
+\]
+Both walks have determinant one. They give identical visible experiments
+with unique hidden transformation
+$S=(1-rz^{-1})/(1-rz)$. It has a pole at $1/r$, so even aperiodic
+finite-range calibration fails. Yet
+\[
+ D_q=\frac{1-r^q w^{-1}}{1-r^q w},\qquad
+ d_q(I)=2\sin\bigl(q^{-1}\arcsin(r^q)\bigr).
+\]
+Indeed the extremal angle of $1-r^q w$ is the tangent angle
+$\arcsin(r^q)$. The row loss lies between $(1-r)d_q(I)/(1+r)$ and
+$d_q(I)$. Hence the minimum period allowing arbitrarily close approach
+to error $\epsilon$ has leading asymptotic
+$\log(1/\epsilon)/|\log r|$, with the same leading term for the
+one-step dynamical loss by Corollary~\ref{scalarcal}. This concerns the
+spatial period of the resulting operation. Circuit depth is unrestricted
+within finite depth.
+
+A zero infimum need not be realized. Take the direct sum of this ordered pair and its reverse, ordering visible modes first. Cyclicity holds generically, the hidden determinant is identically one and the rational poles remain. A continuous exact minimizer exists, while any exact circuit would contradict uniqueness and finite range.
+
+For a concrete test allow $r=1$ as well, recovering the canonical
+$k=1$ family with $S=-z^{-1}$. Write $C$ for the real rotation with
+first column $(\sqrt r,1)^t/\sqrt{1+r}$ and let
+\[
+ M(z)=\frac1{\sqrt{1+r}}
+ \begin{pmatrix}1&\sqrt r z^{-1}\\-\sqrt r z&1\end{pmatrix}.
+\]
+Then $U=CM(z)$ and $W=M(z^{-1})C$, each a pair of layers of disjoint
+two-mode gates. Prepare a visible excitation at $x$, apply $U$, apply
+$I\oplus T$, then $W^*$, and read the initial port. Its return probability
+is the squared modulus of the overlap of the two calibrated columns.
+Every period-one native calibration has $T$ a constant phase.
+Only the hidden site $x$ then contributes to the hidden overlap. Thus
+\[
+ P_x\le \left(\frac{2r+1}{(1+r)^2}\right)^2,
+\]
+with equality for $T=I$. For period two, rotate each pair of hidden modes
+$(2j,2j+1)$ and then $(2j+1,2j+2)$ through $\arctan r$, in increasing
+site order. The unnormalized hidden overlap of
+$T(|x\rangle-r|x+1\rangle)$ with $|x\rangle-r|x-1\rangle$ is
+$1+r^2$ for even $x$ and $(1+2r^2)/(1+r^2)$ for odd $x$, by multiplying
+the two rotations. Consequently
+\[
+\begin{array}{c|c|cc}
+  &\text{period one ceiling}&\multicolumn{2}{c}{\text{two rotation layers}}\\
+  r&& P_{2j}&P_{2j+1}\\ \hline
+  1&9/16&1&49/64\\
+  1/2&64/81&1&1936/2025
+\end{array}
+\]
+At $r=1$ this protocol also improves the worst endpoint error. In
+two-cell coordinates the shift is $Z=\left(\begin{smallmatrix}0&w\\1&0
+\end{smallmatrix}\right)$. With
+$T=\tfrac12\left(\begin{smallmatrix}1&w\\-\bar w&1\end{smallmatrix}\right)
+\left(\begin{smallmatrix}1&-1\\1&1\end{smallmatrix}\right)$,
+direct multiplication gives
+\[
+ (T+Z^*)(I-Z)/2=\tfrac14(1-w^2)
+     \begin{pmatrix}0&1\\0&\bar w\end{pmatrix}.
+\]
+Its norm supremum is $1/\sqrt2$, between the two optimal endpoint errors.
+The two parities distinguish a perfect return at a single input from a
+global calibration. These probabilities test a local consequence of the
+obstruction. They do not measure its infinite-dimensional norm.
+
+
+\subsection{Finite synthesis and exact attainment}\label{synth}
+In the $k=1$ walk take $a=(1+z)/2$. Write $Z$ for the folded forward shift,
+$Z_{0,q-1}=w=e^{i\theta}$, $Z_{j+1,j}=1$ for $0\le j<q-1$,
+and use $a,b$ also for their values at $Z$. Write
+\[
+ \mathcal E=X_TU-WX_T=
+ \begin{pmatrix}0&bT-b^*\\ Tb-b^*&Ta^*-a^*T\end{pmatrix}.
+\]
+Layers numbered from zero act in time order. Layer $l$ rotates every
+pair $(j,j+1)$ with $j\equiv l\bmod 2$ through an angle specified by
+$j\bmod q$. Use the real rotation with first column $(\cos\alpha,\sin\alpha)^t$.
+At a cell boundary multiply its lower-left entry by $w$ and its
+upper-right entry by $\bar w$ in the ordered pair $(q-1,0)$.
+The resulting Laurent symbol is the product with the last layer on the left.
+
+\begin{thm}[Attainment at period two]\label{attain}
+Seven such layers attain the unrestricted period-two lower bound
+$\rho=\sqrt2-1$ for both the endpoint and the one-step norm. The angles
+are $(\alpha,\beta,\gamma,\delta,\gamma,\beta,\alpha)$, approximately
+\[
+ ( \alpha,\beta,\gamma,\delta )=
+ (0.466197524,-1.189280376,-1.635545940,0.025368460).
+\]
+At $\cos\theta=\rho^2$ one has $\mathcal E^*\mathcal E=\rho^2 I$.
+\end{thm}
+
+\begin{proof}
+A numerical search suggested a palindrome. This symmetry reduces the
+problem to matching values and derivatives at the active fibres. Indeed,
+each layer $G$ satisfies $D G^*D=G$ for $D=\operatorname{diag}(1,-1)$.
+The palindrome inherits the identity and has determinant one. Thus
+\[
+ T=\begin{pmatrix} A&-\bar B\\B&A\end{pmatrix},\qquad
+ B=\tfrac12(1+\bar w)P+\tfrac12(1-\bar w)R ,
+\]
+where $A,P,R$ are real polynomials in $x=\cos\theta$. To see this,
+$\operatorname{Re}((1\pm w)B)$ is polynomial in $x$ by reality of the
+Laurent coefficients and vanishes at $x=\mp1$, respectively. Division
+by $1\pm x$ gives $P,R$. Unitarity gives
+$A^2+(1+x)P^2/2+(1-x)R^2/2=1$.
+
+Use the four half-angle tangents $t$ as variables, so each cosine and
+sine is $(1-t_j^2)/(1+t_j^2)$ and $2t_j/(1+t_j^2)$, respectively.
+Define the angles exactly by taking twice the principal arctangents of
+the certified zero below. Put $x_*=\rho^2$, $h=x-x_*$ and $L=(1+x)P$.
+Solve
+\[
+ F(t)=(A-\rho,\,2A'-1,\,L,\,L')\big|_{x=x_*}=0,\qquad R(x_*)>0 ,
+\]
+with primes denoting $x$ derivatives. Then $R(x_*)=\sqrt2$ and
+$R'(x_*)=1/2$ by the unit identity. Hence
+\[
+ T=(\rho+h/2)I+(\sqrt2+h/2)(Z-Z^*)/2+O(h^2).
+\]
+In the eigenbasis of $Z$ both off-diagonal blocks of $\mathcal E$ agree
+to first order and its diagonal blocks vanish to that order. For an
+eigenvalue $z$ with $z^2=w$ put $c=\operatorname{Re}z$. Using unitarity
+to first order, the squared modulus of either off-diagonal entry is
+\[
+ (1-c)\{1+(\rho+h/2)c-(\sqrt2+h/2)(1-c^2)\}+O(h^2)
+ =\rho^2+O(h^2),
+\]
+since $x=2c^2-1$ makes the explicit polynomial on the left equal to $\rho^2-ch^2/4$. Thus every entry of $H=\rho^2I-\mathcal E^*\mathcal E$
+is $O(h^2)$.
+
+We give the finite arithmetic certificate in detail to separate
+existence from numerical optimization. In the following box use the
+maximum norm. Its centre $t_0$ is $10^{-28}$ times the vector
+\[
+ \begin{pmatrix}
+ 2374143917960636692800639259\\
+ -6762970453047578043750099859\\
+ -10669401771850726896791382233\\
+ 126849104862255558475578854
+ \end{pmatrix},
+ \qquad
+ C=10^{-3}\begin{pmatrix}
+ -248&15&2&101\\-276&-91&-306&77\\
+ 130&-25&-151&173\\-183&-129&-91&66
+ \end{pmatrix}.
+\]
+On the closed box of radius $r_0=10^{-26}$ the checks give
+$\|CF(t_0)\|_\infty<r_0/2$, $\|I-CF'(t)\|_\infty<1/2$
+(here $F'$ is the Jacobian) and $R(x_*)>0$.
+Consequently $t\mapsto t-CF(t)$ is a contraction into the box.
+The derivative inequality forces $C$ invertible, so its unique fixed
+point solves the equations.
+
+The leading principal minors $\Delta_m$ of $H$ are real Laurent
+polynomials on the circle with real coefficients, hence polynomials in
+$x$. Their orders of vanishing give exact division by $h^{2m}$.
+For $m=1,2,3,4$ the quotients, in Bernstein form on $[-1,1]$ of
+respective degrees $4,9,14,19$ (allowing elevation), have all coefficients
+strictly above $0.1248,0.01558,0.001945,0.0002429$, respectively.
+Thus $H$ is positive definite off $x_*$ and zero there.
+This proves the upper bound. The endpoint lower bound applies also to
+the full norm by restriction to visible inputs.
+
+For reproducibility, \texttt{certify.py} checks both sets of inequalities
+using integer endpoints on the mesh $2^{-324}$ rounded outwards, enclosing
+$\sqrt2$ by integer square root. The printed angles are rounded within $5\cdot10^{-10}$ radians by Taylor bounds on the half-angle tangents. The code multiplies layer Laurent polynomials
+and uses $\operatorname{Re}w^j=T_{|j|}(x)$ with the Chebyshev recurrence.
+It differentiates this arithmetic, expands determinants by permutations,
+and uses synthetic division at $x_*$. Only quotient coefficients are
+needed from the division, since divisibility was proved above. If the
+quotient at $x=2y-1$ is $\sum a_j y^j$ through degree $n$, the $i$th
+coefficient checked is $\sum_{j\le i} a_j\binom ij/\binom nj$.
+\end{proof}
+
+The theorem proves optimal error. Minimal depth remains open.
+Perturbing every layer angle by at most $\eta$ increases the endpoint
+norm by at most $d\eta$ and the one-step norm by at most $2d\eta$ at
+depth $d$, by telescoping. On a ring of $N$ cells divisible by $q$ the
+hidden controller uses $dN/2$ two-mode gates and has range at most $d$.
+An echo with two walk layers on each side adds $4N$ gates in four
+layers, before accounting for preparation, readout or routing.
+
+
+\begin{prop}[A range cost independent of period]\label{rangebound}
+For $b=(1-z)^k/2^k$, $S=-z^{-1}$ and $k\ge1$, if an admissible hidden circuit has propagation at most
+$D\ge1$ in original cells for an integer $D$, then
+\[
+  \|(T+Z^*)b\|\ \ge\ 2/(\sqrt3\,(6D)^k)
+\]
+for every admissible period. A family matching the sharp period rate
+up to a bounded factor needs range $\Omega(q\log q)$ for $k=1$ and
+$\Omega(q)$ for $k>1$. The same lower orders apply to depth for
+nearest-neighbour gates.
+\end{prop}
+\begin{proof}
+Work on the line, with $Z$ now the one-cell shift. Put $Y=T+Z^*$.
+The unweighted obstruction gives $\|Y\|=2$. Partition the line into
+intervals of $D$ cells with projections $P_j$. Each $YP_j$ has output
+in a dilated interval of length $3D$ and each site belongs to at most
+three such intervals. Cauchy--Schwarz gives
+$\|Y\|\le\sqrt3\sup_j\|YP_j\|$. The outputs of $YZ^{3Dl}P_j$,
+$0\le l\le k$, have pairwise disjoint support, so
+\[
+ \|YP_j\|\le\|Y(I-Z^{3D})^kP_j\|
+ \le (3D)^k\|Y(I-Z)^k\|=(6D)^k\|Yb\|
+\]
+by telescoping. This proves the claim. For $k=1$ and a single layer of disjoint
+nearest-neighbour gates a stronger bound $1/2$ follows by choosing an
+unpaired bond $(j,j+1)$. The $(j,j+1)$ entry of $Tb-b^*$ is then $1/2$.
+\end{proof}
+\subsection{Two certified period-four schedules}
+The file \texttt{period4.json} gives exact integer pairs per layer in
+increasing order of starting residue. Divide by $10^8$ to get the
+half-angle tangents. The depths six and twelve achieve one-step norms
+below $0.332$ and $0.189$, respectively, so the endpoint errors obey the
+same bounds. These are upper bounds for the stated depths. The unrestricted
+period-four infimum exceeds $0.175$. Indeed, at $\theta=2\pi/5$ and
+$e=0.175$ the four arcsines in the scalar budget are bounded above
+by $0.5936,0.1084,0.0888,0.1495$ in root order. Their sum is below
+$3\pi/10$. For a rational check, the four weights are the sines of
+$(1,6,9,4)\pi/20$. Multiply each weight by the sine of the proposed
+bound. Every product exceeds $0.0875$, even replacing $\pi$ there
+by $3.14159$ and each sine by its degree-seven Taylor lower bound.
+Thus twelve layers come within eight percent of the infimum.
+
+Here is a continuum certificate. Put $M=256$. Sample at
+$w=\pm(1-u^2)/(1+u^2)+2iu/(1+u^2)$ for $u=j/M$, $0\le j\le M$.
+Reality gives the other semicircle. The maximum angular gap is $2/M$
+or less. Each walk has first and second angular derivatives of norm
+at most one by its two-layer factorization. Only $d/2$ controller
+layers depend on $w$, with the same derivative bounds. The product rule
+gives $\|\mathcal E''\|\le 2(d/2+1)^2$. Linear interpolation of the
+matrix therefore adds at most $(d/2+1)^2/M^2$ to the grid maximum.
+The check in \texttt{check4.py} computes $\mathcal E$ exactly at the
+grid points, then floors real and imaginary parts to the mesh $2^{-48}$.
+For this rounded matrix $F$ it verifies positivity of every leading
+minor of $s^2 I-F^*F$ by fraction-free elimination, with $s=0.3310$
+and $0.1879$, respectively. Adding $16\cdot2^{-48}$ for the rounding
+in operator norm and the interpolation allowance proves both claims.
+
+\subsection{An explicit compiler for arbitrary periods}
+The following conservative bound makes the unrestricted-depth limit constructive. It is far too expensive for the experiment. Return to the canonical pair with arbitrary $k\ge1$ and $q\ge2$.
+\begin{prop}\label{compile}
+Given $e\ge e_q$ and $\epsilon>0$, set
+\[
+ C=\sqrt{2q+2}\left[(q+1)\sqrt\pi+q\pi\sqrt{k/e}\right].
+\]
+Choose integers $N\ge2$ and $r\ge1$ with $C(\pi^2/(2N))^{1/4}\le\epsilon/4$ and $r\ge2(2\pi qN)^2/\epsilon$. There is an explicit period-$q$ circuit with both losses at most $e+\epsilon$, at most $rqN$ disjoint-pair layers, at most $rqN$ gates per $q$ cells, and gate span below $N$ cells. Its propagation is at most $rqN^2$.
+\end{prop}
+\begin{proof}
+On $0<\theta<\pi$ distribute $\theta-\pi$ greedily to the roots in index order, filling each angular allowance before the next. On $\pi<\theta<2\pi$ use reverse order. Thus an angle's magnitude is the minimum of its allowance and the positive part of the unmet demand after all preceding allowances. At $\pi$ every angle vanishes. At the seam the root tending to one takes the entire demand. Call the resulting signed angles $\eta_j$. The continuous optimizer at tolerance $e$ in the root basis is the scalar loop $\exp(ig(t))$ evaluated at each root, where
+\[
+ g(t)=\pi-t+\eta_j(qt-2\pi j),\qquad 2\pi j/q\le t\le 2\pi(j+1)/q .
+\]
+Endpoint limits agree, including $g(0)=g(2\pi)=0$. Over the roots of any $w$ the values of $g$ sum to zero. Also $|g|\le2\pi$.
+
+In the variable $t$ each weight has Lipschitz bound $k/2$. The clipped ratio is Lipschitz with bound $k/e$ by cutting off its denominator at $e/2$ before inversion. For $0\le u\le v\le1$,
+$2(\arcsin v-\arcsin u)\le\pi\sqrt{v-u}$, by minimizing the sine difference at fixed angular difference. Thus on each half-cell the rules for the minimum and positive part give the half-H\"older constant $(q+1)\sqrt\pi+q\pi\sqrt{k/e}$. Splitting a shortest arc into at most $2q+2$ pieces and using Cauchy--Schwarz gives the stated $C$.
+
+At the $M=2qN$ equally spaced samples $t_l$ use the polynomial
+\[
+ g_N(t)=M^{-1}\sum_{l=0}^{M-1}g(t_l)F_N(t-t_l),\qquad
+ F_N(v)=N^{-1}\left|\sum_{j=0}^{N-1}e^{ijv}\right|^2.
+\]
+The weights are nonnegative and sum to one. Their mean of $|1-e^{i(t-t_l)}|^2$ is $2/N$ by exact summation of the Fourier modes of degrees up to $N$. The arc distance is at most $\pi/2$ times the chord. Jensen's inequality gives $\|g-g_N\|_\infty\le C(\pi^2/(2N))^{1/4}$. The root sum eliminates every frequency divisible by $q$, including zero, since the grid splits into complete root sets.
+
+For every positive frequency $m<N$ with coefficient $c_m\ne0$, split $c_m Z^m+\bar c_m Z^{-m}$ on the line into $q$ Hermitian couplings by the starting residue of each forward edge. No edge in one residue class meets another since $q\nmid m$. Each layer Hamiltonian $H_l$ thus has norm $|c_m|\le2\pi$. Repeat the ordered product of $\exp(iH_l/r)$ a total of $r$ times. The gates are two-mode exponentials with entries determined by the finite sums above. For $A=\sum_l\|H_l\|$, the error against $\exp(i g_N)$ is at most $A^2/(2r)$. Indeed the two-term product error is at most $\|[H_i,H_j]\|/(2r^2)$ by two integrations of the unitary evolution, first differentiating the product against the exact flow and then the conjugated generator. Add successive terms and telescope the repetitions. Since $A\le 2\pi qN$, the total uniform error is at most $\epsilon/2$. This gives the two loss bounds and the stated counts.
+\end{proof}
+
+\section{A finite witness and a proposed measurement}\label{exp}
+For the $r=1$ walk put $Z=\left(\begin{smallmatrix}0&w\\1&0\end{smallmatrix}\right)$,
+$E_T=(T+Z^*)(I-Z)/2$, $\rho=\sqrt2-1$ and
+$\tau=2\arcsin\sqrt{\rho}$. Consider the endpoint loss on visible inputs.
+
+\begin{prop}[Minimum number of fibres]\label{three}
+For $F=\{-1,e^{i\tau},e^{-i\tau}\}$,
+\[
+ \inf_{T\in\mathcal C_2}\ \max_{w\in F}\|E_T(w)\|=\rho .
+\]
+No two fixed fibres give this value. If $\det T=1$ is specified, $e^{i\tau}$ alone suffices.
+\end{prop}
+\begin{proof}
+The seven-layer solution supplies the upper bound. Write $\det T=e^{i\gamma}$
+with $|\gamma|\le\pi$, and $a=\pi-\tau$. At either nonreal fibre the two
+weights are $s=\sin(\tau/4)$ and $c=\cos(\tau/4)$. Their angular budget
+at $\rho$ is $2\arcsin(\rho/(2s))+2\arcsin(\rho/(2c))=a$
+(by taking the cosine of half the sum, using $2sc=\sqrt{\rho}$).
+Since $\det(-Z^*)=-\bar w$, strict improvement requires
+$|\gamma\pm a|_{2\pi}<a$ at the two points. Together these imply
+$|\gamma|>2\tau$, while the weights $1/\sqrt2$ at $-1$ require
+$|\gamma|<4\arcsin(\rho/\sqrt2)<2\tau$. Either nonreal point alone
+rules out strict improvement for $\gamma=0$.
+
+For minimality take $\gamma=0$. By the calculation following Theorem~\ref{canonical} there is strict slack except at the two nonreal maximizers, with a free phase at the zero weight. With just one maximizer among two
+points perturb $\gamma$ slightly toward its target phase, retaining
+slack at the other. With both, take $\gamma=\pi$, giving required
+angles of magnitude $\tau<a$. The strict pointwise budgets yield
+matrices with this common determinant by diagonal allocation. Join them
+in its connected level set and use circuit density.
+\end{proof}
+
+Split a single excitation coherently between $(I\oplus T)U$ and $W$,
+starting in the same visible unit vector $u$ in both arms. With a fixed
+phase convention a balanced recombiner gives difference-port probability
+\[
+ p(w,u)=\tfrac14\|E_T(w)u\|^2 .
+\]
+The common visible output cancels. This measures the one-step difference
+on visible inputs, with a phase reference. Four preparations
+$e_0,e_1,(e_0+e_1)/\sqrt2,(e_0+i e_1)/\sqrt2$ reconstruct $E_T^*E_T$
+by polarization. Probability error at most $\delta$ in each gives
+largest-eigenvalue error at most $(4+8\sqrt2)\delta$ by the row-sum bound.
+The seven-layer circuit predicts $p=\rho^2/4$ on either active fibre
+for every input. A strictly smaller largest probability at all three fibres after tomography and
+error allowances would challenge the common certified circuit model.
+A finite sample alone gives no upper bound between fibres.
+
+\subsection{An initial contrast}
+A simpler comparison uses $w=-1$, $u=e_1$. Every period-one calibration
+is a scalar phase and gives $p=1/4$ since $x=(I-Z)e_1/2$ and $Z^*x$
+are orthogonal with squared norms $1/2$. The two-layer paired calibration
+gives zero here but $1/8$ at $w=i$. This separation at fixed walks probes
+the weighted residual. An eight-mode optical emulator uses two visible
+and two hidden paths per arm. The paired test takes 15 two-mode rotations
+in six logical layers assuming wired permutations, with one input and
+eight monitored outputs. Only prescribed crossing phases change with $w$.
+The emulator presupposes a checked common gate list. It cannot certify
+spatial locality of a black box.
+
+For a separate spatial check, the ten-cell ring return experiment
+$W^*(I\oplus T)U$ uses 20 modes and 50 logical rotations in six layers.
+The phase-only return is at most $9/16$ and paired even and odd returns
+are $1$ and $49/64$. For a ring of $N$ cells require $q\mid N$ and
+$2R<N$, with $R$ the sum of maximal lifted gate spans per controller
+layer. Replicate the gates on the line. Every input column has unique
+displacements in $[-R,R]$, so the verified final marking and periodicity
+lift. A deep cyclic shift circumvents the ceiling on an unrestricted ring.
+
+These are prospective tests. As a sensitivity example, at common
+efficiency $0.32$ the simple comparison predicts raw rates $0.08$ and
+zero, counting misses as failures. Given independent absolute bias
+bounds $0.015$ per rate, threshold $0.04$ separates them with family
+error below $5\%$ using 5,478 independent attempts per rate by Hoeffding
+with radius $0.02$. Such bias bounds need separate validation. The
+protocol supplement details routing, loss, calibration and controls.
+No hardware run or certification of the asymptotic law is claimed.
+
+\subsection{Three means instead of full tomography}
+Apply Theorem~\ref{mixed} to Proposition~\ref{three}. All three settings are in $F_{\rm cov}$. The two nonreal settings are called active because they attain the uniform error for the specified seven-layer controller. At the signed angles $\theta=\pm\tau$ put $z=e^{i\theta/2}$. Replacing $-\tau$ by $2\pi-\tau$ exchanges the two root indices. Choose $(1,\bar z)^t/\sqrt2$ with probability about $0.770598$ and the orthogonal root mode otherwise. At $\theta=\pi$ use equal probabilities. Each preparation uses the same mode in both arms. With ideal normalization,
+\[
+ \inf_{T\in\mathcal C_2}\ \max_{w\in F}\mathbb E_u p(w,u)
+ =\frac{3-2\sqrt2}{4}\simeq 0.0428932 .
+\]
+This test fixes the input distributions before seeing the apparatus. It uses no estimate of the worst input. The maximum over settings remains essential. For example, at $w=-1$ the seven-layer circuit gives only about $0.000053$.
+
+For a separate check, set $m_j=p_js_j^2$. At any fixed $\gamma$, the least possible mean at angle $\theta$ is
+\[
+  \frac{m_1+m_2-|m_1+m_2 e^{i(\gamma+\theta-\pi)}|}{2}.
+\]
+Indeed diagonal eigenangle assignment suffices by the trace argument and maximizing over the first angle gives this modulus. Figure~\ref{envelope} shows why changing one common phase cannot lower all three readings.
+
+\begin{table}[htbp]
+\centering
+\caption{Predicted normalized randomized-input difference probabilities in the period-two model. These are ideal calculations, not data.}
+\begin{tabular}{lcc}
+\toprule
+Controller & $w=e^{\pm i\tau}$ (each) & $w=-1$\\
+\midrule
+Identity & $0.10355339$ & $0.25$\\
+Paired rotations & $0.06066017$ & $0$\\
+Certified seven-layer circuit & $0.04289322$ & $0.00005253$\\
+\bottomrule
+\end{tabular}
+\end{table}
+The predicted gap between the paired and seven-layer means at an active setting is about $0.017767$ before attenuation. An emulator must measure the relative phases, check that the compiled controls meet the marked-interface and determinant restrictions, and separately calibrate loss and bias. The three-mean test cannot rule out a more general controller or infer an asymptotic law.
+
+For a prospective design use $60{,}000$ independent attempts per setting. With raw frequency $f$ form the interval of probabilities $p$ satisfying
+\[
+  60000\left[f\log(f/p)+(1-f)\log((1-f)/(1-p))\right]\le\log 120 ,
+\]
+using continuous endpoint conventions. Each tail has probability at most $1/120$ by the exponential Markov bound optimized for the binomial moment generating function. The three intervals jointly cover with probability at least $0.95$. Expand each for separately bounded bias before dividing by the calibrated transmission. For example, at transmission $0.32$ the expected active count rounds to $824$. That hypothetical count gives a raw interval $[0.01231,0.01526]$ rounded outward. An independent raw systematic bound of $0.0016$ would already contribute $0.005$ intrinsic uncertainty. Its attainment is unverified. These intervals address the three randomized means, a less demanding target than full norm tomography.
+
+
+An additional control holds the excitation profile fixed. At $0<r<1$, compare $U_r$ of Section~6 with either the rational control $W_r$ or the walk obtained by conjugation with hidden phase $-z^{-1}$. The latter has a two-layer schedule. With $A=\arctan\sqrt r$, rotate the visible and hidden pair on site through $A$, then each visible mode and the hidden one to its left through $A-\pi/2$. This follows by conjugating each of the two factors of $U_r$ separately. For $\mu=(1-r)/(1+r)$ both comparisons have squared weight $\mu^2+(1-\mu^2)|1-z|^2/4$. At $z=1$ the identity controller gives difference probabilities zero and $\mu^2$ respectively, since only the second comparison reverses the hidden amplitude there. Both signals vanish at zero floor. This is a control on the supplied pair, with no inference of winding from one setting.
+\begin{figure}[tb]
+\centering
+\setlength{\unitlength}{1bp}\footnotesize
+\begin{picture}(398,158)
+\put(6,146){\makebox(0,0)[l]{Minimum mean difference probability at fixed determinant}}
+\put(28,18){\pdfliteral{q 1 J 1 j
+.80 .84 .86 RG .4 w
+0.00 0.00 m 349.00 0.00 l S
+0.00 23.00 m 349.00 23.00 l S
+0.00 46.00 m 349.00 46.00 l S
+0.00 69.00 m 349.00 69.00 l S
+0.00 92.00 m 349.00 92.00 l S
+0.00 115.00 m 349.00 115.00 l S
+.22 .26 .29 RG .65 w
+0.00 -3.00 m 0.00 0.00 l S
+87.25 -3.00 m 87.25 0.00 l S
+174.50 -3.00 m 174.50 0.00 l S
+261.75 -3.00 m 261.75 0.00 l S
+349.00 -3.00 m 349.00 0.00 l S
+0.00 0.00 m 349.00 0.00 l S
+0.00 0.00 m 0.00 115.00 l S
+[3 2] 0 d .7 w
+0.00 19.73 m 349.00 19.73 l S
+.02 .39 .44 RG 1.45 w [] 0 d
+0.00 13.20 m 1.45 13.67 l 2.91 14.14 l 4.36 14.61 l 5.82 15.09 l 7.27 15.58 l 8.72 16.07 l 10.18 16.57 l 11.63 17.07 l 13.09 17.58 l 14.54 18.09 l 16.00 18.60 l 17.45 19.12 l 18.90 19.64 l 20.36 20.17 l 21.81 20.69 l 23.27 21.23 l 24.72 21.76 l 26.18 22.30 l 27.63 22.84 l 29.08 23.38 l 30.54 23.92 l 31.99 24.46 l 33.45 25.00 l 34.90 25.55 l 36.35 26.09 l 37.81 26.64 l 39.26 27.18 l 40.72 27.72 l 42.17 28.26 l 43.62 28.80 l 45.08 29.34 l 46.53 29.87 l 47.99 30.40 l 49.44 30.93 l 50.90 31.45 l 52.35 31.97 l 53.80 32.48 l 55.26 32.98 l 56.71 33.48 l 58.17 33.97 l 59.62 34.46 l 61.08 34.93 l 62.53 35.39 l 63.98 35.85 l 65.44 36.29 l 66.89 36.72 l 68.35 37.14 l 69.80 37.54 l 71.25 37.93 l 72.71 38.31 l 74.16 38.67 l 75.62 39.01 l 77.07 39.33 l 78.53 39.64 l 79.98 39.92 l 81.43 40.19 l 82.89 40.43 l 84.34 40.66 l 85.80 40.86 l 87.25 41.03 l 88.70 41.19 l 90.16 41.32 l 91.61 41.42 l 93.07 41.50 l 94.52 41.55 l 95.97 41.58 l 97.43 41.58 l 98.88 41.56 l 100.34 41.51 l 101.79 41.44 l 103.25 41.34 l 104.70 41.21 l 106.15 41.06 l 107.61 40.89 l 109.06 40.69 l 110.52 40.47 l 111.97 40.23 l 113.42 39.97 l 114.88 39.69 l 116.33 39.39 l 117.79 39.07 l 119.24 38.73 l 120.70 38.37 l 122.15 38.00 l 123.60 37.61 l 125.06 37.21 l 126.51 36.79 l 127.97 36.36 l 129.42 35.92 l 130.88 35.47 l 132.33 35.01 l 133.78 34.54 l 135.24 34.06 l 136.69 33.57 l 138.15 33.07 l 139.60 32.57 l 141.05 32.06 l 142.51 31.54 l 143.96 31.02 l 145.42 30.49 l 146.87 29.96 l 148.32 29.43 l 149.78 28.89 l 151.23 28.36 l 152.69 27.82 l 154.14 27.27 l 155.60 26.73 l 157.05 26.19 l 158.50 25.64 l 159.96 25.10 l 161.41 24.55 l 162.87 24.01 l 164.32 23.47 l 165.78 22.93 l 167.23 22.39 l 168.68 21.85 l 170.14 21.32 l 171.59 20.79 l 173.05 20.26 l 174.50 19.73 l 175.95 19.21 l 177.41 18.69 l 178.86 18.17 l 180.32 17.66 l 181.77 17.16 l 183.22 16.65 l 184.68 16.16 l 186.13 15.66 l 187.59 15.18 l 189.04 14.69 l 190.50 14.22 l 191.95 13.75 l 193.40 13.28 l 194.86 12.82 l 196.31 12.37 l 197.77 11.92 l 199.22 11.48 l 200.68 11.05 l 202.13 10.62 l 203.58 10.20 l 205.04 9.79 l 206.49 9.38 l 207.95 8.99 l 209.40 8.59 l 210.85 8.21 l 212.31 7.84 l 213.76 7.47 l 215.22 7.11 l 216.67 6.75 l 218.12 6.41 l 219.58 6.07 l 221.03 5.75 l 222.49 5.43 l 223.94 5.12 l 225.40 4.81 l 226.85 4.52 l 228.30 4.23 l 229.76 3.96 l 231.21 3.69 l 232.67 3.43 l 234.12 3.18 l 235.57 2.94 l 237.03 2.71 l 238.48 2.49 l 239.94 2.27 l 241.39 2.07 l 242.85 1.87 l 244.30 1.69 l 245.75 1.51 l 247.21 1.35 l 248.66 1.19 l 250.12 1.04 l 251.57 0.91 l 253.03 0.78 l 254.48 0.66 l 255.93 0.55 l 257.39 0.45 l 258.84 0.36 l 260.30 0.28 l 261.75 0.21 l 263.20 0.15 l 264.66 0.10 l 266.11 0.06 l 267.57 0.03 l 269.02 0.01 l 270.48 0.00 l 271.93 0.00 l 273.38 0.01 l 274.84 0.03 l 276.29 0.06 l 277.75 0.10 l 279.20 0.14 l 280.65 0.20 l 282.11 0.27 l 283.56 0.35 l 285.02 0.44 l 286.47 0.53 l 287.93 0.64 l 289.38 0.76 l 290.83 0.88 l 292.29 1.02 l 293.74 1.16 l 295.20 1.32 l 296.65 1.48 l 298.10 1.66 l 299.56 1.84 l 301.01 2.04 l 302.47 2.24 l 303.92 2.45 l 305.38 2.67 l 306.83 2.90 l 308.28 3.14 l 309.74 3.39 l 311.19 3.64 l 312.65 3.91 l 314.10 4.19 l 315.55 4.47 l 317.01 4.76 l 318.46 5.06 l 319.92 5.37 l 321.37 5.69 l 322.82 6.02 l 324.28 6.35 l 325.73 6.69 l 327.19 7.05 l 328.64 7.40 l 330.10 7.77 l 331.55 8.15 l 333.00 8.53 l 334.46 8.92 l 335.91 9.31 l 337.37 9.72 l 338.82 10.13 l 340.27 10.55 l 341.73 10.98 l 343.18 11.41 l 344.64 11.85 l 346.09 12.29 l 347.55 12.74 l 349.00 13.20 l S
+.74 .26 .06 RG 1.45 w [5 2] 0 d
+0.00 13.20 m 1.45 12.74 l 2.91 12.29 l 4.36 11.85 l 5.82 11.41 l 7.27 10.98 l 8.72 10.55 l 10.18 10.13 l 11.63 9.72 l 13.09 9.31 l 14.54 8.92 l 16.00 8.53 l 17.45 8.15 l 18.90 7.77 l 20.36 7.40 l 21.81 7.05 l 23.27 6.69 l 24.72 6.35 l 26.18 6.02 l 27.63 5.69 l 29.08 5.37 l 30.54 5.06 l 31.99 4.76 l 33.45 4.47 l 34.90 4.19 l 36.35 3.91 l 37.81 3.64 l 39.26 3.39 l 40.72 3.14 l 42.17 2.90 l 43.62 2.67 l 45.08 2.45 l 46.53 2.24 l 47.99 2.04 l 49.44 1.84 l 50.90 1.66 l 52.35 1.48 l 53.80 1.32 l 55.26 1.16 l 56.71 1.02 l 58.17 0.88 l 59.62 0.76 l 61.08 0.64 l 62.53 0.53 l 63.98 0.44 l 65.44 0.35 l 66.89 0.27 l 68.35 0.20 l 69.80 0.14 l 71.25 0.10 l 72.71 0.06 l 74.16 0.03 l 75.62 0.01 l 77.07 0.00 l 78.53 0.00 l 79.98 0.01 l 81.43 0.03 l 82.89 0.06 l 84.34 0.10 l 85.80 0.15 l 87.25 0.21 l 88.70 0.28 l 90.16 0.36 l 91.61 0.45 l 93.07 0.55 l 94.52 0.66 l 95.97 0.78 l 97.43 0.91 l 98.88 1.04 l 100.34 1.19 l 101.79 1.35 l 103.25 1.51 l 104.70 1.69 l 106.15 1.87 l 107.61 2.07 l 109.06 2.27 l 110.52 2.49 l 111.97 2.71 l 113.42 2.94 l 114.88 3.18 l 116.33 3.43 l 117.79 3.69 l 119.24 3.96 l 120.70 4.23 l 122.15 4.52 l 123.60 4.81 l 125.06 5.12 l 126.51 5.43 l 127.97 5.75 l 129.42 6.07 l 130.88 6.41 l 132.33 6.75 l 133.78 7.11 l 135.24 7.47 l 136.69 7.84 l 138.15 8.21 l 139.60 8.59 l 141.05 8.99 l 142.51 9.38 l 143.96 9.79 l 145.42 10.20 l 146.87 10.62 l 148.32 11.05 l 149.78 11.48 l 151.23 11.92 l 152.69 12.37 l 154.14 12.82 l 155.60 13.28 l 157.05 13.75 l 158.50 14.22 l 159.96 14.69 l 161.41 15.18 l 162.87 15.66 l 164.32 16.16 l 165.78 16.65 l 167.23 17.16 l 168.68 17.66 l 170.14 18.17 l 171.59 18.69 l 173.05 19.21 l 174.50 19.73 l 175.95 20.26 l 177.41 20.79 l 178.86 21.32 l 180.32 21.85 l 181.77 22.39 l 183.22 22.93 l 184.68 23.47 l 186.13 24.01 l 187.59 24.55 l 189.04 25.10 l 190.50 25.64 l 191.95 26.19 l 193.40 26.73 l 194.86 27.27 l 196.31 27.82 l 197.77 28.36 l 199.22 28.89 l 200.68 29.43 l 202.13 29.96 l 203.58 30.49 l 205.04 31.02 l 206.49 31.54 l 207.95 32.06 l 209.40 32.57 l 210.85 33.07 l 212.31 33.57 l 213.76 34.06 l 215.22 34.54 l 216.67 35.01 l 218.12 35.47 l 219.58 35.92 l 221.03 36.36 l 222.49 36.79 l 223.94 37.21 l 225.40 37.61 l 226.85 38.00 l 228.30 38.37 l 229.76 38.73 l 231.21 39.07 l 232.67 39.39 l 234.12 39.69 l 235.57 39.97 l 237.03 40.23 l 238.48 40.47 l 239.94 40.69 l 241.39 40.89 l 242.85 41.06 l 244.30 41.21 l 245.75 41.34 l 247.21 41.44 l 248.66 41.51 l 250.12 41.56 l 251.57 41.58 l 253.03 41.58 l 254.48 41.55 l 255.93 41.50 l 257.39 41.42 l 258.84 41.32 l 260.30 41.19 l 261.75 41.03 l 263.20 40.86 l 264.66 40.66 l 266.11 40.43 l 267.57 40.19 l 269.02 39.92 l 270.48 39.64 l 271.93 39.33 l 273.38 39.01 l 274.84 38.67 l 276.29 38.31 l 277.75 37.93 l 279.20 37.54 l 280.65 37.14 l 282.11 36.72 l 283.56 36.29 l 285.02 35.85 l 286.47 35.39 l 287.93 34.93 l 289.38 34.46 l 290.83 33.97 l 292.29 33.48 l 293.74 32.98 l 295.20 32.48 l 296.65 31.97 l 298.10 31.45 l 299.56 30.93 l 301.01 30.40 l 302.47 29.87 l 303.92 29.34 l 305.38 28.80 l 306.83 28.26 l 308.28 27.72 l 309.74 27.18 l 311.19 26.64 l 312.65 26.09 l 314.10 25.55 l 315.55 25.00 l 317.01 24.46 l 318.46 23.92 l 319.92 23.38 l 321.37 22.84 l 322.82 22.30 l 324.28 21.76 l 325.73 21.23 l 327.19 20.69 l 328.64 20.17 l 330.10 19.64 l 331.55 19.12 l 333.00 18.60 l 334.46 18.09 l 335.91 17.58 l 337.37 17.07 l 338.82 16.57 l 340.27 16.07 l 341.73 15.58 l 343.18 15.09 l 344.64 14.61 l 346.09 14.14 l 347.55 13.67 l 349.00 13.20 l S
+.24 .26 .55 RG 1.45 w [1 2] 0 d
+0.00 115.00 m 1.45 113.49 l 2.91 111.99 l 4.36 110.49 l 5.82 108.98 l 7.27 107.48 l 8.72 105.98 l 10.18 104.48 l 11.63 102.98 l 13.09 101.48 l 14.54 99.99 l 16.00 98.50 l 17.45 97.01 l 18.90 95.52 l 20.36 94.04 l 21.81 92.56 l 23.27 91.09 l 24.72 89.62 l 26.18 88.15 l 27.63 86.69 l 29.08 85.24 l 30.54 83.78 l 31.99 82.34 l 33.45 80.90 l 34.90 79.46 l 36.35 78.03 l 37.81 76.61 l 39.26 75.20 l 40.72 73.79 l 42.17 72.39 l 43.62 70.99 l 45.08 69.60 l 46.53 68.23 l 47.99 66.85 l 49.44 65.49 l 50.90 64.14 l 52.35 62.79 l 53.80 61.45 l 55.26 60.13 l 56.71 58.81 l 58.17 57.50 l 59.62 56.20 l 61.08 54.91 l 62.53 53.63 l 63.98 52.37 l 65.44 51.11 l 66.89 49.86 l 68.35 48.63 l 69.80 47.40 l 71.25 46.19 l 72.71 44.99 l 74.16 43.80 l 75.62 42.63 l 77.07 41.46 l 78.53 40.31 l 79.98 39.18 l 81.43 38.05 l 82.89 36.94 l 84.34 35.84 l 85.80 34.75 l 87.25 33.68 l 88.70 32.63 l 90.16 31.58 l 91.61 30.55 l 93.07 29.54 l 94.52 28.54 l 95.97 27.55 l 97.43 26.58 l 98.88 25.63 l 100.34 24.69 l 101.79 23.76 l 103.25 22.86 l 104.70 21.96 l 106.15 21.09 l 107.61 20.23 l 109.06 19.38 l 110.52 18.55 l 111.97 17.74 l 113.42 16.95 l 114.88 16.17 l 116.33 15.41 l 117.79 14.66 l 119.24 13.94 l 120.70 13.23 l 122.15 12.53 l 123.60 11.86 l 125.06 11.20 l 126.51 10.56 l 127.97 9.94 l 129.42 9.34 l 130.88 8.75 l 132.33 8.19 l 133.78 7.64 l 135.24 7.11 l 136.69 6.60 l 138.15 6.10 l 139.60 5.63 l 141.05 5.17 l 142.51 4.74 l 143.96 4.32 l 145.42 3.92 l 146.87 3.54 l 148.32 3.18 l 149.78 2.84 l 151.23 2.51 l 152.69 2.21 l 154.14 1.93 l 155.60 1.66 l 157.05 1.42 l 158.50 1.19 l 159.96 0.98 l 161.41 0.80 l 162.87 0.63 l 164.32 0.48 l 165.78 0.35 l 167.23 0.25 l 168.68 0.16 l 170.14 0.09 l 171.59 0.04 l 173.05 0.01 l 174.50 0.00 l 175.95 0.01 l 177.41 0.04 l 178.86 0.09 l 180.32 0.16 l 181.77 0.25 l 183.22 0.35 l 184.68 0.48 l 186.13 0.63 l 187.59 0.80 l 189.04 0.98 l 190.50 1.19 l 191.95 1.42 l 193.40 1.66 l 194.86 1.93 l 196.31 2.21 l 197.77 2.51 l 199.22 2.84 l 200.68 3.18 l 202.13 3.54 l 203.58 3.92 l 205.04 4.32 l 206.49 4.74 l 207.95 5.17 l 209.40 5.63 l 210.85 6.10 l 212.31 6.60 l 213.76 7.11 l 215.22 7.64 l 216.67 8.19 l 218.12 8.75 l 219.58 9.34 l 221.03 9.94 l 222.49 10.56 l 223.94 11.20 l 225.40 11.86 l 226.85 12.53 l 228.30 13.23 l 229.76 13.94 l 231.21 14.66 l 232.67 15.41 l 234.12 16.17 l 235.57 16.95 l 237.03 17.74 l 238.48 18.55 l 239.94 19.38 l 241.39 20.23 l 242.85 21.09 l 244.30 21.96 l 245.75 22.86 l 247.21 23.76 l 248.66 24.69 l 250.12 25.63 l 251.57 26.58 l 253.03 27.55 l 254.48 28.54 l 255.93 29.54 l 257.39 30.55 l 258.84 31.58 l 260.30 32.63 l 261.75 33.68 l 263.20 34.75 l 264.66 35.84 l 266.11 36.94 l 267.57 38.05 l 269.02 39.18 l 270.48 40.31 l 271.93 41.46 l 273.38 42.63 l 274.84 43.80 l 276.29 44.99 l 277.75 46.19 l 279.20 47.40 l 280.65 48.63 l 282.11 49.86 l 283.56 51.11 l 285.02 52.37 l 286.47 53.63 l 287.93 54.91 l 289.38 56.20 l 290.83 57.50 l 292.29 58.81 l 293.74 60.13 l 295.20 61.45 l 296.65 62.79 l 298.10 64.14 l 299.56 65.49 l 301.01 66.85 l 302.47 68.23 l 303.92 69.60 l 305.38 70.99 l 306.83 72.39 l 308.28 73.79 l 309.74 75.20 l 311.19 76.61 l 312.65 78.03 l 314.10 79.46 l 315.55 80.90 l 317.01 82.34 l 318.46 83.78 l 319.92 85.24 l 321.37 86.69 l 322.82 88.15 l 324.28 89.62 l 325.73 91.09 l 327.19 92.56 l 328.64 94.04 l 330.10 95.52 l 331.55 97.01 l 333.00 98.50 l 334.46 99.99 l 335.91 101.48 l 337.37 102.98 l 338.82 104.48 l 340.27 105.98 l 341.73 107.48 l 343.18 108.98 l 344.64 110.49 l 346.09 111.99 l 347.55 113.49 l 349.00 115.00 l S
+Q}}
+\put(23,18){\makebox(0,0)[r]{$0.00$}}
+\put(23,41){\makebox(0,0)[r]{$0.05$}}
+\put(23,64){\makebox(0,0)[r]{$0.10$}}
+\put(23,87){\makebox(0,0)[r]{$0.15$}}
+\put(23,110){\makebox(0,0)[r]{$0.20$}}
+\put(23,133){\makebox(0,0)[r]{$0.25$}}
+\put(28.00,7){\makebox(0,0){$-\pi$}}
+\put(115.25,7){\makebox(0,0){$-\pi/2$}}
+\put(202.50,7){\makebox(0,0){$0$}}
+\put(289.75,7){\makebox(0,0){$\pi/2$}}
+\put(377.00,7){\makebox(0,0){$\pi$}}
+\put(393,7){\makebox(0,0){$\gamma$}}
+\put(202.5,49){\makebox(0,0){$\rho^2/4$}}
+\put(125,75){\makebox(0,0){$+\tau$}}
+\put(280,75){\makebox(0,0){$-\tau$}}
+\put(345,117){\makebox(0,0){$\pi$}}
+\end{picture}
+\caption{A common determinant couples the three measurements. For the input distributions of Theorem~\ref{mixed}, each curve gives the best possible probability at one momentum. The largest of the three is always at least the horizontal level, with equality at zero determinant angle. Analytic curves use the two-mode formula in the text.}\label{envelope}
+\end{figure}
+
+Programmable 20-mode photonic hardware has been demonstrated \cite{tab}. Port count alone does not establish a bound on the worst phase error of the compiled circuit. At transmission $0.32$ the optimal active probability becomes only $0.01373$ per attempt. For twelve probability estimates with intrinsic sampling half-width $0.001$, the simultaneous $95\%$ Hoeffding prescription gives $\lceil\log(480)/(2(0.00032)^2)\rceil$ attempts per estimate, over $361$ million in total, before any systematic allowance. These settings reconstruct each endpoint Gram matrix, whereas the randomized scheme estimates only the means needed for the sharp minimax test. The additional cost motivates a phase-resolved classical transfer measurement as a pilot. The easier contrast has much lower statistical cost and weaker implications.
+
+\section{What the comparison explains}
+The question arose in the UHoRT--PRRP--USP programme on generative descriptions of computations, in a study of which changes of realization an observer can implement. One first matches the return amplitudes. Cyclicity then reveals a unique hidden coordinate change. Its index can obstruct every exact local implementation. Asking what remains of that obstruction on the generated excitations leads to the weighted approximation problem. A dark mode permits a change of argument. The surrounding almost dark modes determine how quickly the rest of the phase can be distributed. With several zeros the permitted changes can coincide after folding, even though no local dispersion has changed.
+
+There are three limits on the interpretation. First, the two walks are indistinguishable to the original observer. The calibration test grants a technician additional coherent access. Second, even a successful Bloch emulator tests a supplied family of schedules. It cannot certify the locality of an unknown controller. Third, increasing period can bring small errors only with sufficient propagation. Closing the range gap between Propositions~\ref{rangebound} and~\ref{compile}, finding the minimum depth at period two, and extending the dynamical equality to broader matrix weights remain open. No many-body classification or principle about all computations is inferred. The appendix-free public source and supplementary ZIP provide the exact arithmetic certificates, numerical checks, proposed laboratory protocol, and a bounded originality assessment. The numerical diagnostics are not substitutes for the analytic proofs.
+
+\begin{thebibliography}{99}
+\bibitem{trace} C. Albertus et al., Neutral $B$-meson mixing from unquenched lattice QCD with domain-wall light quarks and static $b$-quarks, arXiv:1001.2023, Appendix A.
+\bibitem{csc} I. V. Blagouchine and E. Moreau, On a finite sum of cosecants appearing in various problems, arXiv:2312.16657, Theorems 4a--4b.
+\bibitem{ced} C. Cedzich et al., Quantum walks: Schur functions meet symmetry protected topological phases, \emph{Commun. Math. Phys.}, doi:10.1007/s00220-021-04284-8, Prop.~IV.1 and Thm.~IV.2.
+\bibitem{fr} M. A. Dritschel and J. Rovnyak, The operator Fej\'er--Riesz theorem, arXiv:0903.3639, Thm.~2.1.
+\bibitem{ddp} B. R. Duschatko, P. T. Dumitrescu and A. C. Potter, Tracking the quantized information transfer at the edge of a chiral Floquet phase, arXiv:1804.02004.
+\bibitem{flurin} E. Flurin et al., Observing topological invariants using quantum walk in superconducting circuits, \emph{Phys. Rev. X} \textbf{7} (2017), 031023.
+\bibitem{fkk} B. Fritzsche, V. Katsnelson and B. Kirstein, The Schur algorithm in terms of system realization, arXiv:0805.4732, Thms.~3.7--3.8.
+\bibitem{gnvw} D. Gross, V. Nesme, H. Vogts and R. F. Werner, Index theory of one dimensional quantum walks and cellular automata, \emph{Commun. Math. Phys.} \textbf{310} (2012), 419--454, arXiv:0910.3675.
+\bibitem{izm} I. Izmestiev, A general discrete Wirtinger inequality and spectra of discrete Laplacians, arXiv:1502.03186, Thm.~11.
+\bibitem{os} P. Oswald and T. Shingel, Splitting methods for $SU(N)$ loop approximation, \emph{J. Approx. Theory} \textbf{161} (2009), 174--186.
+\bibitem{ps} A. Pressley and G. Segal, \emph{Loop Groups}, Clarendon Press, 1986, Prop.~3.5.3.
+\bibitem{rww} D. Ranard, M. Walter and F. Witteveen, A converse to Lieb--Robinson bounds in one dimension using index theory, arXiv:2012.00741, Thm.~5.8.
+\bibitem{rww2} D. Ranard, M. Walter and F. Witteveen, Approximate QCAs in one dimension using approximate algebras, arXiv:2603.08702, Thms.~3.2--3.3.
+\bibitem{tab} C. Taballione et al., 20-mode universal quantum photonic processor, \emph{Quantum} \textbf{7} (2023), 1071.
+\end{thebibliography}
+\end{document}

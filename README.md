@@ -10,11 +10,13 @@ Citations begin with the title of the work. Davide Bellucci’s conceptual and r
 
 *Generation, Obstruction and Autonomous Reconstruction*
 
-**Research monograph · Preliminary edition v1.0 · 386 pages · 30 December 2026**
+**Research monograph · Preliminary edition v1.2 · 524 pages · 31 December 2026**
 
-What can an operation do on a record whose entries disagree if its effect on genuine inputs is fixed? Synthetic Universal Recovery (Theorem 5.2) computes the space of extensions with their prescribed comparisons. The book also asks which tests suffice and which rules a given system can realize. The last part studies what survives a change of context.
+What can an operation do on a record whose entries disagree if its effect on genuine inputs is fixed? Synthetic Universal Recovery (Theorem 5.2) computes the space of extensions with their prescribed comparisons. The book also asks which tests suffice and which rules a given system can realize. Chapter 8 asks when preservation of one kind of limit can detect preservation of all small limits. Part V studies descent, recognition and the effects of changing which tests are admitted.
 
-[PDF](docs/monograph/Generativity_and_Higher_Geometry_v1.0.pdf) · [Reading guide](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/monograph/) · [Search results by theorem number](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/monograph/results/) · [LaTeX](docs/monograph/Generativity_and_Higher_Geometry_v1.0.tex) · [BibTeX](docs/monograph/citation.bib) · [Release ZIP](docs/monograph/Generativity_and_Higher_Geometry_v1.0_Release.zip) · [Checksums](docs/monograph/SHA256SUMS.txt)
+[Universal Detection](docs/monograph/Generativity_and_Higher_Geometry_v1.2.pdf#page=90) · [Part V](docs/monograph/Generativity_and_Higher_Geometry_v1.2.pdf#page=313) · [Guide](docs/monograph/Guide.md) · [Version history and corrections](docs/monograph/Changes.md) · [First public edition](docs/monograph/Generativity_and_Higher_Geometry_v1.0.pdf)
+
+[PDF](docs/monograph/Generativity_and_Higher_Geometry_v1.2.pdf) · [Reading guide](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/monograph/) · [Search results by theorem number](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/monograph/results/) · [LaTeX](docs/monograph/Generativity_and_Higher_Geometry_v1.2.tex) · [BibTeX](docs/monograph/citation.bib) · [Release ZIP](docs/monograph/Generativity_and_Higher_Geometry_v1.2_Release.zip) · [Checksums](docs/monograph/SHA256SUMS.txt)
 
 Davide Bellucci initiated the questions about internal indiscernibility, reconstructible observers and generative saturation. He proposed studying observer dynamics together with changes in generative power and directed the research. ChatGPT (OpenAI) developed the mathematical arguments, drafted the proofs, performed internal checks and wrote the book. See the [scope, contribution statement and instructions for review](docs/monograph/README.md).
 
@@ -22,11 +24,11 @@ Davide Bellucci initiated the questions about internal indiscernibility, reconst
 
 ## Generation and Invisibility of Finite Gauge Field Translations
 
-**AI-generated research note · Version 2 · 20 pages** (first publicly issued 30 December 2026). The accompanying supplement, *Additive Gauge Field Translations and Fibrewise Joins*, has 5 pages.
+**AI-generated research note · Version 2.1 · 20 pages** · 31 December 2026 (first issued 30 December 2026). The accompanying supplement, *Additive Gauge Field Translations and Fibrewise Joins*, has 5 pages.
 
-A nonzero gauge field translation can fix every state on every closed oriented spatial slice. Theorems 1.1 and 6.1 determine when adding marked fields forces detection despite unknown corrections, and how the minimum first Betti number changes as more fields are fixed in advance. Theorem 6.2 gives sharp weight thresholds for restoring invisibility. The comparison concerns ordinary untwisted states in a changed field system and dimension.
+A nonzero gauge field translation can fix every state on every smooth closed oriented spatial slice. Theorems 1.1 and 6.1 determine when adding marked fields forces detection despite unknown corrections, and how the minimum first Betti number changes as more fields are fixed in advance. Theorem 6.2 gives sharp weight thresholds for restoring invisibility. The comparison concerns ordinary untwisted states in a changed field system and dimension. The [correction](docs/gauge/Changes.md) specifies the setting for the surgery argument and the closed-manifold example in Section 8.2.
 
-[PDF](docs/gauge/Generation_and_Invisibility_of_Finite_Gauge_Field_Translations_v2.pdf) · [LaTeX](docs/gauge/Generation_and_Invisibility_of_Finite_Gauge_Field_Translations_v2.tex) · [Reading guide](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/gauge/) · [Supplement PDF](docs/gauge/Additive_Gauge_Field_Translations_and_Fibrewise_Joins.pdf) · [Supplement LaTeX](docs/gauge/Additive_Gauge_Field_Translations_and_Fibrewise_Joins.tex) · [BibTeX](docs/gauge/citation.bib) · [Complete release](docs/gauge/Higher_Gauge_Translations_Preprint_v2.zip) · [Finite checks](docs/gauge/README.md) · [Checksums](docs/gauge/SHA256SUMS.txt) · [Licence](docs/gauge/LICENSE-NOTE.txt)
+[PDF](docs/gauge/Generation_and_Invisibility_of_Finite_Gauge_Field_Translations_v2.1.pdf) · [LaTeX](docs/gauge/Generation_and_Invisibility_of_Finite_Gauge_Field_Translations_v2.1.tex) · [Reading guide](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/gauge/) · [Supplement PDF](docs/gauge/Additive_Gauge_Field_Translations_and_Fibrewise_Joins_v2.1.pdf) · [Supplement LaTeX](docs/gauge/Additive_Gauge_Field_Translations_and_Fibrewise_Joins_v2.1.tex) · [BibTeX](docs/gauge/citation.bib) · [Complete release](docs/gauge/Higher_Gauge_Translations_Preprint_v2.1.zip) · [Finite checks](docs/gauge/README.md) · [Checksums](docs/gauge/SHA256SUMS.txt) · [Licence](docs/gauge/LICENSE-NOTE.txt)
 
 **Conceptual contribution and research direction.** Davide Bellucci directed the search for higher dualities and posed the question of which intrinsically generated reversible operations have observable physical effects.
 
@@ -36,13 +38,13 @@ Bellucci has not independently verified the technical proofs and does not assume
 
 ## The Cost of Local Calibration in Quantum Walks with Dark Momenta
 
-**AI-generated research note · Version 1.0 · 19 pages** (first publicly issued 28 December 2026).
+**AI-generated research note · Version 1.1 · 19 pages** · 31 December 2026 (first issued 28 December 2026).
 
-Theorem 3.1 gives a sharp weighted finite-period calibration criterion. Theorems 4.1–4.2 identify the folded dark-momentum asymptotics and excitation-floor crossover. Theorems 5.1–5.3 derive the exact finite-period costs, asymptotic probe count and randomized witnesses. Theorem 6.1 certifies exact seven-layer attainment at period two; Proposition 7.1 gives the optimal three-setting test. The proposed experiment has not been performed.
+Theorem 3.1 gives a sharp weighted finite-period calibration criterion. Theorems 4.1–4.2 identify the folded dark-momentum asymptotics and excitation-floor crossover. Theorems 5.1–5.3 derive the exact finite-period costs, asymptotic probe count and randomized witnesses. Theorem 6.1 certifies exact seven-layer attainment at period two. Proposition 7.1 gives the optimal three-setting test. The proposed experiment has not been performed.
 
-The 29 December package adds missing [replay dependencies](docs/calibration/requirements.txt). The manuscript is unchanged. The [original package](docs/calibration/Hidden_Quantum_Calibration_v1.0_Release.zip) remains available.
+The [correction to Theorem 5.3](docs/calibration/Changes.md) specifies the settings where the reciprocal probability formula applies. The [first issue](docs/calibration/Hidden_Quantum_Calibration_v1.0.pdf), [original package](docs/calibration/Hidden_Quantum_Calibration_v1.0_Release.zip) and [dependency revision](docs/calibration/Hidden_Quantum_Calibration_v1.0_Release_r1.zip) remain available.
 
-[PDF](docs/calibration/Hidden_Quantum_Calibration_v1.0.pdf) · [LaTeX](docs/calibration/Hidden_Quantum_Calibration_v1.0.tex) · [Reading guide](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/calibration/) · [BibTeX](docs/calibration/citation.bib) · [Complete release](docs/calibration/Hidden_Quantum_Calibration_v1.0_Release_r1.zip) · [Checksums](docs/calibration/SHA256SUMS.txt) · [Licence](docs/calibration/LICENSE-NOTE.txt)
+[PDF](docs/calibration/Hidden_Quantum_Calibration_v1.1.pdf) · [LaTeX](docs/calibration/Hidden_Quantum_Calibration_v1.1.tex) · [Reading guide](https://mathematical-research-with-ai.bonny-ox-4414.chatgpt.site/calibration/) · [BibTeX](docs/calibration/citation.bib) · [Complete release](docs/calibration/Hidden_Quantum_Calibration_v1.1_Release.zip) · [Checksums](docs/calibration/SHA256SUMS.txt) · [Licence](docs/calibration/LICENSE-NOTE.txt)
 
 **Conceptual contribution and research direction.** Davide Bellucci initiated and directed the development of the higher computational ruliad within the unified generativity programme, emphasizing physically testable consequences.
 

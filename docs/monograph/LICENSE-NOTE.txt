@@ -1,5 +1,5 @@
 Generativity and Higher Geometry
-Preliminary edition v1.0 · 30 December 2026
+Preliminary edition v1.2 · 31 December 2026
 
 This release makes the monograph and its source publicly available for reading and critical examination. No additional reuse licence is specified for this edition. The separate licence notices for other works in the archive are unchanged.
 

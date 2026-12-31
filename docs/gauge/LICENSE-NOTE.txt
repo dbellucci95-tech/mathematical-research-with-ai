@@ -7,3 +7,5 @@ https://creativecommons.org/licenses/by/4.0/
 Give the title, credit the contributions below, link to the licence and indicate changes.
 Davide Bellucci contributed conceptual ideas and directed the research. ChatGPT (OpenAI) developed the mathematics and wrote the text.
 No separate software licence is asserted for accompanying code or data.
+
+Version 2.1 was issued on 31 December 2026. See Changes.md for modifications to the first public issue. Its credit and licence terms are retained.

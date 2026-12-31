@@ -1,14 +1,16 @@
 # Generation and invisibility of finite gauge field translations
 
-Revised preprint, version 2 · 30 December 2026
+Version 2.1 · 31 December 2026 · [Correction](Changes.md)
+
+[Main article](Generation_and_Invisibility_of_Finite_Gauge_Field_Translations_v2.1.pdf) · [LaTeX](Generation_and_Invisibility_of_Finite_Gauge_Field_Translations_v2.1.tex) · [Supplement](Additive_Gauge_Field_Translations_and_Fibrewise_Joins_v2.1.pdf) · [LaTeX](Additive_Gauge_Field_Translations_and_Fibrewise_Joins_v2.1.tex)
 
 **Main article.** Theorems 1.1 and 1.2 summarize the minimum topology of detection and the two sharp weight thresholds. Section 6 proves these statements for an odd prime with no restriction on the number of new fields. The scalar and full-sector measurements are distinguished in Sections 6.1 and 6.3. Proposition 6.3 gives an attained minimum for the fraction of basis states moved in a specified sector with one free field.
 
 **Supplement.** Additive gauge field translations and fibrewise joins treats the alternative model of prescribed splittings. The main article is independent of it. Both PDFs have corresponding self-contained AMS LaTeX sources.
 
-**Scope.** The paper concerns split finite fields with untwisted quantization. It bounds detection under marked changes of the field system. Increasing the number of fields changes the theory and dimension. A general physical duality or an action on extended quantum data in the original theory would require further results.
+**Scope.** The paper concerns split finite fields with untwisted quantization on smooth closed oriented spatial slices. Simultaneous tests require a common connected slice. It bounds detection under marked changes of the field system. Increasing the number of fields changes the theory and dimension. A general physical duality or an action on extended quantum data in the original theory would require further results.
 
-**Provenance.** These texts are AI-generated mathematical research under human research direction. ChatGPT carried out the mathematical development, computations and writing. No human author has accepted scholarly responsibility for this version. No peer review or formal verification is implied.
+**Provenance.** These texts are AI-generated mathematical research under research direction by Davide Bellucci. ChatGPT carried out the mathematical development, computations and writing. No human author has accepted scholarly responsibility for this version. No peer review or formal verification is implied. See LICENSE-NOTE.txt for credit and terms.
 
 ## Reproduction
 
@@ -23,10 +25,7 @@ This checks the manifest, runs nine standard-library scripts in isolated process
 To rebuild the PDFs with a configured TeX Live installation and Bash, run the following after verification.
 
 ```sh
-for source in *.tex
-do
-  bash compile.sh "$source" rebuild
-done
+bash compile.sh *.tex
 ```
 
 The bibliography is included in each source. TeX dates, paths and local versions may change binary PDF identifiers. The included PDF text and structure can be compared with the rebuilt copies. No shell escape is needed.

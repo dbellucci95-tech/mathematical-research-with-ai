@@ -2,3 +2,5 @@ The Cost of Local Calibration in Quantum Walks with Dark Momenta
 Version 1.0 — 28 December 2026 (first public issue)
 The manuscript (PDF and LaTeX source) is distributed under Creative Commons Attribution 4.0 International: https://creativecommons.org/licenses/by/4.0/. Credit the contributors identified in the manuscript and indicate changes.
 No separate software licence is asserted for accompanying code or data.
+
+Version 1.1 was issued on 31 December 2026. See Changes.md for modifications to the first public issue. Its credit and licence terms are retained.

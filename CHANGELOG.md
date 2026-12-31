@@ -1,3 +1,16 @@
+# Generativity and Higher Geometry · 31 December 2026
+
+[Preliminary edition v1.2](docs/monograph/), 524 pages, is the second public issue. It incorporates the unpublished v1.1 revision. Synthetic Universal Recovery remains Theorem 5.2. Chapter 8 adds [Universal Detection and its corollaries](docs/monograph/Generativity_and_Higher_Geometry_v1.2.pdf#page=90). [Part V](docs/monograph/Generativity_and_Higher_Geometry_v1.2.pdf#page=313) develops descent of recovery, uniform tests, recognition by connected components, binary comparisons, constrained interchange, changes of shape, joint tests and faithful descent.
+
+The [correction record](docs/monograph/Changes.md) clarifies the role of the topological Boolean algebra on p. 32 of v1.0 and replaces the calculation of the individual stages of the ordinal product on p. 170. The conclusions of Theorems 4.5 and 5.2 are unchanged. The [original deposit](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/014f23f347a985de6b83aa42c78388ce0cea2e22/docs/monograph) and its download paths remain available.
+
+# Calibration and finite gauge field translations · 31 December 2026
+
+- [Local calibration, version 1.1](docs/calibration/Changes.md) specifies which angles admit the reciprocal input weights in Theorem 5.3. Extra settings allow arbitrary fixed root probabilities. The setting count and optimum are unchanged.
+- [Finite gauge field translations and supplement, version 2.1](docs/gauge/Changes.md) make the smooth geometric assumptions explicit and expand the surgery argument. Section 8.2 now restricts the character cancellation to a connected closed oriented three-manifold. The supplement specifies the dimension of its universal test.
+
+Earlier files retain their publication URLs. The release archives include the corrected manuscripts, sources, computational checks and version records.
+
 # Ising rings · 31 December 2026
 
 [Clock control in reversible Ising rings](docs/ising/) is available in version 1.5, dated 30 December. The [Lean guide](formalizations/ising/v1.5/GUIDE.md) covers the observation theorem, endpoint ranks and the revised 79-word spectral bounds. The proof distribution uses the corrected relative path to the spectral build plan. The two illustrative generator tolerances on p. 13 of v1.3 rounded above the corresponding sufficient bounds. Under the assumptions on p. 14 of v1.5 the certified values are 0.000424 for rank preservation and 0.000212 for a half-margin. Versions 1.2 and 1.3 remain accessible at their previous paths. Independent specialist review remains outstanding.
