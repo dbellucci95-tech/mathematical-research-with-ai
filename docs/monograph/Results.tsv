@@ -1,248 +1,248 @@
 Number	Result	Printed page	PDF page	Label	TeX line
-3.1	Sequential Support	15	24	sup:main	1533
-3.11	Periodic stabilization with parameters	24	33	per:main	1891
-3.15	Finite control by simple cycles	26	35	per:cycles	1971
-3.17	Indispensable classes	27	36	app:ei	2032
-3.18	Ordered labels	28	37	app:fi	2059
-4.1	Separation of predicates	30	39	sur:sep	2189
-4.4	Uniform factorization	31	40	sur:mov	2351
-5.2	Synthetic Universal Recovery	39	48	sur:main	2817
-5.3	The intrinsic domain, in both directions	40	49	dom:main	2890
-5.5	The relative domain for cuts	43	52	ext:thm:joint	3194
-5.6	Coherent support by dimension	44	53	ur:h:main	3251
-5.7	A nonzero effect of a relation	45	54	ext:ex:two	3339
-5.8	Recovery on a doubling telescope	46	55	rec:telescope	3413
-5.9	Gluing with a specified alignment	47	56	rec:glue	3479
-5.10	Two cones and the gluing obstruction	48	57	rec:sphere	3496
-6.1	Largest admissible family	49	58	ur:i:max	3549
-6.2	Convergence and codensity	50	59	ur:i:two	3629
-6.3	Sharp boundedness of deletions	51	60	ur:i:sharp	3736
-6.4	Universal erasure	52	61	b6:cone	3825
-6.5	Directed precisions	53	62	b6:directed	3920
-6.6	Realization of erasure ideals	53	62	b6:realize	3993
-6.7	All proper erasure ideals	54	63	b6:all	4020
-6.8	Presentable realization	54	63	b6:present	4033
-6.9	Exact order obstruction	54	63	b6:order	4043
-6.10	Independence of convergence and codensity	54	63	b6:four	4066
-6.13	Reduction to terminal attachments	56	65	u3:cut	4198
-6.15	Finitely many dominating precisions	57	66	u3:finite	4327
-6.17	Suspension and descent for all families	59	68	u3:susp	4515
-6.20	Selection by connectivity	61	70	mr:connect	4756
-6.21	Recognition from the zero record	62	71	iv:ambient	4789
-7.1	Compact detection of recovery	64	73	sec:pr:main	4921
-7.4	Recovery from kernels	66	75	sec:pr:intrinsic	5066
-7.5	Essential observations	66	75	sec:pr:essential	5120
-7.6	Erasure or Convergence	67	76	sec:pr:dichotomy	5184
-7.7	Postnikov profiles	68	77	sec:a8:compute	5252
-7.10	Recovery and synchronization	70	79	sec:sync:theorem	5497
-8.1	Universal interchange	73	82	subnew:interchange	5726
-8.2	Detection by inverse sequences	74	83	v:univ	5810
-8.3	Uniform finite comparison	75	84	pf7:th:ut	5984
-8.4	Recovery by coherent evaluation	77	86	pf7:th:main	6144
-8.5	Intrinsic evaluation category	77	86	pf7:co:g	6171
-8.6	Recovery when cuts are unknown	78	87	pf7:th:local	6224
-8.7	Locus for a fixed shape	78	87	pf7:co:locus	6270
-8.8	Bounded mapping-space interchange	79	88	pf7:co:truncated	6335
-8.9	Automatic native composition	80	89	pf7:th:compose	6378
-8.10	Transport along full embeddings	80	89	pf7:pr:dyn	6435
-8.11	Universal Detection	81	90	ud:main	6513
-8.12	Detection of a single pro-map	81	90	ud:diagonal	6551
-8.13	Weighted interchange	83	92	ud:interchange	6720
-8.14	Products, pullbacks and inverse sequences	83	92	ud:three	6733
-8.15	Dependence on the target	83	92	ud:list	6749
-9.1	Joint realization of independent data	85	94	pf7:th:real	6812
-9.3	Local convergence topology	86	95	pf7:pr:top	6873
-9.4	Conservativity after erasure	86	95	pf7:le:conserve	6930
-9.5	Joint classification on grids	87	96	pf7:th:joint	6964
-9.7	Uniformity on compact probes	87	96	pf7:th:rigid	7007
-9.8	Exact reduction	87	96	pf7:co:reduction	7041
-9.9	Range of connective profiles	88	97	sec:a8:class	7123
-9.11	Minimum number of factors	89	98	sec:a8:cost	7250
-9.14	Sequential rigidity	91	100	sec:b8:sequence	7364
-9.16	Local detection	92	101	sec:b8:local	7475
-9.18	Compact stable classification	93	102	sec:b8:class	7568
-10.4	Independent topos observations	98	107	ur:g:main	7989
-10.7	Restricted Yoneda by finite cubes	99	108	ur:q:main	8102
-10.8	Highly connected targets in spaces	99	108	ur:q:spaces	8145
-10.9	Internal Postnikov convergence	100	109	ur:p:internal	8183
-10.10	Codensity computes arity completion	100	109	ur:a:main	8258
-10.11	Exact growth test for operadic coefficients	101	110	ur:a:growth	8324
-10.12	Algebraic domain	101	110	ur:a:domain	8353
-10.13	Natural operations and formal series	102	111	ur:a:series	8377
-10.14	Coherent monad comparison	102	111	a6:rigidity	8445
-10.15	Mutual receiver test	103	112	a6:mutual	8486
-10.16	Receiver criterion	103	112	a6:receivers	8542
-10.17	Canonical arity monad	105	114	a6:arity	8674
-10.18	Second completion and observation	105	114	a6:second	8758
-10.19	First-stage idempotence test	106	115	a6:first	8802
-10.20	Free associative classification	106	115	a6:free	8829
-10.21	Finite derived generators	107	116	a6:finite	8890
-10.22	Initial change of recovery output	107	116	t6:universal	8922
-10.23	Recognition on a tail	108	117	t6:tail	8989
-10.24	Two initial monads	109	118	t6:models	9019
-11.1	Generation by single triangles	111	120	sur:generation	9110
-11.5	Determination by a family of probes	114	123	pr:main	9353
-11.6	Three least permissions for one device	115	124	pr:clock	9425
-11.7	Simultaneous finite representatives	115	124	hg:t:poset	9530
-11.8	Higher Generation	118	127	hg:main	9629
-11.9	References from crossing arrows	119	128	hg:p:cross	9686
-11.11	Uniform parameter transport	121	130	hg:t:cylinder	9756
-11.12	A defect in degree minus one	122	131	hg:ex:minus	9784
-12.1	Composition and assembly of words	124	133	word:main	10002
-12.5	Comparison with simultaneous observation	129	138	word:compare	10413
-12.6	Composition of generated rules	130	139	subnew:generated	10546
-13.1	Factorization through an observed rule	133	142	both:factor	10733
-13.2	Finite blocks for admissibility and substitution	134	143	both:blocks	10805
-13.3	Substitution in pointed spaces	135	144	both:pointed	10929
-13.4	A countable test in spaces	136	145	space:taut	11074
-13.6	Uniform depth	139	148	word:depth	11295
-13.10	Variable operations and witnesses	142	151	pf7:th:word	11617
-13.11	Sharp assembly	143	152	word:sharp	11759
-13.12	Frobenius depth by substitution	146	155	c6:depth	12040
-13.13	Category of finite approximations	146	155	c6:jets	12080
-13.14	Higher substitution in group homology	147	156	c6:transfer	12140
-13.16	Generation by local data	150	159	c6:gen	12397
-13.17	Prescribed generators	150	159	c6:allowed	12426
-13.18	A relation invisible at finite arity	151	160	c6:phantom	12471
-14.1	Tail test on acyclic arities	153	162	nd:acyc	12648
-14.2	Suspension and deletion at a single height	154	163	nd:suspend	12714
-14.3	One probe and two families of inputs	154	163	nd:weak	12753
-14.6	The residue field test	155	164	nd:residue	12886
-14.7	Unbounded Postnikov operations	157	166	ur:s:mainresult	13025
-14.11	Support and exact specialization	159	168	ur:s:support	13260
-14.12	Sharp domain for modules	160	169	ur:s:module	13284
-14.14	Scalar transport and the relative error	160	169	ur:t:scalar	13332
-14.15	One module detects idempotence	161	170	d6:probe	13397
-14.16	Positive generators and idempotence	162	171	d6:graded	13514
-14.19	The connective fibre of completion	165	174	scube:c8:arrow	13742
-14.20	Compact tests and generation	167	176	scube:c8:compact	13849
-14.21	Symmetry and the size of an issuing face	169	178	scube:issue	14103
-14.22	Autonomy for translations	170	179	scube:machine	14203
-14.24	Iteration on closed sets	171	180	scube:c8:iteration	14323
-15.2	Universal substitution for tensor operations	174	183	sub:joint	14567
-15.5	Finite evaluations	177	186	subnew:finite	14891
-15.12	Two tests for ordinary shapes	183	192	subnew:binary	15356
-15.14	Substitution with all exact parameters	186	195	tr:parameter	15656
-16.1	Assembly by strict descent of supports	188	197	asm:sharp	15840
-16.3	Selection of recovery tests	189	198	asm:recoverysieve	15939
-17.1	Resolution by weak reflections	198	207	32155:main:resolution	16752
-17.2	Recognition	198	207	32155:main:recognition	16789
-17.12	Recognition of local recoveries	207	216	rec:recognition	17261
-17.15	Relative extension along a prescribed diagram	209	218	as:universal	17401
-17.16	Components missed by the given diagram	210	219	as:missed	17477
-18.2	Image and ambiguity of a controller	214	223	exec:compiler	17827
-18.4	Least number of control states	215	224	exec:period	17949
-18.5	Indexed terminal presentations	216	225	tr:terminal	17985
-18.6	Transport along pairs	217	226	tr:pair	18010
-18.8	Issuance, relations and the obstruction in degree two	219	228	iss:main	18173
-19.9	Relative law reconstruction	230	239	ob:lawtests	19017
-19.11	Compulsory and inadmissible experiments	232	241	obs:pr:main	19181
-20.2	Competitors and realization	236	245	lang:term	19433
-20.4	Least terminal-dense language	238	247	obs:sel:least	19604
-20.9	Terminality of dense families	243	252	obs:prod:familytest	19970
-21.10	Cuts of a history	256	265	obs:fl:cuts	21054
-21.13	Stabilization of relations on a tail	258	267	tr:evolution	21295
-22.2	Autonomous trajectories	261	270	obs:rg:ren	21565
-22.5	Return of a command with its comparison	264	273	exec:equivariant	21745
-22.6	Admissibility on diagram objects	265	274	fam:transfer	21837
-22.7	Equivariant rules and homotopy fixed points	265	274	fam:actions	21913
-22.8	An unbounded effect under return	266	275	obs:periodic	22012
-22.9	Transport of issued rules	268	277	native:transport	22161
-22.10	A single private test	269	278	native:single	22244
-22.11	Returned commands on permuted wires	270	279	native:digits	22335
-22.12	Lifting through a return	272	281	obs:fl:loop	22496
-23.3	Recovering law arities	277	286	obs:sy:interval	22901
-23.8	Visible laws and completed contexts	280	289	obs:rg:visible	23171
-23.12	Recovery from visible laws	283	292	geo:visibility	23289
-23.13	Detection by splitting requests	283	292	geo:conservative	23362
-23.18	Indexed Morita classification under C1--C4	290	299	obs:hist:morita-theorem	23809
-23.19	Classification of equivariant clocks	293	302	geo:orbitmodel	24147
-23.20	Implementations of group extensions	297	306	secx:families	24482
-23.21	Full selection for finite families	299	308	secx:rigid	24678
-25.1	Descent of universal recovery	304	313	desc:i:des:main	25199
-25.3	Local recognition	305	314	desc:i:des:exact	25274
-25.5	The infinite antichain	306	315	desc:i:tail:anti	25402
-25.7	Concentration and vanishing	307	316	desc:i:lg:threshold	25501
-25.14	Uniform comparison for longer systems	312	321	desc:i:lg:compact	25965
-25.19	Uniform tests for a lower set	314	323	desc:i:top:uniform	26222
-25.30	Group cohomology with induced coefficients	320	329	desc:i:lg:holtcalc	26794
-25.31	Detection on countably presented modules	322	331	desc:i:th:main	27043
-25.43	Two orders of recovery	328	337	desc:i:bridge:main	27616
-25.45	Optimal vertexwise precision	330	339	desc:i:sharp	27755
-25.47	Order of a finite sequence	331	340	desc:i:word	27916
-25.50	Recovery with vertex-dependent cuts	334	343	desc:i:geo:main	28144
-26.1	A single loop test	338	347	desc:x:b:loop	28573
-26.5	Recognition of prestability	340	349	desc:x:a:prestable	28765
-26.7	Recognition of stability	341	350	desc:x:a:stable	28865
-26.11	Two finite tests for stability	343	352	desc:x:x:two	29084
-26.12	Recovery with a parameter	344	353	desc:x:m:main	29177
-26.13	Replacement inside a tower	345	354	desc:x:m:tower	29282
-26.15	Closures of submodules	346	355	desc:x:module	29334
-26.25	Finite images	355	364	desc:x:c:finite	30328
-26.29	Cancellation of incidence matrices	359	368	desc:x:b:matrix	30711
-26.38	Coherent lifting and the prescribed component	367	376	desc:x:c:aligned	31494
-26.40	Universal invariance in a stable embedding	369	378	desc:x:x:promotion	31709
-26.45	Recovery from the local objects	371	380	desc:x:x:classification	31925
-27.1	Recognition by components	374	383	mi:thm:protest	32138
-27.2	Two successive families of paths	374	383	mi:lem:word	32161
-27.4	One binary comparison in sets	376	385	mi:thm:binarypro	32211
-27.5	Extension from admitted tests	377	386	mi:thm:extend	32256
-27.10	Erasure of component readings	381	390	mi:thm:erase	32376
-27.11	Codensity of connected receivers	381	390	mi:cor:connected	32393
-28.1	Detection with two weight maps	382	391	mi:thm:two-weights	32441
-28.2	Uniform constraints on germs	384	393	mi:thm:constant	32634
-28.5	Constrained interchange	386	395	mi:thm:mixed	32830
-28.6	Realization as a deletion	387	396	mi:thm:bridge	32904
-28.7	A single subterminal parameter	388	397	mi:thm:tag	33040
-28.8	Interchange with one extra summand	389	398	mi:thm:small	33121
-29.3	Relative detection	391	400	mi:thm:rel-single	33296
-29.5	Detection over a specified input	392	401	mi:thm:rel-over	33413
-29.6	A lattice detects change of shape	393	402	mi:thm:rel-slices	33533
-29.7	Detection of a single transition	394	403	mi:thm:rel-transition	33629
-29.9	A single genuine request	395	404	mi:thm:rel-request	33697
-29.12	Characterization of Cauchy weights	397	406	mi:uns:components	33863
-29.13	One binary receiver	397	406	mi:uns:binary	33904
-29.15	Unsliced recovery by one operation	399	408	mi:uns:main	34050
-30.1	Transfer along a cone	401	410	mi:lem:transfer	34228
-30.2	Detection relative to elementary weights	402	411	mi:thm:rel-detection	34305
-30.4	Two relative tests	403	412	mi:thm:both-rel	34395
-30.5	Joint cardinal criterion	404	413	faith:criterion	34482
-30.6	Three entries suffice	404	413	faith:three	34530
-30.7	Addition and summation	406	415	faith:sum	34753
-30.8	Joint generation	408	417	mi:thm:joint	34876
-30.9	Changing the presentation	409	418	mi:prop:language	34914
-30.10	Comparison with observations	410	419	mi:cor:mixed-map	35020
-31.1	Local factorization	411	420	faith:local	35088
-31.2	Generation and loss	412	421	faith:two	35139
-31.3	Recognition after hypercompletion	414	423	faith:recognition	35195
-31.4	Recognition of inverse images	415	424	faith:points	35354
-31.6	Diagonal propagation	417	426	faith:propagation	35423
-31.9	Faithful descent	419	428	faith:single	35483
-31.10	Simultaneous test for descent	421	430	faith:sim	35551
-31.11	Canonical principal sieves	421	430	faith:cep	35558
-31.12	Directed families	422	431	faith:directed	35599
-31.14	A test for arbitrary sieves	423	432	faith:all	35618
-31.15	Recovery with extension relations	424	433	faith:relations	35663
-31.17	Strictness at every finite depth	425	434	faith:strictdepth	35801
-31.18	Bounds for left exact reflection	426	435	faith:lexbound	35877
-31.20	A sufficient large-cardinal hypothesis	427	436	faith:super	35963
-C.1	Uniform comparison under change of shape	447	456	ext:thm:comma	37740
-C.11	Which cuts preserve the test on classes?	453	462	ext:thm:robust	37999
-C.13	Generation with a prescribed projection	455	464	ext:thm:gen	38072
-C.18	Countable cofinality and the stage predicate	458	467	v:cofinaltest	38355
-C.19	Compact transition images	459	468	ur:c:main	38464
-C.24	Sharp dimension threshold	462	471	ur:h:threshold	38669
-C.27	Unbounded omission and the zero test	464	473	u3:unbd	38841
-D.1	Coherent supports on a general index	475	484	hg:p:index	39980
-D.2	Optimal repair of finite histories	477	486	hg:t:repair	40032
-D.3	Free completions without finite delay	479	488	hg:p:free	40136
-D.4	A fixed finite set of summands	481	490	hg:t:finite	40179
-D.5	Capacity of each comparison edge	483	492	hg:p:width	40257
-E.1	The second additive obstruction	486	495	u3:tors	40410
-E.5	Torsion-free reflection	488	497	u3:rational	40694
-E.8	Local depth for additive comparisons	490	499	iv:depth	40894
-F.4	Joint and separate detection	494	503	iv:strict	41123
-F.5	Full sieves in a complete tower	495	504	iv:cut	41162
-F.8	The complete tower of cubes	498	507	iv:cube	41250
-F.9	Recovery without interchange	499	508	ur:t:interchange	41294
-F.12	Interchange in admissible systems	500	509	v:operational	41456
+3.1	Sequential Support	15	24	sup:main	1537
+3.11	Periodic stabilization with parameters	24	33	per:main	1895
+3.15	Finite control by simple cycles	26	35	per:cycles	1975
+3.17	Indispensable classes	27	36	app:ei	2036
+3.18	Ordered labels	28	37	app:fi	2063
+4.1	Separation of predicates	30	39	sur:sep	2193
+4.4	Uniform factorization	31	40	sur:mov	2355
+5.2	Synthetic Universal Recovery	39	48	sur:main	2879
+5.3	The intrinsic domain, in both directions	40	49	dom:main	2951
+5.5	The relative domain for cuts	43	52	ext:thm:joint	3255
+5.6	Coherent support by dimension	45	54	ur:h:main	3358
+5.7	A nonzero effect of a relation	46	55	ext:ex:two	3446
+5.8	Recovery on a doubling telescope	47	56	rec:telescope	3520
+5.9	Gluing with a specified alignment	48	57	rec:glue	3586
+5.10	Two cones and the gluing obstruction	49	58	rec:sphere	3603
+6.1	Largest admissible family	50	59	ur:i:max	3656
+6.2	Convergence and codensity	51	60	ur:i:two	3736
+6.3	Sharp boundedness of deletions	52	61	ur:i:sharp	3843
+6.4	Universal erasure	53	62	b6:cone	3932
+6.5	Directed precisions	54	63	b6:directed	4027
+6.6	Realization of erasure ideals	54	63	b6:realize	4100
+6.7	All proper erasure ideals	55	64	b6:all	4127
+6.8	Presentable realization	55	64	b6:present	4140
+6.9	Exact order obstruction	55	64	b6:order	4150
+6.10	Independence of convergence and codensity	55	64	b6:four	4173
+6.13	Reduction to terminal attachments	57	66	u3:cut	4305
+6.15	Finitely many dominating precisions	58	67	u3:finite	4434
+6.17	Suspension and descent for all families	60	69	u3:susp	4622
+6.20	Selection by connectivity	62	71	mr:connect	4863
+6.21	Recognition from the zero record	63	72	iv:ambient	4896
+7.1	Compact detection of recovery	65	74	sec:pr:main	5028
+7.4	Recovery from kernels	67	76	sec:pr:intrinsic	5173
+7.5	Essential observations	67	76	sec:pr:essential	5227
+7.6	Erasure or Convergence	68	77	sec:pr:dichotomy	5291
+7.7	Postnikov profiles	69	78	sec:a8:compute	5359
+7.10	Recovery and synchronization	71	80	sec:sync:theorem	5604
+8.1	Universal interchange	74	83	subnew:interchange	5833
+8.2	Detection by inverse sequences	75	84	v:univ	5917
+8.3	Uniform finite comparison	76	85	pf7:th:ut	6091
+8.4	Recovery by coherent evaluation	78	87	pf7:th:main	6251
+8.5	Intrinsic evaluation category	78	87	pf7:co:g	6278
+8.6	Recovery when cuts are unknown	79	88	pf7:th:local	6331
+8.7	Locus for a fixed shape	79	88	pf7:co:locus	6377
+8.8	Bounded mapping-space interchange	80	89	pf7:co:truncated	6442
+8.9	Automatic native composition	81	90	pf7:th:compose	6485
+8.10	Transport along full embeddings	81	90	pf7:pr:dyn	6542
+8.11	Universal Detection	82	91	ud:main	6620
+8.12	Detection of a single pro-map	82	91	ud:diagonal	6658
+8.13	Weighted interchange	84	93	ud:interchange	6827
+8.14	Products, pullbacks and inverse sequences	84	93	ud:three	6840
+8.15	Dependence on the target	84	93	ud:list	6856
+9.1	Joint realization of independent data	86	95	pf7:th:real	6919
+9.3	Local convergence topology	87	96	pf7:pr:top	6980
+9.4	Conservativity after erasure	87	96	pf7:le:conserve	7037
+9.5	Joint classification on grids	88	97	pf7:th:joint	7071
+9.7	Uniformity on compact probes	88	97	pf7:th:rigid	7114
+9.8	Exact reduction	88	97	pf7:co:reduction	7148
+9.9	Range of connective profiles	89	98	sec:a8:class	7230
+9.11	Minimum number of factors	90	99	sec:a8:cost	7357
+9.14	Sequential rigidity	92	101	sec:b8:sequence	7471
+9.16	Local detection	93	102	sec:b8:local	7582
+9.18	Compact stable classification	94	103	sec:b8:class	7675
+10.4	Independent topos observations	99	108	ur:g:main	8096
+10.7	Restricted Yoneda by finite cubes	100	109	ur:q:main	8209
+10.8	Highly connected targets in spaces	100	109	ur:q:spaces	8252
+10.9	Internal Postnikov convergence	101	110	ur:p:internal	8290
+10.10	Codensity computes arity completion	101	110	ur:a:main	8365
+10.11	Exact growth test for operadic coefficients	102	111	ur:a:growth	8431
+10.12	Algebraic domain	102	111	ur:a:domain	8460
+10.13	Natural operations and formal series	103	112	ur:a:series	8484
+10.14	Coherent monad comparison	103	112	a6:rigidity	8552
+10.15	Mutual receiver test	104	113	a6:mutual	8593
+10.16	Receiver criterion	104	113	a6:receivers	8649
+10.17	Canonical arity monad	106	115	a6:arity	8781
+10.18	Second completion and observation	106	115	a6:second	8865
+10.19	First-stage idempotence test	107	116	a6:first	8909
+10.20	Free associative classification	107	116	a6:free	8936
+10.21	Finite derived generators	108	117	a6:finite	8997
+10.22	Initial change of recovery output	108	117	t6:universal	9029
+10.23	Recognition on a tail	109	118	t6:tail	9096
+10.24	Two initial monads	110	119	t6:models	9126
+11.1	Generation by single triangles	112	121	sur:generation	9217
+11.5	Determination by a family of probes	115	124	pr:main	9460
+11.6	Three least permissions for one device	116	125	pr:clock	9532
+11.7	Simultaneous finite representatives	116	125	hg:t:poset	9637
+11.8	Higher Generation	119	128	hg:main	9736
+11.9	References from crossing arrows	120	129	hg:p:cross	9793
+11.11	Uniform parameter transport	122	131	hg:t:cylinder	9863
+11.12	A defect in degree minus one	123	132	hg:ex:minus	9891
+12.1	Composition and assembly of words	125	134	word:main	10109
+12.5	Comparison with simultaneous observation	130	139	word:compare	10520
+12.6	Composition of generated rules	131	140	subnew:generated	10653
+13.1	Factorization through an observed rule	134	143	both:factor	10840
+13.2	Finite blocks for admissibility and substitution	135	144	both:blocks	10912
+13.3	Substitution in pointed spaces	136	145	both:pointed	11036
+13.4	A countable test in spaces	137	146	space:taut	11181
+13.6	Uniform depth	140	149	word:depth	11402
+13.10	Variable operations and witnesses	143	152	pf7:th:word	11724
+13.11	Sharp assembly	144	153	word:sharp	11866
+13.12	Frobenius depth by substitution	147	156	c6:depth	12147
+13.13	Category of finite approximations	147	156	c6:jets	12187
+13.14	Higher substitution in group homology	148	157	c6:transfer	12247
+13.16	Generation by local data	151	160	c6:gen	12504
+13.17	Prescribed generators	151	160	c6:allowed	12533
+13.18	A relation invisible at finite arity	152	161	c6:phantom	12578
+14.1	Tail test on acyclic arities	154	163	nd:acyc	12755
+14.2	Suspension and deletion at a single height	155	164	nd:suspend	12821
+14.3	One probe and two families of inputs	155	164	nd:weak	12860
+14.6	The residue field test	156	165	nd:residue	12993
+14.7	Unbounded Postnikov operations	158	167	ur:s:mainresult	13132
+14.11	Support and exact specialization	160	169	ur:s:support	13367
+14.12	Sharp domain for modules	161	170	ur:s:module	13391
+14.14	Scalar transport and the relative error	161	170	ur:t:scalar	13439
+14.15	One module detects idempotence	162	171	d6:probe	13504
+14.16	Positive generators and idempotence	163	172	d6:graded	13621
+14.19	The connective fibre of completion	166	175	scube:c8:arrow	13849
+14.20	Compact tests and generation	168	177	scube:c8:compact	13956
+14.21	Symmetry and the size of an issuing face	170	179	scube:issue	14210
+14.22	Autonomy for translations	171	180	scube:machine	14310
+14.24	Iteration on closed sets	172	181	scube:c8:iteration	14430
+15.2	Universal substitution for tensor operations	175	184	sub:joint	14674
+15.5	Finite evaluations	178	187	subnew:finite	14998
+15.12	Two tests for ordinary shapes	184	193	subnew:binary	15463
+15.14	Substitution with all exact parameters	187	196	tr:parameter	15763
+16.1	Assembly by strict descent of supports	189	198	asm:sharp	15947
+16.3	Selection of recovery tests	190	199	asm:recoverysieve	16046
+17.1	Resolution by weak reflections	199	208	32155:main:resolution	16859
+17.2	Recognition	199	208	32155:main:recognition	16896
+17.12	Recognition of local recoveries	208	217	rec:recognition	17368
+17.15	Relative extension along a prescribed diagram	210	219	as:universal	17508
+17.16	Components missed by the given diagram	211	220	as:missed	17584
+18.2	Image and ambiguity of a controller	215	224	exec:compiler	17934
+18.4	Least number of control states	216	225	exec:period	18056
+18.5	Indexed terminal presentations	217	226	tr:terminal	18092
+18.6	Transport along pairs	218	227	tr:pair	18117
+18.8	Issuance, relations and the obstruction in degree two	220	229	iss:main	18280
+19.9	Relative law reconstruction	231	240	ob:lawtests	19124
+19.11	Compulsory and inadmissible experiments	233	242	obs:pr:main	19288
+20.2	Competitors and realization	237	246	lang:term	19540
+20.4	Least terminal-dense language	239	248	obs:sel:least	19711
+20.9	Terminality of dense families	244	253	obs:prod:familytest	20077
+21.10	Cuts of a history	257	266	obs:fl:cuts	21161
+21.13	Stabilization of relations on a tail	259	268	tr:evolution	21402
+22.2	Autonomous trajectories	262	271	obs:rg:ren	21672
+22.5	Return of a command with its comparison	265	274	exec:equivariant	21852
+22.6	Admissibility on diagram objects	266	275	fam:transfer	21944
+22.7	Equivariant rules and homotopy fixed points	266	275	fam:actions	22020
+22.8	An unbounded effect under return	267	276	obs:periodic	22119
+22.9	Transport of issued rules	269	278	native:transport	22268
+22.10	A single private test	270	279	native:single	22351
+22.11	Returned commands on permuted wires	271	280	native:digits	22442
+22.12	Lifting through a return	273	282	obs:fl:loop	22603
+23.3	Recovering law arities	278	287	obs:sy:interval	23008
+23.8	Visible laws and completed contexts	281	290	obs:rg:visible	23278
+23.12	Recovery from visible laws	284	293	geo:visibility	23396
+23.13	Detection by splitting requests	284	293	geo:conservative	23469
+23.18	Indexed Morita classification under C1--C4	291	300	obs:hist:morita-theorem	23916
+23.19	Classification of equivariant clocks	294	303	geo:orbitmodel	24254
+23.20	Implementations of group extensions	298	307	secx:families	24589
+23.21	Full selection for finite families	300	309	secx:rigid	24785
+25.1	Descent of universal recovery	305	314	desc:i:des:main	25306
+25.3	Local recognition	306	315	desc:i:des:exact	25381
+25.5	The infinite antichain	307	316	desc:i:tail:anti	25509
+25.7	Concentration and vanishing	308	317	desc:i:lg:threshold	25608
+25.14	Uniform comparison for longer systems	313	322	desc:i:lg:compact	26072
+25.19	Uniform tests for a lower set	315	324	desc:i:top:uniform	26329
+25.30	Group cohomology with induced coefficients	321	330	desc:i:lg:holtcalc	26901
+25.31	Detection on countably presented modules	323	332	desc:i:th:main	27150
+25.43	Two orders of recovery	329	338	desc:i:bridge:main	27723
+25.45	Optimal vertexwise precision	331	340	desc:i:sharp	27862
+25.47	Order of a finite sequence	332	341	desc:i:word	28023
+25.50	Recovery with vertex-dependent cuts	335	344	desc:i:geo:main	28251
+26.1	A single loop test	339	348	desc:x:b:loop	28680
+26.5	Recognition of prestability	341	350	desc:x:a:prestable	28872
+26.7	Recognition of stability	342	351	desc:x:a:stable	28972
+26.11	Two finite tests for stability	344	353	desc:x:x:two	29191
+26.12	Recovery with a parameter	345	354	desc:x:m:main	29284
+26.13	Replacement inside a tower	346	355	desc:x:m:tower	29389
+26.15	Closures of submodules	347	356	desc:x:module	29441
+26.25	Finite images	356	365	desc:x:c:finite	30435
+26.29	Cancellation of incidence matrices	360	369	desc:x:b:matrix	30818
+26.38	Coherent lifting and the prescribed component	368	377	desc:x:c:aligned	31601
+26.40	Universal invariance in a stable embedding	370	379	desc:x:x:promotion	31816
+26.45	Recovery from the local objects	372	381	desc:x:x:classification	32032
+27.1	Recognition by components	375	384	mi:thm:protest	32245
+27.2	Two successive families of paths	375	384	mi:lem:word	32268
+27.4	One binary comparison in sets	377	386	mi:thm:binarypro	32318
+27.5	Extension from admitted tests	378	387	mi:thm:extend	32363
+27.10	Erasure of component readings	382	391	mi:thm:erase	32483
+27.11	Codensity of connected receivers	382	391	mi:cor:connected	32500
+28.1	Detection with two weight maps	383	392	mi:thm:two-weights	32548
+28.2	Uniform constraints on germs	385	394	mi:thm:constant	32741
+28.5	Constrained interchange	387	396	mi:thm:mixed	32937
+28.6	Realization as a deletion	388	397	mi:thm:bridge	33011
+28.7	A single subterminal parameter	389	398	mi:thm:tag	33147
+28.8	Interchange with one extra summand	390	399	mi:thm:small	33228
+29.3	Relative detection	392	401	mi:thm:rel-single	33403
+29.5	Detection over a specified input	393	402	mi:thm:rel-over	33520
+29.6	A lattice detects change of shape	394	403	mi:thm:rel-slices	33640
+29.7	Detection of a single transition	395	404	mi:thm:rel-transition	33736
+29.9	A single genuine request	396	405	mi:thm:rel-request	33804
+29.12	Characterization of Cauchy weights	398	407	mi:uns:components	33970
+29.13	One binary receiver	398	407	mi:uns:binary	34011
+29.15	Unsliced recovery by one operation	400	409	mi:uns:main	34157
+30.1	Transfer along a cone	402	411	mi:lem:transfer	34335
+30.2	Detection relative to elementary weights	403	412	mi:thm:rel-detection	34412
+30.4	Two relative tests	404	413	mi:thm:both-rel	34502
+30.5	Joint cardinal criterion	405	414	faith:criterion	34589
+30.6	Three entries suffice	405	414	faith:three	34637
+30.7	Addition and summation	407	416	faith:sum	34860
+30.8	Joint generation	409	418	mi:thm:joint	34983
+30.9	Changing the presentation	410	419	mi:prop:language	35021
+30.10	Comparison with observations	411	420	mi:cor:mixed-map	35127
+31.1	Local factorization	412	421	faith:local	35195
+31.2	Generation and loss	413	422	faith:two	35246
+31.3	Recognition after hypercompletion	415	424	faith:recognition	35302
+31.4	Recognition of inverse images	416	425	faith:points	35461
+31.6	Diagonal propagation	418	427	faith:propagation	35530
+31.9	Faithful descent	420	429	faith:single	35590
+31.10	Simultaneous test for descent	422	431	faith:sim	35658
+31.11	Canonical principal sieves	422	431	faith:cep	35665
+31.12	Directed families	423	432	faith:directed	35706
+31.14	A test for arbitrary sieves	424	433	faith:all	35725
+31.15	Recovery with extension relations	425	434	faith:relations	35770
+31.17	Strictness at every finite depth	426	435	faith:strictdepth	35908
+31.18	Bounds for left exact reflection	427	436	faith:lexbound	35984
+31.20	A sufficient large-cardinal hypothesis	428	437	faith:super	36070
+C.1	Uniform comparison under change of shape	448	457	ext:thm:comma	37847
+C.11	Which cuts preserve the test on classes?	454	463	ext:thm:robust	38106
+C.13	Generation with a prescribed projection	456	465	ext:thm:gen	38179
+C.18	Countable cofinality and the stage predicate	459	468	v:cofinaltest	38462
+C.19	Compact transition images	460	469	ur:c:main	38571
+C.24	Sharp dimension threshold	463	472	ur:h:threshold	38776
+C.27	Unbounded omission and the zero test	465	474	u3:unbd	38948
+D.1	Coherent supports on a general index	476	485	hg:p:index	40087
+D.2	Optimal repair of finite histories	478	487	hg:t:repair	40139
+D.3	Free completions without finite delay	480	489	hg:p:free	40243
+D.4	A fixed finite set of summands	482	491	hg:t:finite	40286
+D.5	Capacity of each comparison edge	484	493	hg:p:width	40364
+E.1	The second additive obstruction	487	496	u3:tors	40517
+E.5	Torsion-free reflection	489	498	u3:rational	40801
+E.8	Local depth for additive comparisons	491	500	iv:depth	41001
+F.4	Joint and separate detection	495	504	iv:strict	41230
+F.5	Full sieves in a complete tower	496	505	iv:cut	41269
+F.8	The complete tower of cubes	499	508	iv:cube	41357
+F.9	Recovery without interchange	500	509	ur:t:interchange	41401
+F.12	Interchange in admissible systems	501	510	v:operational	41563

@@ -1,3 +1,7 @@
+# Generativity and Higher Geometry · 1 January 2027
+
+[Preliminary edition v1.3](docs/monograph/), 525 pages, adds the uniform coherent-request converse to [Synthetic Universal Recovery, Theorem 5.2](docs/monograph/Generativity_and_Higher_Geometry_v1.3.pdf#page=48), retaining the canonical equivalence and deletion invariance. The hypotheses and proofs clarify the forward and uniform claims. The previous editions and their download paths remain available.
+
 # Generativity and Higher Geometry · 31 December 2026
 
 [Preliminary edition v1.2](docs/monograph/), 524 pages, is the second public issue. It incorporates the unpublished v1.1 revision. Synthetic Universal Recovery remains Theorem 5.2. Chapter 8 adds [Universal Detection and its corollaries](docs/monograph/Generativity_and_Higher_Geometry_v1.2.pdf#page=90). [Part V](docs/monograph/Generativity_and_Higher_Geometry_v1.2.pdf#page=313) develops descent of recovery, uniform tests, recognition by connected components, binary comparisons, constrained interchange, changes of shape, joint tests and faithful descent.

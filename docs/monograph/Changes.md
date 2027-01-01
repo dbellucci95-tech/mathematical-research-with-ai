@@ -1,5 +1,13 @@
 # Generativity and Higher Geometry
 
+## Preliminary edition v1.3 · 1 January 2027
+
+Theorem 5.2 (Synthetic Universal Recovery) preserves the canonical equivalence and deletion-invariance assertion and adds the intrinsic converse: the conclusions hold uniformly precisely when every coherent request on the unit and deletion tests extends. The preceding definitions distinguish the admissibility assumptions on the forward claims from the unrestricted uniform criterion; the proof and supporting references are expanded. There are 525 PDF pages; printed p. 39 (PDF p. 48) contains the statement. The page and source-line indices have been rebuilt. Attribution, distribution and review status remain unchanged.
+
+The [v1.2 PDF](Generativity_and_Higher_Geometry_v1.2.pdf), [source](Generativity_and_Higher_Geometry_v1.2.tex) and [release](Generativity_and_Higher_Geometry_v1.2_Release.zip) retain their original paths.
+
+## Previous edition
+
 Preliminary edition v1.2 · 31 December 2026
 
 This is the second public edition. The intermediate manuscript v1.1 was an editorial revision. The first public edition, [v1.0, 30 December 2026](https://github.com/dbellucci95-tech/mathematical-research-with-ai/tree/014f23f347a985de6b83aa42c78388ce0cea2e22/docs/monograph), remains available. Use the edition number when citing a page.
